@@ -2652,8 +2652,8 @@ body.reader #s-bmc .cv-title{padding-left:20px;padding-right:20px}
   <img class="pos th-logo rv" style="--d:.6s" src="assets/logo/stacked-white-1024.webp" alt="Slicio Pizza. Let It Crust.">
   <div class="pos th-yt" hidden><div class="th-yt-frame"><div id="th-yt-player"></div></div><p>Now playing: <b>Sarà perché ti amo</b><br>Ricchi e Poveri</p></div>
   <aside class="notes">
-    <p data-s="0">All four: "Thank you." (music starts)</p>
-    <p class="do">The song "Sarà perché ti amo" starts by itself on this slide and needs Wi-Fi. Press Back to fade it out.</p>
+    <p data-s="0">All four: "Thank you." Then press Next to start the music.</p>
+    <p class="do">On this last slide, Next starts "Sarà perché ti amo" (needs Wi-Fi) and the slide stays. Next again stops it. Back also stops it.</p>
   </aside>
 </section>
 
@@ -2976,7 +2976,7 @@ function chrome() {
 var OUTRO_ID = 'm3xfP4M50wo';
 var OUTRO_START = 0;   // second of the song to start from; change this one number to start later
 var OUTRO_VOL = 70;
-var outro = { p: null, ready: false, failed: false, loading: false, on: false, vol: 0, fadeI: null };
+var outro = { p: null, ready: false, failed: false, loading: false, on: false, want: false, vol: 0, fadeI: null };
 window.__slicioOutro = function () { var st = -2; try { st = outro.p && outro.p.getPlayerState ? outro.p.getPlayerState() : -2; } catch (e) {} return { err: outro.err, ready: outro.ready, failed: outro.failed, on: outro.on, vol: outro.vol, state: st, muted: !!(outro.ready && outro.p.isMuted && outro.p.isMuted()), tile: !!($('.th-yt') && !$('.th-yt').hidden) }; };
 function outroSlide() { return $('#s-thanks'); }
 function outroLoad() {
@@ -3019,19 +3019,22 @@ function outroFade(to, ms, done) {
 function outroSync() {
   if (outro.failed || NOTES || READER) return;
   var here = S.mode === 'show' && meta[S.cur] && meta[S.cur].el === outroSlide();
-  // load the player a little early (from slide 18) so the song can start the moment the last slide shows
+  // load the player a little early (from slide 18) so the song can start the moment it is asked for
   if (S.mode === 'show' && S.cur >= TOTAL - 3) outroLoad();
+  if (!here) { outro.want = false; }
   if (!outro.ready) return;
   var tile = $('.th-yt');
-  if (here && !outro.on) {
+  if (outro.want && !outro.on) {
     outro.on = true; if (tile) tile.hidden = false;
     try { outro.p.seekTo(OUTRO_START, true); outro.p.unMute(); outro.vol = 0; outro.p.setVolume(0); outro.p.playVideo(); } catch (e) { outroFail(); return; }
     outroFade(OUTRO_VOL, 1000);
-  } else if (!here && outro.on) {
+  } else if (!outro.want && outro.on) {
     outro.on = false;
-    outroFade(0, 1000, function () { try { outro.p.pauseVideo(); } catch (e) {} });
-  } else if (here && tile) tile.hidden = false;
+    outroFade(0, 700, function () { try { outro.p.pauseVideo(); } catch (e) {} if (tile && !outro.on) tile.hidden = true; });
+  }
 }
+/* the song is started and stopped by the clicker: on the last slide, Next starts it, Next again stops it (the slide stays) */
+function outroToggle() { outro.want = !outro.want; outroSync(); broadcast(); }
 
 function showSlide(i, step, instant) {
   i = clamp(i, 0, TOTAL - 1);
@@ -3074,7 +3077,7 @@ function next() {
   var m = meta[S.cur];
   if (S.step < m.steps) go(S.cur, S.step + 1);
   else if (S.cur < TOTAL - 1) go(S.cur + 1, 0);
-  else { setBlank(false); setWhite(false); }
+  else { if (S.blank || S.white) { setBlank(false); setWhite(false); } else outroToggle(); }
 }
 function prev() {
   if (S.mode !== 'show') return;
