@@ -2967,12 +2967,19 @@ function chrome() {
 var OUTRO_ID = 'm3xfP4M50wo';
 var OUTRO_START = 0;   // second of the song to start from; change this one number to start later
 var OUTRO_VOL = 70;
-var outro = { p: null, ready: false, failed: false, loading: false, on: false, want: false, vol: 0, fadeI: null };
-window.__slicioOutro = function () { var st = -2; try { st = outro.p && outro.p.getPlayerState ? outro.p.getPlayerState() : -2; } catch (e) {} return { err: outro.err, ready: outro.ready, failed: outro.failed, on: outro.on, vol: outro.vol, state: st, muted: !!(outro.ready && outro.p.isMuted && outro.p.isMuted()), tile: !!($('.th-yt') && !$('.th-yt').hidden) }; };
+var outro = { p: null, local: null, ready: false, failed: false, loading: false, on: false, want: false, vol: 0, fadeI: null };
+window.__slicioOutro = function () { var st = -2; try { st = outro.p && outro.p.getPlayerState && !outro.local ? outro.p.getPlayerState() : -2; } catch (e) {} return { err: outro.err, ready: outro.ready, failed: outro.failed, on: outro.on, vol: outro.vol, state: outro.local ? (outro.local.paused ? 2 : 1) : st, local: !!outro.local, muted: !!(outro.ready && outro.p && outro.p.isMuted && outro.p.isMuted()), tile: !!($('.th-yt') && !$('.th-yt').hidden) }; };
 function outroSlide() { return $('#s-thanks'); }
 function outroLoad() {
   if (outro.loading || outro.failed || NOTES || READER || document.documentElement.classList.contains('pdf')) return;
   outro.loading = true;
+  // 1st choice: a song file next to the deck (assets/outro.mp3, only in Logan's own offline copy, never on the website)
+  var a = new Audio(); a.preload = 'auto'; a.loop = false;
+  a.addEventListener('canplaythrough', function once() { a.removeEventListener('canplaythrough', once); if (outro.ready) return; outro.local = a; outro.ready = true; var t = $('.th-yt-frame'); if (t) t.style.display = 'none'; outroSync(); });
+  a.addEventListener('error', function () { if (!outro.ready) ytLoad(); });
+  a.src = 'assets/outro.mp3';
+}
+function ytLoad() {
   var go = function () {
     try {
       outro.p = new YT.Player('th-yt-player', {
@@ -3003,7 +3010,7 @@ function outroFade(to, ms, done) {
   outro.fadeI = setInterval(function () {
     var k = Math.min(1, (Date.now() - t0) / ms);
     outro.vol = Math.round(from + (to - from) * k);
-    try { outro.p.setVolume(outro.vol); } catch (e) {}
+    try { if (outro.local) outro.local.volume = outro.vol / 100; else outro.p.setVolume(outro.vol); } catch (e) {}
     if (k >= 1) { clearInterval(outro.fadeI); if (done) done(); }
   }, 50);
 }
@@ -3017,11 +3024,12 @@ function outroSync() {
   var tile = $('.th-yt');
   if (outro.want && !outro.on) {
     outro.on = true; if (tile) tile.hidden = false;
-    try { outro.p.seekTo(OUTRO_START, true); outro.p.unMute(); outro.vol = 0; outro.p.setVolume(0); outro.p.playVideo(); } catch (e) { outroFail(); return; }
+    if (outro.local) { var L = outro.local; outro.vol = 0; L.volume = 0; try { L.currentTime = OUTRO_START; } catch (e) {} var pr = L.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    else { try { outro.p.seekTo(OUTRO_START, true); outro.p.unMute(); outro.vol = 0; outro.p.setVolume(0); outro.p.playVideo(); } catch (e) { outroFail(); return; } }
     outroFade(OUTRO_VOL, 1000);
   } else if (!outro.want && outro.on) {
     outro.on = false;
-    outroFade(0, 700, function () { try { outro.p.pauseVideo(); } catch (e) {} if (tile && !outro.on) tile.hidden = true; });
+    outroFade(0, 700, function () { try { if (outro.local) outro.local.pause(); else outro.p.pauseVideo(); } catch (e) {} if (tile && !outro.on) tile.hidden = true; });
   }
 }
 /* the song is started and stopped by the clicker: on the last slide, Next starts it, Next again stops it (the slide stays) */
