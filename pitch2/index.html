@@ -2213,6 +2213,19 @@ body.reader #s-bmc .cv-title{padding-left:20px;padding-right:20px}
 body:not(.reader) #s-value .va-line{top:170px;bottom:var(--bot);display:flex;align-items:center}
 body:not(.reader) #s-value .va-line .disp{font-size:190px;line-height:.9}
 body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
+/* Dec 7: "Built since Unit 1" box removed (Logan), so the three numbers sit in one row */
+body:not(.reader) #s-app .ap-grid{grid-template-columns:repeat(3,1fr);top:360px;gap:22px}
+body:not(.reader) #s-app .ap-grid li{padding:22px 28px 26px;min-height:330px}
+body:not(.reader) #s-app .ap-grid b{font-size:132px}
+body:not(.reader) #s-app .ap-grid .pct{font-size:88px}
+body:not(.reader) #s-app .ap-grid p{font-size:38px;margin-top:10px}
+body:not(.reader) #s-app .ap-grid li:nth-child(3){display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start}
+body:not(.reader) #s-app .ap-grid li:nth-child(3) p{flex-basis:100%}
+body:not(.reader) #s-app .ap-grid{top:372px}
+body:not(.reader) #s-app .ap-grid li{min-height:380px}
+body:not(.reader) #s-app .ap-grid li:nth-child(3) p{margin-top:-2px}
+body:not(.reader) #s-app .ap-grid{top:392px}
+body:not(.reader) #s-app .ap-grid li{min-height:340px}
 </style>
 </head>
 <body class="mode-intro">
@@ -2323,9 +2336,9 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
 <section class="slide" id="s-value" data-title="Elevator pitch: who's ready, and the team" data-tone="dark" data-time="17" data-steps="1" data-who="Elevator pitch and team introduction" data-speaker="Logan">
   <div class="pos va-line till1"><p class="disp">So who's <span class="honey">ready</span> for a new favorite every week?</p></div>
   <div class="vt-team">
-    <div class="team-top at1 n"><div><p class="kicker">Logan Holby, CEO and founder</p><h2 class="disp">This is <span class="honey">my team.</span></h2></div></div>
+    <div class="team-top at1 n"><div><p class="kicker">Logan Holby, CEO</p><h2 class="disp">This is <span class="honey">my team.</span></h2></div></div>
     <ul class="team-grid">
-      <li class="pcard at1" style="--d:.15s"><div class="portrait offset"><img src="assets/team/logan.webp" alt="Logan Holby"></div><div><p class="pill honey role">CEO and Founder</p><h3 class="disp">Logan Holby</h3></div></li>
+      <li class="pcard at1" style="--d:.15s"><div class="portrait offset"><img src="assets/team/logan.webp" alt="Logan Holby"></div><div><p class="pill honey role">CEO</p><h3 class="disp">Logan Holby</h3></div></li>
       <li class="pcard at1" style="--d:.3s"><div class="portrait offset"><img src="assets/team/christian.webp" alt="Christian Saucedo"></div><div><p class="pill honey role">COO</p><h3 class="disp">Christian Saucedo</h3></div></li>
       <li class="pcard at1" style="--d:.45s"><div class="portrait offset"><img src="assets/team/nino.webp" alt="Nino Maniscalco"></div><div><p class="pill honey role">CMO</p><h3 class="disp">Nino Maniscalco</h3></div></li>
       <li class="pcard at1" style="--d:.6s"><div class="portrait offset"><img src="assets/team/connor.webp" alt="Connor Russell"></div><div><p class="pill honey role">CFO</p><h3 class="disp">Connor Russell</h3></div></li>
@@ -2519,18 +2532,18 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
 <section class="slide" id="s-social" data-title="On social" data-tone="dark" data-time="20" data-steps="0" data-who="Evidence: social media" data-speaker="Logan">
   <div class="pos so-left">
     <p class="kicker rv">On social</p>
-    <h2 class="disp rv" style="--d:.1s"><b class="honey" data-counter="34826">34,826</b> views.</h2>
+    <h2 class="disp rv" style="--d:.1s"><b class="honey" data-counter="35767">35,767</b> views.</h2>
     <p class="t-l rv" style="--d:.3s">27 videos.</p>
     <ul class="so-handles rv" style="--d:.45s"><li class="pill flour">Instagram @slicio_pizza</li><li class="pill flour">TikTok @slicio.pizza</li><li class="pill flour">YouTube @SlicioPizza</li></ul>
   </div>
   <div class="pos so-tiles">
-    <figure class="vtile at1"><video src="assets/video/nutella.mp4" poster="assets/video/nutella.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>5,623</b> views</figcaption></figure>
-    <figure class="vtile at2"><video src="assets/video/story.mp4" poster="assets/video/story.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>5,252</b> views</figcaption></figure>
-    <figure class="vtile at3"><video src="assets/video/buffalo.mp4" poster="assets/video/buffalo.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>3,540</b> views</figcaption></figure>
+    <figure class="vtile at1"><video src="assets/video/nutella.mp4" poster="assets/video/nutella.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>7,144</b> views</figcaption></figure>
+    <figure class="vtile at2"><video src="assets/video/story.mp4" poster="assets/video/story.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>5,452</b> views</figcaption></figure>
+    <figure class="vtile at3"><video src="assets/video/buffalo.mp4" poster="assets/video/buffalo.jpg" muted loop playsinline preload="metadata"></video><figcaption><b>4,311</b> views</figcaption></figure>
   </div>
   <aside class="notes">
-    <p data-s="0">Logan. Since Unit 1 we posted 27 videos on Instagram, TikTok and YouTube: 34,826 views. Our top three: the Nutella dessert pizza with 5,623 views, my pizza story with 5,252, and Buffalo Chicken with 3,540.</p>
-    <p class="ask">If asked: Instagram @slicio_pizza 14,149 views on 9 videos, TikTok @slicio.pizza 12,558 views on 7, YouTube @SlicioPizza 8,119 views on 11. Counted Dec 3.</p>
+    <p data-s="0">Logan. Since Unit 1 we posted 27 videos on Instagram, TikTok and YouTube: 35,767 views. Our top three: the Nutella dessert pizza with 7,144 views, Nino's pizza story with 5,452, and Buffalo Chicken with 4,311.</p>
+    <p class="ask">If asked: Instagram @slicio_pizza 14,230 views on 9 videos, TikTok @slicio.pizza 13,414 views on 7, YouTube @SlicioPizza 8,123 views on 11. Each top video counts every app it is on (Nutella and Buffalo Chicken are on all three; the story is on Instagram and TikTok). Counted Dec 7.</p>
   </aside>
 </section>
 <section class="slide" id="s-app" data-title="The app, the site and reviews" data-tone="flour" data-time="15" data-steps="0" data-who="Evidence: app, site, reviews" data-speaker="Logan">
@@ -2540,7 +2553,6 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
     <li class="at1"><b class="disp" data-counter="69">69</b><p>downloads since Nov 6</p><small>App Store Connect</small></li>
     <li class="at2"><b class="disp">4.7<span class="star">&#9733;</span></b><p>from 14 App Store ratings</p></li>
         <li class="at3"><b class="disp" data-counter="72">72</b><span class="pct">%</span><p>of website referrals from Instagram</p></li>
-    <li class="at4 ap-built"><p class="ap-bt">Built since Unit 1</p><p>App on the App Store, sliciopizza.com, taste test TV, YouTube channel, printed boxes and taste cards</p></li>
   </ul>
   <blockquote class="pos ap-quote at5"><p>"Really good idea with the new pizza every week."</p><cite>App Store review</cite></blockquote>
   <div class="pos ap-phone rv r" style="--d:.2s"><div class="phone"><img src="assets/app/home-widgets.webp" alt="Slicio home-screen widgets: this week's lineup and Crust Club progress"></div></div>
@@ -2632,10 +2644,10 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
     <p class="t-m soft rv" style="--d:.5s">Instagram @slicio_pizza, TikTok @slicio.pizza, <br>YouTube @SlicioPizza</p>
   </div>
   <img class="pos th-logo rv" style="--d:.6s" src="assets/logo/stacked-white-1024.webp" alt="Slicio Pizza. Let It Crust.">
-  <div class="pos th-yt" hidden><div class="th-yt-frame"><div id="th-yt-player"></div></div><p>Now playing: <b>Sarà perché ti amo</b><br>Ricchi e Poveri</p></div>
+  <div class="pos th-yt" hidden><p>Now playing: <b>Sarà perché ti amo</b><br>Ricchi e Poveri</p></div>
   <aside class="notes">
     <p data-s="0">All four: "Thank you." Then press Next to start the music.</p>
-    <p class="do">On this last slide, Next starts "Sarà perché ti amo" (needs Wi-Fi) and the slide stays. Next again stops it. Back also stops it.</p>
+    <p class="do">On this last slide, Next starts "Sarà perché ti amo" (only from Logan's Mac copy; no video shows) and the slide stays. Next again stops it. Back also stops it.</p>
   </aside>
 </section>
 
@@ -2967,7 +2979,7 @@ function outroLoad() {
   // 1st choice: a song file next to the deck (assets/outro.mp3, only in Logan's own offline copy, never on the website)
   var a = new Audio(); a.preload = 'auto'; a.loop = false;
   a.addEventListener('canplaythrough', function once() { a.removeEventListener('canplaythrough', once); if (outro.ready) return; outro.local = a; outro.ready = true; var t = $('.th-yt-frame'); if (t) t.style.display = 'none'; outroSync(); });
-  a.addEventListener('error', function () { if (!outro.ready) ytLoad(); });
+  a.addEventListener('error', function () { if (!outro.ready) outroFail(); });  // Dec 7 (Logan): no video on the last slide, so no YouTube fallback; the song plays only from his Mac copy
   a.src = 'assets/outro.mp3';
 }
 function ytLoad() {
