@@ -747,13 +747,13 @@ body:not(.reader) #s-vs .vsi.us .t-m{font-size:46px}
 .namechip{font-size:36px}
 .invest .cue{font-size:36px}
 /* 6 team: names and roles big, no strengths */
-body:not(.reader) #s-team .team-top h2{font-size:136px;line-height:.95}
-body:not(.reader) #s-team .team-grid{gap:18px 44px;margin-top:20px}
-body:not(.reader) #s-team .pcard{grid-template-columns:190px 1fr;gap:28px}
-body:not(.reader) #s-team .pcard .portrait{width:190px;height:225px}
-body:not(.reader) #s-team .pcard .role{font-size:36px;padding:6px 26px}
-body:not(.reader) #s-team .pcard h3{font-size:80px;line-height:.92;margin:10px 0 0}
-body:not(.reader) #s-team .we-are h2{font-size:112px}
+body:not(.reader) #s-value .team-top h2{font-size:136px;line-height:.95}
+body:not(.reader) #s-value .team-grid{gap:18px 44px;margin-top:20px}
+body:not(.reader) #s-value .pcard{grid-template-columns:190px 1fr;gap:28px}
+body:not(.reader) #s-value .pcard .portrait{width:190px;height:225px}
+body:not(.reader) #s-value .pcard .role{font-size:36px;padding:6px 26px}
+body:not(.reader) #s-value .pcard h3{font-size:80px;line-height:.92;margin:10px 0 0}
+body:not(.reader) #s-value .we-are h2{font-size:112px}
 /* 7 how we learned */
 body:not(.reader) #s-how .src-row{top:380px}
 body:not(.reader) #s-how .src{min-height:470px;padding:22px 26px 28px}
@@ -1739,7 +1739,7 @@ body:not(.reader) .so-handles .pill{font-size:36px}
 
 /* ===== Round 2b (2026-12-03, Logan): big and bold like the Unit 1 deck. Titles 140+, body 36 to 64, nothing under 28 px. ===== */
 body:not(.reader) .slide h2.h-m{font-size:140px;line-height:.9}
-body:not(.reader) #s-team .team-top h2{font-size:144px}
+body:not(.reader) #s-value .team-top h2{font-size:144px}
 
 /* 1 hook: full-bleed kitchen footage, same-order hook */
 body:not(.reader) #s-hook .hk-bg{left:0;top:0;width:1920px;height:1080px;margin:0}
@@ -1970,8 +1970,8 @@ body:not(.reader) #s-who .wh-card b{font-size:156px}
 body:not(.reader) #s-who .wh-card p{font-size:66px;line-height:1.14}
 body:not(.reader) #s-who .wh-card b{font-size:128px}
 body:not(.reader) #s-who .wh-card p{font-size:62px}
-body:not(.reader) #s-team .we-are{padding:18px 0 14px}
-body:not(.reader) #s-team .we-are h2{font-size:100px;line-height:1}
+body:not(.reader) #s-value .we-are{padding:18px 0 14px}
+body:not(.reader) #s-value .we-are h2{font-size:100px;line-height:1}
 body:not(.reader) #s-solint .si-stats{bottom:var(--bot);display:flex;flex-direction:column;gap:20px}
 body:not(.reader) #s-solint .si-stats li{flex:1;align-items:center;padding:14px 32px;margin:0}
 body:not(.reader) #s-solint .si-stats b{font-size:132px;line-height:.9}
@@ -2006,9 +2006,9 @@ body:not(.reader) #s-pitch.s1 .pt-big{font-size:108px}
 body:not(.reader) #s-pitch .pt-sub{font-size:46px;line-height:1.12}
 body:not(.reader) #s-pitch .pt-vid{width:450px;top:140px}
 /* slide 5: clear gap between the portraits and the banner */
-body:not(.reader) #s-team .team-grid{gap:12px 44px}
-body:not(.reader) #s-team .pcard .portrait{height:206px;width:176px}
-body:not(.reader) #s-team .pcard{grid-template-columns:176px 1fr}
+body:not(.reader) #s-value .team-grid{gap:12px 44px}
+body:not(.reader) #s-value .pcard .portrait{height:206px;width:176px}
+body:not(.reader) #s-value .pcard{grid-template-columns:176px 1fr}
 /* slide 6: five competition rows fit above the footer line */
 body:not(.reader) #s-u1 .u1-r{gap:12px}
 body:not(.reader) #s-u1 .u1-uvp{font-size:52px}
@@ -2211,7 +2211,7 @@ body.reader #s-bmc .cv-title{padding-left:20px;padding-right:20px}
 
 /* Round 9: slide 4 without the buy 6 get 1 free art: the line and the closing block fill the slide */
 body:not(.reader) #s-value .va-line{top:170px;bottom:var(--bot);display:flex;align-items:center}
-body:not(.reader) #s-value .va-line .disp{font-size:250px;line-height:.88}
+body:not(.reader) #s-value .va-line .disp{font-size:190px;line-height:.9}
 body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
 </style>
 </head>
@@ -2294,7 +2294,7 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
 </section>
 <section class="slide" id="s-pitch" data-title="Elevator pitch: Slicio" data-tone="dark" data-time="22" data-steps="1" data-who="Elevator pitch" data-speaker="Logan">
   <div class="pos pt-text">
-    <p class="pill honey rv namechip">Logan Holby, Founder and CEO</p>
+    <p class="pill honey rv namechip">Logan Holby, CEO and Founder</p>
     <h2 class="disp rv" style="--d:.15s">Slicio <span class="honey">Pizza.</span></h2>
     <p class="disp pt-big rv" style="--d:.3s">We change it<br><span class="honey">every week.</span></p>
     <div class="pt-more at1">
@@ -2304,7 +2304,7 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
   </div>
   <figure class="pos vtile pt-vid rv z" style="--d:.2s"><video src="assets/video/dough.mp4" poster="assets/video/dough.jpg" muted loop playsinline preload="auto"></video><figcaption>Nino, hand-stretched dough</figcaption></figure>
   <aside class="notes script">
-    <p data-s="0">I'm Logan Holby, founder and CEO of Slicio Pizza, and we change it every week.</p>
+    <p data-s="0">I'm Logan Holby, CEO and founder of Slicio Pizza, and we change it every week.</p>
     <p data-s="1">Every Sunday we drop three brand-new giant slices, each a quarter of a 16-inch pie, so you get more pizza for your money, plus a Slice of the Month our members vote on, and two classics that never leave.</p>
   </aside>
 </section>
@@ -2320,34 +2320,21 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
     <p data-s="0">We're starting right here in Mundelein, with students after practice and the families and teams who feed a crowd.</p>
   </aside>
 </section>
-<section class="slide" id="s-value" data-title="Elevator pitch: Let It Crust" data-tone="dark" data-time="7" data-steps="1" data-who="Elevator pitch" data-speaker="Logan">
-  <div class="pos va-line till1"><p class="disp">A new <span class="honey">favorite</span><br>every week.</p></div>
-  <div class="pos invest tag va-close at1 n">
-    <h2 class="disp">Logan Holby.<br>Slicio. <span class="honey">Let It Crust.</span></h2>
-    <p class="pill cue">Next: meet the team</p>
+<section class="slide" id="s-value" data-title="Elevator pitch: who's ready, and the team" data-tone="dark" data-time="17" data-steps="1" data-who="Elevator pitch and team introduction" data-speaker="Logan">
+  <div class="pos va-line till1"><p class="disp">So who's <span class="honey">ready</span> for a new favorite every week?</p></div>
+  <div class="vt-team">
+    <div class="team-top at1 n"><div><p class="kicker">Logan Holby, CEO and founder</p><h2 class="disp">This is <span class="honey">my team.</span></h2></div></div>
+    <ul class="team-grid">
+      <li class="pcard at1" style="--d:.15s"><div class="portrait offset"><img src="assets/team/logan.webp" alt="Logan Holby"></div><div><p class="pill honey role">CEO and Founder</p><h3 class="disp">Logan Holby</h3></div></li>
+      <li class="pcard at1" style="--d:.3s"><div class="portrait offset"><img src="assets/team/christian.webp" alt="Christian Saucedo"></div><div><p class="pill honey role">COO</p><h3 class="disp">Christian Saucedo</h3></div></li>
+      <li class="pcard at1" style="--d:.45s"><div class="portrait offset"><img src="assets/team/nino.webp" alt="Nino Maniscalco"></div><div><p class="pill honey role">CMO</p><h3 class="disp">Nino Maniscalco</h3></div></li>
+      <li class="pcard at1" style="--d:.6s"><div class="portrait offset"><img src="assets/team/connor.webp" alt="Connor Russell"></div><div><p class="pill honey role">CFO</p><h3 class="disp">Connor Russell</h3></div></li>
+    </ul>
   </div>
+  <div class="pos we-are at1 z" style="--d:1.1s"><h2 class="disp">Slicio. Let It Crust.</h2></div>
   <aside class="notes script">
-    <p data-s="0">A new favorite every week.</p>
-    <p data-s="1">I'm Logan Holby, and this is Slicio. Let It Crust.</p>
-  </aside>
-</section>
-<section class="slide" id="s-team" data-title="Meet the team" data-tone="dark" data-time="20" data-steps="0" data-who="Team introduction" data-speaker="All four">
-  <div class="team-top">
-    <div>
-      <p class="kicker rv">Meet the team</p>
-      <h2 class="disp rv" style="--d:.1s">Four students. <span class="honey">Four roles.</span></h2>
-    </div>
-  </div>
-  <ul class="team-grid">
-    <li class="pcard rv" style="--d:.3s"><div class="portrait offset"><img src="assets/team/logan.webp" alt="Logan Holby"></div><div><p class="pill honey role">CEO</p><h3 class="disp">Logan Holby</h3></div></li>
-    <li class="pcard rv" style="--d:.45s"><div class="portrait offset"><img src="assets/team/christian.webp" alt="Christian Saucedo"></div><div><p class="pill honey role">COO</p><h3 class="disp">Christian Saucedo</h3></div></li>
-    <li class="pcard rv" style="--d:.6s"><div class="portrait offset"><img src="assets/team/nino.webp" alt="Nino Maniscalco"></div><div><p class="pill honey role">CMO</p><h3 class="disp">Nino Maniscalco</h3></div></li>
-    <li class="pcard rv" style="--d:.75s"><div class="portrait offset"><img src="assets/team/connor.webp" alt="Connor Russell"></div><div><p class="pill honey role">CFO</p><h3 class="disp">Connor Russell</h3></div></li>
-  </ul>
-  <div class="pos we-are rv z" style="--d:1.7s"><h2 class="disp">We are Slicio.</h2></div>
-  <aside class="notes">
-    <p class="do">Each person says one line, in this order, then all four together.</p>
-    <p data-s="0">Logan: "I'm Logan Holby, CEO." Christian: "I'm Christian Saucedo, COO: I run operations." Nino: "I'm Nino Maniscalco, CMO: I cook and run our marketing." Connor: "I'm Connor Russell, CFO: I run the numbers." All four: "We are Slicio."</p>
+    <p data-s="0">So who's ready for a new favorite every week?</p>
+    <p data-s="1">I'm Logan Holby, CEO and founder of Slicio, and this is my team: Christian Saucedo, our COO, Nino Maniscalco, our CMO, and Connor Russell, our CFO. Let It Crust.</p>
   </aside>
 </section>
 <section class="slide" id="s-u1" data-title="Unit 1: problem, first idea, value and competition" data-tone="flour" data-time="30" data-steps="0" data-who="Unit 1: problem, solution, value, competition" data-speaker="Christian">

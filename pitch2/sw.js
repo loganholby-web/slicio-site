@@ -1,5 +1,5 @@
 /* Slicio pitch offline cache. Scope: this folder only (the pitch page and its assets). Written by docs/pitch2/build_deck.py. */
-const VERSION = 'b2df9aa6c3';
+const VERSION = 'a8f90e44e2';
 const CACHE = 'slicio-pitch2-' + VERSION;
 const ASSETS = [
 "./",
@@ -81,7 +81,9 @@ const ASSETS = [
 const SCOPE_PATH = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's normal web cache, so a new version never stores an old file that the browser
+  // kept from an earlier visit (Dec 7: the Mac copy kept the old 4 s voice under the new 14 s captions).
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -122,7 +124,7 @@ const filling = new Set();
 function fillCache(url) {
   if (filling.has(url)) return;
   filling.add(url);
-  fetch(url).then((resp) => { if (resp && resp.ok && resp.status === 200) return caches.open(CACHE).then((c) => c.put(url, resp)); })
+  fetch(url, { cache: 'reload' }).then((resp) => { if (resp && resp.ok && resp.status === 200) return caches.open(CACHE).then((c) => c.put(url, resp)); })
     .catch(() => { /* try again next time */ }).then(() => filling.delete(url));
 }
 
