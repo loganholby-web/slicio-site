@@ -2260,8 +2260,12 @@ body:not(.reader) #s-value .va-close{top:170px;bottom:var(--bot)}
     <div class="ring" id="cr1"></div><div class="ring r2" id="cr2"></div>
     <img id="vlogo" src="assets/logo/stacked-white-1024.webp" alt="">
     <div class="vb vb-welcome" data-start="0.000" data-end="0.880" data-rings="1"><div class="vt"><span class="vl"><span class="w honey pop" data-s="0.000">Benvenuti!</span></span></div></div>
-    <div class="vb vb-this" data-start="1.400" data-end="2.680" data-rings="0" data-logo="1"><div class="vt"><span class="vl"><span class="w pop" data-s="1.400">This</span> <span class="w pop" data-s="1.740">is</span> <span class="w honey pop" data-s="1.960">Slicio!</span></span></div></div>
-    <div class="vb vb-crust" data-start="2.830" data-end="3.600" data-rings="0" data-logo="1"><div class="vt"><span class="vl"><span class="w pop" data-s="2.830">Let</span> <span class="w pop" data-s="3.140">It</span> <span class="w rd pop" data-s="3.320">Crust!</span></span></div></div>
+    <div class="vb vb-sunday" data-start="1.300" data-end="3.270" data-rings="2"><div class="vt"><span class="vl"><span class="w pop" data-s="1.300">Every</span> <span class="w honey pop" data-s="1.560">Sunday,</span></span><span class="vl"><span class="w pop" data-s="2.030">the</span> <span class="w pop" data-s="2.190">board</span> <span class="w honey pop" data-s="2.550">resets!</span></span></div></div>
+    <div class="vb vb-three" data-start="3.590" data-end="5.530" data-rings="0"><span class="num3" aria-hidden="true">3</span><div class="vt"><span class="vl"><span class="w pop" data-s="3.590">Three</span> <span class="w pop" data-s="3.970">new</span></span><span class="vl"><span class="w honey pop" data-s="4.350">giant</span> <span class="w honey pop" data-s="4.910">slices.</span></span></div></div>
+    <div class="vb vb-pie" data-start="5.870" data-end="8.310" data-rings="0"><div class="vt"><span class="vl"><span class="w pop" data-s="5.870">Each</span> <span class="w pop" data-s="6.090">one,</span></span><span class="vl"><span class="w pop" data-s="6.350">a</span> <span class="w honey pop" data-s="6.590" data-act="qpop">quarter</span> <span class="w pop" data-s="6.950">of</span> <span class="w pop" data-s="7.130">a</span></span><span class="vl"><span class="w honey pop" data-s="7.370">sixteen<span class="hy">-</span>inch</span> <span class="w honey pop" data-s="7.910">pie.</span></span></div><svg class="pie vpie" data-pie="1" viewBox="-440 -440 880 880" aria-hidden="true"></svg></div>
+    <div class="vb vb-rate" data-start="8.660" data-end="11.150" data-rings="2"><div class="vt"><span class="vl"><span class="w pop" data-s="8.660">Rate</span> <span class="w pop" data-s="8.870">it.</span></span><span class="vl"><span class="w pop" data-s="9.220">Vote</span> <span class="w pop" data-s="9.450">on</span> <span class="w pop" data-s="9.630">it.</span></span><span class="vl small"><span class="w pop" data-s="10.000">Come</span> <span class="w pop" data-s="10.210">back</span> <span class="w pop" data-s="10.410">for</span></span><span class="vl small"><span class="w pop" data-s="10.570">the</span> <span class="w honey pop" data-s="10.690">next</span> <span class="w honey pop" data-s="10.870">one!</span></span></div></div>
+    <div class="vb vb-this" data-start="11.530" data-end="12.810" data-rings="0" data-logo="1"><div class="vt"><span class="vl"><span class="w pop" data-s="11.530">This</span> <span class="w pop" data-s="11.870">is</span> <span class="w honey pop" data-s="12.090">Slicio!</span></span></div></div>
+    <div class="vb vb-crust" data-start="12.960" data-end="13.730" data-rings="0" data-logo="1"><div class="vt"><span class="vl"><span class="w pop" data-s="12.960">Let</span> <span class="w pop" data-s="13.270">It</span> <span class="w rd pop" data-s="13.450">Crust!</span></span></div></div>
     <div class="skip">Any key skips</div>
   </div>
 
@@ -2669,7 +2673,7 @@ if (REDUCE) document.documentElement.classList.add('reduce');
 var stage = $('#stage');
 var slides = $$('.slide');
 var TOTAL = slides.length;
-var COLD_S = 6;
+var COLD_S = 17;
 var WARN_MS = 420000;  // Unit 2 limit is 5 to 8 minutes: amber at 7:00
 var OVER_MS = 480000;  // red at 8:00
 var BC = ('BroadcastChannel' in window) ? new BroadcastChannel('slicio-pitch2-1') : null;
@@ -3133,8 +3137,8 @@ function toggleMusic() {
    element's playhead (requestAnimationFrame), never from timers, so the captions cannot drift from the sound. If the voice
    cannot play, the same captions run from a clock that starts when the voice would have. */
 var VO_DELAY = 0.8;   // seconds after Begin before the voice starts
-var VO_UP = 3.75;     // voice time after "Let It Crust!" when the music comes back up
-var VO_END = 5.3;     // voice time when the cold open hands over to slide 1
+var VO_UP = 13.88;    // voice time after "Let It Crust!" when the music comes back up (Unit 1 value minus the 0.27 s cut)
+var VO_END = 15.43;   // voice time when the cold open hands over to slide 1
 var DUCK = 0.18;      // music volume under the voice
 var VSYNC = (parseFloat(qs.get('vsync')) || 0) / 1000;  // ?vsync=60 lights the captions 60 ms earlier (for slow speakers or Bluetooth)
 var VO = { el: null, began: false, live: false, fb: false, failed: false, ended: false, endedAt: 0, beganAt: 0, dur: 3.967 };
