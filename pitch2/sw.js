@@ -1,5 +1,5 @@
 /* Slicio pitch offline cache. Scope: this folder only (the pitch page and its assets). Written by docs/pitch2/build_deck.py. */
-const VERSION = '634aaf7ba8';
+const VERSION = '5c5028ace6';
 const CACHE = 'slicio-pitch2-' + VERSION;
 const ASSETS = [
 "./",
@@ -78,7 +78,13 @@ const ASSETS = [
 "assets/video/story.mp4",
 "assets/video/tasting.jpg",
 "assets/video/tasting.mp4",
-"assets/voice.mp3"
+"assets/voice.mp3",
+"assets/xmas/LICENSE-fluentui-emoji.txt",
+"assets/xmas/deer.webp",
+"assets/xmas/hat.webp",
+"assets/xmas/kid.webp",
+"assets/xmas/snowman.webp",
+"assets/xmas/tree.webp"
 ];
 const SCOPE_PATH = new URL('./', self.location).pathname;
 

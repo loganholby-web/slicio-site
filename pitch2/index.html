@@ -2316,15 +2316,20 @@ html:not(.unlocked) audio,html:not(.unlocked) video{visibility:hidden}
 #gate #g-msg{min-height:26px;font-weight:700;font-size:20px;color:#ffe08a}
 
 /* ================= Christmas version (?xmas=1, Dec 7): snow, lights, Santa hats, Buon Natale outro ================= */
-#intro .xmasbtn{position:absolute;left:60px;bottom:50px;font:inherit;font-weight:800;font-size:26px;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:10px 24px;cursor:pointer;z-index:2}
+#intro .xmasbtn{position:absolute;left:44px;bottom:22px;font:inherit;font-weight:800;font-size:26px;letter-spacing:.06em;color:#fff;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.7);border-radius:999px;padding:10px 24px;cursor:pointer;z-index:2}
 #intro .xmasbtn:hover,#intro .xmasbtn:focus-visible{background:#fff;color:var(--red);outline:none}
 body.reader #intro .xmasbtn{display:none}
 .hatwrap{position:relative;display:inline-block;line-height:0}
 .hatwrap>img{height:100%;width:auto;display:block}
-.hatwrap .hat{display:none;position:absolute;left:25%;top:-13%;width:33%;height:auto;transform:rotate(9deg);transform-origin:50% 90%;overflow:visible;filter:drop-shadow(0 .4em .6em rgba(0,0,0,.25))}
+.hatwrap .hat{display:none;position:absolute;left:66.5%;top:3%;width:26%;height:auto;filter:drop-shadow(0 .25em .4em rgba(0,0,0,.3))}   /* same place as the hat on the app's Christmas icon: on the crust tip */
+#intro .hatwrap .hat{filter:brightness(.82) saturate(1.15) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 .25em .4em rgba(0,0,0,.3))}   /* red hat on the red intro: a thin white edge so it reads */
 html.xmas .hatwrap .hat{display:block}
 #snow,#xlights{display:none}
 html.xmas #snow{display:block;position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:150;pointer-events:none}
+#snowback{display:none}
+html.xmas #snowback{display:block;position:absolute!important;left:0;top:0;width:1920px;height:1080px;margin:0!important;pointer-events:none}
+.phatbox{position:absolute;inset:0;overflow:hidden;border-radius:10px;z-index:2;pointer-events:none}
+.pcard .portrait img.phat,.slide .pcard .portrait img.phat{position:absolute;height:auto;object-fit:fill;border-radius:0;background:none;transform:rotate(-32deg);transform-origin:39.2% 66.5%;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
 html.xmas #xlights{display:block;position:absolute;left:calc(-10px - var(--extx,0px));right:calc(-10px - var(--extx,0px));top:calc(-6px - var(--exty,0px));height:56px;z-index:149;pointer-events:none}
 #xlights .wire,#festa .f-lights .wire{position:absolute;left:0;top:0;width:100%;height:100%}
 .bulb{position:absolute;top:66%;width:15px;height:23px;margin-left:-7.5px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:var(--c);box-shadow:0 0 14px 4px var(--g);animation:twinkle 3.2s var(--d,0s) ease-in-out infinite;will-change:opacity}
@@ -2332,6 +2337,8 @@ html.xmas #xlights{display:block;position:absolute;left:calc(-10px - var(--extx,
 .bulb.r{--c:#ff3b3b;--g:rgba(255,60,60,.75)}.bulb.g{--c:#3ddc6e;--g:rgba(61,220,110,.7)}.bulb.y{--c:#ffd24a;--g:rgba(255,210,74,.8)}.bulb.b{--c:#58b4ff;--g:rgba(88,180,255,.75)}.bulb.w{--c:#fff6dc;--g:rgba(255,246,220,.8)}
 @keyframes twinkle{0%,100%{opacity:1}45%{opacity:.5}60%{opacity:.95}}   /* opacity only: runs on the GPU compositor, no repaints */
 @media (prefers-reduced-motion:reduce){.bulb{animation:none}}
+html.xmas-lite .bulb{animation:none;box-shadow:0 0 8px 2px var(--g)}   /* weak computers: lights glow but do not blink */
+html.xmas-lite #festa .f-stars i{animation:none;opacity:.7}
 /* outro, Christmas */
 #festa .f-grazie .xm,#festa .f-lights,#festa .f-stars,#festa .f-snow{display:none}
 html.xmas #festa .f-grazie .std,html.xmas #festa .f-bunting{display:none}
@@ -2345,49 +2352,60 @@ html.xmas #festa .f-stars{display:block;position:absolute;inset:0;z-index:1;opac
 html.xmas #festa.on .f-stars{opacity:1}
 #festa .f-stars i{position:absolute;width:calc(.9vmin*var(--z));height:calc(.9vmin*var(--z));background:#fff6d0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:starTw 2.6s var(--d) ease-in-out infinite}
 @keyframes starTw{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
-html.xmas #festa .f-snow{display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#festa .f-snowtop{display:none}
+html.xmas #festa .f-snow,html.xmas #festa .f-snowtop{display:block;position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}
+html.xmas #festa .f-snowtop{z-index:6}
 html.xmas #festa .f-now{z-index:4}
 #intro .songbtn{bottom:120px}
 #intro .xmasbtn[hidden]{display:none}
-/* Christmas visitors (one at a time, rare, only in empty spots) */
+/* Christmas visitors: 3D clip art (Microsoft Fluent Emoji, MIT licence), one at a time, only on fallen snow */
 #xcameo{display:none}
 html.xmas #xcameo{display:block;position:absolute;inset:0;z-index:148;pointer-events:none;overflow:visible}
-.cam{position:absolute;opacity:0;transform:translateY(60%);transition:transform .9s cubic-bezier(.2,1.25,.4,1),opacity .5s}
-.cam .xa{display:block;width:100%;height:100%;overflow:visible}
+.cam{position:absolute;opacity:0;transform:translateY(70%);transition:transform .9s cubic-bezier(.2,1.25,.4,1),opacity .2s}
+.cam>img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
 .cam.in{opacity:1;transform:none}
-.cam.out{opacity:0;transform:translateY(70%);transition:transform .8s ease-in,opacity .6s .2s}
+.cam.out{opacity:0;transform:translateY(80%);transition:transform .8s ease-in,opacity .6s .2s}
 .cam.blown{opacity:0;transform:translate(var(--gx),-40px) rotate(calc(var(--gx) / 30));transition:transform .8s ease-in,opacity .7s}
-.cam-city{left:0!important;right:0;width:auto!important}
-.cam-city.in{opacity:.9}
-.cam-santa{height:auto;transform:none;transition:opacity .4s}
-.cam-santa.in{animation:sleigh 7s linear forwards}
-.cam-santa.out,.cam-santa.blown{transition:opacity .4s}
-@keyframes sleigh{0%{transform:translate(0,0)}50%{transform:translate(calc(var(--fly) / 2),-26px)}100%{transform:translate(var(--fly),6px)}}
-.xa.reindeer .lg{transform-box:fill-box;transform-origin:50% 0}
-.cam-reindeer.in .lg.f,.cam-reindeer.in .lg.b2,.fs-deer .lg.f,.fs-deer .lg.b2{animation:step .6s ease-in-out infinite alternate}
-.cam-reindeer.in .lg.b,.cam-reindeer.in .lg.f2,.fs-deer .lg.b,.fs-deer .lg.f2{animation:step .6s ease-in-out infinite alternate-reverse}
-@keyframes step{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-.cam-reindeer.in{animation:trot 6.5s ease-in-out forwards}
-@keyframes trot{0%{translate:0 0}100%{translate:-70px 0}}
-.xa.tree .orn circle{animation:twinkle 2.6s ease-in-out infinite}.xa.tree .orn circle:nth-child(2n){animation-delay:-1.2s}
-.xa.city .win{animation:twinkle 4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.cam,.fs-santa{display:none}}
+.cam-reindeer.in>img{animation:deerwalk var(--life) linear forwards,bob .45s ease-in-out infinite alternate}
+@keyframes deerwalk{from{translate:0 0}to{translate:-150px 0}}
+@keyframes bob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-4px) rotate(1deg)}}
+.cam-santa{transition:transform 1.6s cubic-bezier(.2,1.1,.4,1),opacity .6s}
+.cam-santa.in>img{animation:peek 2.2s ease-in-out .9s infinite alternate}
+@keyframes peek{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+/* a kid rolling a snowball: the ball grows and turns as he pushes it along */
+.kidrun{position:absolute;right:0;bottom:0;height:100%;aspect-ratio:1.66}
+.cam .kidrun>img,#festa .f-scene .kidrun>img{position:absolute;right:0;left:auto;bottom:0;height:100%;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.kidrun .ball{position:absolute;bottom:0;left:0;width:51.8%;aspect-ratio:1;border-radius:50%;transform-origin:50% 50%;   /* sized and placed so his front hand is on the ball */
+  background:radial-gradient(circle at 34% 30%,#fff 0,#f3f7fc 38%,#cfdbe8 78%,#aebfd2 100%);box-shadow:inset -6px -8px 14px rgba(90,120,160,.25),0 6px 8px rgba(0,0,0,.2)}
+.cam-kid.in .kidrun{animation:roll var(--life) linear forwards}
+.cam-kid.in .kidrun .ball{animation:ballgrow var(--life) linear forwards}
+@keyframes roll{from{translate:0 0}to{translate:calc(100% - 330px) 0}}
+@keyframes ballgrow{from{rotate:0deg}to{rotate:-400deg}}
+@media (prefers-reduced-motion:reduce){.cam{display:none}}
 /* the Christmas outro scene */
 #festa .f-scene{display:none}
-html.xmas #festa .f-scene{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s 1.2s}
+html.xmas #festa .f-scene{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .8s 2.4s;
+  --sm:min(20vh,15vw);--tb:min(26vh,18vw);--ts:min(18vh,12vw);--rd:min(14vh,9.5vw);--kd:min(12vh,8vw);--hs:min(12vh,8vw)}
 html.xmas #festa.on .f-scene{opacity:1}
-#festa .f-scene>div{position:absolute;bottom:0}
-#festa .f-scene .xa{display:block;width:100%;height:100%;overflow:visible}
-#festa .fs-city{left:0;right:0;height:13vh;opacity:.85}
-#festa .f-scene{--sm:min(24vh,17vw);--kd:min(17vh,11vw);--tb:min(30vh,20vw);--ts:min(20vh,13vw);--rd:min(15vh,10vw)}
-#festa .fs-snowman{left:2vw;height:var(--sm);aspect-ratio:120/186;bottom:1vh}
-#festa .fs-kids{left:calc(3vw + var(--sm) * 120 / 186);height:var(--kd);aspect-ratio:250/160;bottom:.5vh}
-#festa .fs-tree{right:2vw;height:var(--tb);aspect-ratio:120/176}
-#festa .fs-tree.t2{right:calc(2vw + var(--tb) * 0.4);height:var(--ts)}
-#festa .fs-deer{right:calc(3vw + var(--tb) * 0.4 + var(--ts) * 120 / 176);height:var(--rd);aspect-ratio:170/150;bottom:.5vh}
-#festa .fs-santa{top:10.5vh;bottom:auto;left:0;width:25vh;height:8vh;animation:sky 9s linear infinite}
-@keyframes sky{0%{transform:translateX(-40vh)}55%{transform:translateX(110vw) translateY(-3vh)}100%{transform:translateX(110vw)}}
-html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.2vmin;padding:.5vmin 2vmin;border-radius:99px;background:rgba(12,40,24,.82);white-space:nowrap;font-size:2.2vmin}
+#festa .f-scene img{position:absolute;bottom:0;height:auto;filter:drop-shadow(0 .5vmin .7vmin rgba(0,0,0,.3))}
+#festa .fs-snowman{left:2vw;height:var(--sm);width:auto}
+#festa .fs-tree{right:1vw;height:var(--tb);width:auto}
+#festa .fs-tree.t2{right:calc(2vw + var(--tb) * 0.5);height:var(--ts)}
+#festa .fs-deer{right:calc(3vw + var(--tb) * 0.5 + var(--ts) * 0.64);height:var(--rd);width:auto}
+#festa .fs-kid{position:absolute;bottom:0;left:calc(4vw + var(--sm) * 0.9 + var(--kd) * 1.3);height:var(--kd);width:calc(var(--kd) * 1.66)}
+#festa .fs-kid .kidrun{animation:rollback 9s ease-in-out infinite alternate}
+#festa .fs-kid .kidrun .ball{animation:ballspin 9s ease-in-out infinite alternate}
+#festa .fs-kid img{position:absolute}
+@keyframes rollback{from{translate:0 0}to{translate:calc(var(--kd) * -1.2) 0}}
+@keyframes ballspin{from{rotate:0deg}to{rotate:-360deg}}
+html.xmas #festa .f-lights{z-index:4}
+[data-tone="red"] .bulb{animation:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 0 12px 3px var(--g)}   /* on the red intro: steady, with a thin light edge so red and green bulbs show */
+[data-tone="red"] .bulb.r{--c:#ff8a8a}
+[data-tone="flour"] .bulb{animation:none}   /* on cream slides: steady lights, white ones turned warm gold with a thin edge so every bulb shows */
+[data-tone="flour"] .bulb.w{--c:#f3bd45;--g:rgba(243,189,69,.55);box-shadow:0 0 0 1px rgba(130,90,20,.4),0 0 12px 3px var(--g)}
+html.xmas #festa .f-fall{z-index:3}   /* the falling pizzas are in front of the falling snow */
+#festa .f-now.lyric{font-size:2.6vmin}
+html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.2vmin;padding:.5vmin 2vmin;border-radius:99px;background:#0f3a21;white-space:nowrap;font-size:2.2vmin}
 </style>
 </head>
 <body class="mode-intro">
@@ -2430,7 +2448,7 @@ html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.
   <!-- intro -->
   <div id="intro">
     <p class="eyebrow">Unit 2 Shareback &middot; incubatorEDU &middot; Mundelein High School</p>
-    <span class="hatwrap logo"><img src="assets/logo/stacked-white-1024.webp" alt="Slicio Pizza"><svg class="hat" viewBox="0 0 200 165" aria-hidden="true"><defs><linearGradient id="HATG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3262b"/><stop offset=".65" stop-color="#c81c22"/><stop offset="1" stop-color="#9c1218"/></linearGradient></defs><path d="M22 128 C34 82 80 34 142 22 C172 16 194 38 186 70 C174 58 158 56 146 64 C146 88 156 110 176 128 Z" fill="url(#HATG)"/><path d="M146 64 C146 88 156 110 176 128 L150 128 C138 108 136 84 146 64 Z" fill="#000" opacity=".14"/><rect x="8" y="118" width="184" height="40" rx="20" fill="#fff"/><g fill="#e6ecf2"><circle cx="34" cy="146" r="5"/><circle cx="66" cy="132" r="4"/><circle cx="98" cy="148" r="5"/><circle cx="132" cy="131" r="4"/><circle cx="164" cy="146" r="5"/></g><circle cx="186" cy="74" r="18" fill="#fff"/><circle cx="191" cy="69" r="6" fill="#e6ecf2"/></svg></span>
+    <span class="hatwrap logo"><img src="assets/logo/stacked-white-1024.webp" alt="Slicio Pizza"><img class="hat" src="assets/xmas/hat.webp" alt=""></span>
     <p class="tag">Let It Crust.</p>
     <button class="begin" id="begin" type="button">Begin presentation</button>
     <a class="pdf" href="Slicio_Pitch.pdf">PDF backup</a>
@@ -2633,7 +2651,7 @@ html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.
       <li class="at4">6 crusts = 1 free slice</li>
     </ul>
   </div>
-  <figure class="pos dm-vid rv z" style="--d:.15s"><video src="assets/video/demo.mp4" poster="assets/video/demo.jpg" data-rate="2" muted loop playsinline preload="metadata"></video></figure>
+  <figure class="pos dm-vid rv z" style="--d:.15s"><video src="assets/video/demo.mp4" poster="assets/video/demo.jpg" data-rate="2" data-slow="4.9" muted loop playsinline preload="metadata"></video></figure>
   <aside class="notes">
     <p data-s="0">Christian. This is the demo they saw. Every Sunday at noon, three new slices go on the board. In the app you see the board, tap a slice for what's on it, and vote for the Slice of the Month. Every slice earns a crust, and 6 crusts earn a free slice.</p>
     <p class="must">Must say: 3 new slices every Sunday at noon. 6 crusts = 1 free slice.</p>
@@ -2826,6 +2844,7 @@ html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.
   <div id="xcameo" aria-hidden="true"></div>
   <div id="xlights" aria-hidden="true"></div>
   <canvas id="snow" width="1920" height="1080" aria-hidden="true"></canvas>
+  <canvas id="snowback" width="1920" height="1080" aria-hidden="true"></canvas>
 </div>
 <form id="songlock" hidden autocomplete="off"><p class="sl-t">Unlock the ending song</p><input id="sl-pw" type="password" aria-label="Song password" placeholder="Password" spellcheck="false"><button type="submit">Unlock</button><p id="sl-msg" role="status"></p><button type="button" id="sl-x" aria-label="Close">&times;</button></form>
 <!-- festa: full-screen Italian celebration while the outro song plays (deck.js festa()) -->
@@ -2834,9 +2853,10 @@ html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.
   <div class="f-lights"></div>
   <div class="f-scene" aria-hidden="true"></div>
   <div class="f-bunting"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="f-center"><p class="f-grazie"><span class="std">Grazie mille!</span><span class="xm">Buon Natale!</span></p><span class="hatwrap f-logo"><img src="assets/logo/stacked-white-1024.webp" alt=""><svg class="hat" viewBox="0 0 200 165" aria-hidden="true"><defs><linearGradient id="HATG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3262b"/><stop offset=".65" stop-color="#c81c22"/><stop offset="1" stop-color="#9c1218"/></linearGradient></defs><path d="M22 128 C34 82 80 34 142 22 C172 16 194 38 186 70 C174 58 158 56 146 64 C146 88 156 110 176 128 Z" fill="url(#HATG2)"/><path d="M146 64 C146 88 156 110 176 128 L150 128 C138 108 136 84 146 64 Z" fill="#000" opacity=".14"/><rect x="8" y="118" width="184" height="40" rx="20" fill="#fff"/><g fill="#e6ecf2"><circle cx="34" cy="146" r="5"/><circle cx="66" cy="132" r="4"/><circle cx="98" cy="148" r="5"/><circle cx="132" cy="131" r="4"/><circle cx="164" cy="146" r="5"/></g><circle cx="186" cy="74" r="18" fill="#fff"/><circle cx="191" cy="69" r="6" fill="#e6ecf2"/></svg></span><p class="f-tag">Let It Crust.</p></div>
+  <div class="f-center"><p class="f-grazie"><span class="std">Grazie mille!</span><span class="xm">Buon Natale!</span></p><span class="hatwrap f-logo"><img src="assets/logo/stacked-white-1024.webp" alt=""><img class="hat" src="assets/xmas/hat.webp" alt=""></span><p class="f-tag">Let It Crust.</p></div>
   <p class="f-now"><span class="f-note">&#9834;</span> Sarà perché ti amo &middot; Ricchi e Poveri <span class="f-note n2">&#9835;</span></p>
   <canvas class="f-snow" aria-hidden="true"></canvas>
+  <canvas class="f-snowtop" aria-hidden="true"></canvas>
   <div class="f-flag"><i></i><i></i><i></i></div>
 </div>
 </div>
@@ -3747,7 +3767,15 @@ function registerSW() {
    1.2 s later while its slide is still on screen, it is loaded again and played, up to 3 tries. */
 function playVid(v, slide, tries) {
   v.muted = true; v.defaultMuted = true; v.volume = 0; v.loop = true; v.playsInline = true;
-  var rate = parseFloat(v.getAttribute('data-rate')); if (rate > 0) { v.defaultPlaybackRate = rate; v.playbackRate = rate; }  // data-rate speeds a video up (slide 9 demo: 2x so 30 s ends in 15 s, Dec 7)
+  var rate = parseFloat(v.getAttribute('data-rate')); if (rate > 0) { v.defaultPlaybackRate = rate; v.playbackRate = rate; }  // data-rate speeds a video up (slide 9 demo: 2x, Dec 7)
+  // data-slow: the first part (seconds) plays at normal speed (slide 9: the pizza shots, Logan Dec 7), the rest at data-rate
+  var slow = parseFloat(v.getAttribute('data-slow'));
+  if (rate > 0 && slow > 0 && !v._seg) {
+    v._seg = true;
+    var seg = function () { var want = v.currentTime < slow ? 1 : rate; if (v.playbackRate !== want) v.playbackRate = want; };
+    if (v.requestVideoFrameCallback) { var vf = function () { seg(); v.requestVideoFrameCallback(vf); }; v.requestVideoFrameCallback(vf); }
+    v.addEventListener('timeupdate', seg); v.addEventListener('seeked', seg); v.addEventListener('play', seg);
+  }
   if (v.error || v.readyState === 0 && v.networkState === 3) { try { v.load(); } catch (e) { /* ignore */ } }
   var t0 = v.currentTime, p;
   try { p = v.play(); } catch (e) { p = null; }
@@ -3781,73 +3809,103 @@ function fillIn() {
 }
 
 /* ================================================================ Christmas version (?xmas=1, Logan Dec 7)
-   Snow falls on every slide and settles on the tops of boxes and text (some flakes bounce first).
-   Every slide change blows it all away with an icy gust, then fresh snow falls on the new slide.
-   The outro festa becomes "Buon Natale!": lights, Santa hat, stars and heavy snow that piles on the words. */
+   Snow falls on every slide BEHIND the words and pictures, and settles on their real outlines: the curve of each
+   letter, the shape of each picture (measured from its pixels), the round corners of each box. Snow slides off
+   anything steep and off round corners. Anything still animating in gets no snow until it stops, and snow on
+   anything that moves or disappears falls off. Every slide change blows it all away with an icy gust.
+   Built for slow laptops: at most 30 frames a second, flakes stamped from small pre-drawn pictures, outlines
+   measured once and cached, the snow caps only redrawn when they change, and less snow if frames run slow. */
 var XMAS = qs.get('xmas') === '1';
-var snowStage = null, snowFesta = null, snowRaf = 0, snowLast = 0;
+var snowStage = null, snowFesta = null, snowRaf = 0, snowLast = 0, snowQ = 1, snowCost = 0, snowPoke = 0, snowBusy = false;
+/* weak computers (few cores or little memory, or ?lite=1) start light: less snow, half-resolution flakes, lights that
+   glow without blinking. On any computer a watchdog watches the real frame rate (drawing included) and lowers the snow
+   until the slides run at the screen's full speed again. */
+var SNOW_LITE = qs.get('lite') === '1' || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+var snowGap = 0, snowBest = 1e9, snowSlow = 0, snowFast = 0, snowCalmAt = 0, snowLiteN = 0, SNOW_HW_LITE = SNOW_LITE, snowRes = SNOW_LITE ? 0.5 : 1, snowFps = SNOW_LITE ? 41 : 31;
+if (SNOW_LITE) snowQ = 0.6;
+var BINS = 4;   // snow is tracked in 4 px columns
 
-function Snow(cv, o) {
-  this.cv = cv; this.cx = cv.getContext('2d'); this.o = o;
-  this.f = []; this.surf = []; this.sMap = {}; this.gust = 0; this.gustDir = -1; this.streaks = []; this.acc = 0; this.on = true; this.surfT = 0; this.pause = 0;
+function Snow(back, front, o) {
+  this.bk = back; this.bx = back.getContext('2d'); this.fr = front; this.fx = front.getContext('2d');
+  this.o = o; this.f = []; this.surf = []; this.sMap = {}; this.gust = 0; this.gustDir = -1; this.acc = 0;
+  this.on = true; this.gust = -1; this.surfT = 0; this.pause = 0; this.dirty = true; this.capT = 0; this.fresh = 0; this.calm = 0; this.busy = false;
 }
 Snow.prototype.size = function () {
-  var w = this.o.w(), h = this.o.h(), d = this.o.dpr ? (window.devicePixelRatio || 1) : 1;
-  if (this.cv.width !== Math.round(w * d) || this.cv.height !== Math.round(h * d)) { this.cv.width = Math.round(w * d); this.cv.height = Math.round(h * d); }
-  this.W = w; this.H = h; this.D = d;
+  var w = this.o.w(), h = this.o.h(), d = this.o.dpr ? Math.min(SNOW_LITE ? 1 : 1.5, window.devicePixelRatio || 1) : 1, R = this.o.back();
+  this.W = w; this.H = h; this.D = d; this.R = R; this.DB = d * snowRes;   // the falling flakes can be drawn at lower resolution
+  var fw = Math.round(w * d), fh = Math.round(h * d), bw = Math.round(R.w * this.DB), bh = Math.round(R.h * this.DB);
+  if (this.fr.width !== fw || this.fr.height !== fh) { this.fr.width = fw; this.fr.height = fh; this.dirty = true; }
+  if (this.bk.width !== bw || this.bk.height !== bh) { this.bk.width = bw; this.bk.height = bh; }
 };
 Snow.prototype.refresh = function () {
-  snowZones = [];
-  var list = this.o.surfaces ? this.o.surfaces() : []; this.zones = snowZones; var old = this.sMap, map = {}, out = [];
-  var BIN = this.o.bin || 6;
+  snowBusy = false;
+  var list = this.o.surfaces(), old = this.sMap, map = {}, out = [];
+  this.busy = snowBusy;
   for (var i = 0; i < list.length; i++) {
-    var s = list[i]; if (s.x2 - s.x1 < 8) continue;
+    var s = list[i], n = s.top.length; if (n < 2 || map[s.k]) continue;
     var p = old[s.k];
-    if (p && Math.abs(p.x1 - s.x1) < 4 && Math.abs(p.x2 - s.x2) < 4 && Math.abs(p.y - s.y) < 3) { p.dy = s.y - p.y; p.y = s.y; p.x1 = s.x1; p.x2 = s.x2; map[s.k] = p; out.push(p); }
-    else { s.h = new Float32Array(Math.ceil((s.x2 - s.x1) / BIN) + 1); s.dy = 0; map[s.k] = s; out.push(s); }
+    if (p && p.top.length === n && Math.abs(p.x1 - s.x1) < 3 && Math.abs(p.top0 - s.top0) < 3) {   // same place: it keeps its snow
+      if (Math.abs(p.x1 - s.x1) > 0.01 || Math.abs(p.top0 - s.top0) > 0.01) this.dirty = true;
+      p.x1 = s.x1; p.x2 = s.x2; p.top = s.top; p.top0 = s.top0; p.rr = s.rr; p.cap = s.cap; map[s.k] = p; out.push(p);
+    } else { s.h = new Float32Array(n); map[s.k] = s; out.push(s); if (p) this.shed(p); }
   }
-  // ground: the bottom edge
-  var g = old.__ground || { k: '__ground', x1: 0, x2: this.W, y: this.H, h: new Float32Array(Math.ceil(this.W / BIN) + 1), ground: true, dy: 0 };
-  g.x2 = this.W; g.y = this.H; map.__ground = g; out.push(g);
+  for (var key in old) if (!map[key] && key !== '__ground') this.shed(old[key]);   // gone, moving or animating: its snow falls off
+  var gn = Math.ceil(this.W / BINS) + 1, g = old.__ground;
+  if (!g || g.top.length !== gn) { g = { k: '__ground', x1: 0, x2: gn * BINS, top: new Float32Array(gn), h: new Float32Array(gn), ground: true }; }
+  if (g.top0 !== this.H) { g.top.fill(this.H); g.top0 = this.H; this.dirty = true; }
+  g.cap = this.o.ground; map.__ground = g; out.push(g);
   this.sMap = map; this.surf = out;
-  for (var j = 0; j < this.f.length; j++) {           // flakes resting on a surface that moved or went away fall again
-    var fl = this.f[j]; if (!fl.s) continue;
-    var su = map[fl.s.k];
-    if (su !== fl.s) { fl.s = null; fl.vy = 10; continue; }
-    if (su.dy) fl.y += su.dy;
+};
+// snow on a surface that went away falls as loose flakes
+Snow.prototype.shed = function (p) {
+  if (!p.h || this.gust > 0) return;
+  var k = this.o.k, tot = 0, H = p.h, T = p.top; for (var i = 0; i < H.length; i++) tot += H[i];
+  this.dirty = true; if (tot < 2) return;
+  var n = Math.min(24, Math.round(tot * BINS / 14));
+  for (var j = 0; j < n; j++) {
+    var b = Math.floor(Math.random() * H.length), tries = 0; while (H[b] < 0.5 && tries++ < 8) b = Math.floor(Math.random() * H.length);
+    if (!(T[b] === T[b])) continue;
+    this.f.push(this.flake(p.x1 + (b + Math.random()) * BINS, T[b] - H[b] * Math.random(), (1 + Math.random() * 1.4) * k, 10 * k));
   }
-  for (var q = 0; q < out.length; q++) out[q].dy = 0;
+};
+Snow.prototype.flake = function (x, y, r, vy) {
+  var k = this.o.k, big = r > 2.9 * k;
+  return { x: x, y: y, r: r, vx: 0, vy: vy, ph: Math.random() * 6.28, sw: (8 + Math.random() * 20) * k, big: big, rot: Math.random() * 6.28, g: 0, b: 0, slide: 0, a: 0.55 + Math.random() * 0.3 };
 };
 Snow.prototype.blow = function (dir) {
-  var k = this.o.k || 1;
-  this.gust = 1.15; this.gustDir = dir; this.pause = 0.55; this.fresh = 4.5;
+  var k = this.o.k, extra = 0;
+  this.gust = 1.15; this.gustDir = dir; this.pause = 0.55; this.fresh = 4.5; this.calm = 0;
+  var cap = Math.round(220 * snowQ);
+  for (var s = 0; s < this.surf.length && extra < cap; s++) {   // the settled snow is torn off too
+    var su = this.surf[s], H = su.h; if (!H) continue;
+    for (var b = 0; b < H.length && extra < cap; b += 3) if (H[b] > 1.5 && Math.random() < 0.5) { this.f.push(this.flake(su.x1 + b * BINS, su.top[b] - H[b], (1 + Math.random() * 1.5) * k, 0)); extra++; }
+    H.fill(0);
+  }
   for (var i = 0; i < this.f.length; i++) {
-    var fl = this.f[i]; fl.s = null; fl.g = 1;
+    var fl = this.f[i]; fl.g = 1;
     fl.vx = dir * (600 + Math.random() * 900) * k; fl.vy = -(40 + Math.random() * 260) * k;
   }
-  if (false) for (var j = 0; j < 30; j++) this.streaks.push({ x: dir < 0 ? this.W + Math.random() * this.W * 0.5 : -Math.random() * this.W * 0.5, y: Math.random() * this.H, l: (120 + Math.random() * 260) * k, v: (2200 + Math.random() * 1600) * k, a: 0.14 + Math.random() * 0.22, w: 0.8 + Math.random() * 1.1 });
-  for (var s = 0; s < this.surf.length; s++) if (this.surf[s].h) this.surf[s].h.fill(0);
+  this.dirty = true;
 };
 Snow.prototype.step = function (dt) {
-  var o = this.o, k = o.k || 1, W = this.W, H = this.H, BIN = o.bin || 6, CAP = (o.cap || 16) * k;
+  var o = this.o, k = o.k, W = this.W, H = this.H, max = Math.round(o.max * snowQ);
+  this.calm += dt;
   if (this.on && this.pause <= 0) {
-    this.fresh = Math.max(0, (this.fresh || 0) - dt);
-    this.acc += dt * o.rate * (this.fresh > 0 ? 1.8 : 1);
-    while (this.acc >= 1 && this.f.length < o.max) {
+    this.fresh = Math.max(0, this.fresh - dt);
+    this.acc += dt * o.rate * (0.45 + 0.55 * snowQ) * (this.fresh > 0 ? 1.8 : 1);
+    while (this.acc >= 1 && this.f.length < max) {
       this.acc -= 1;
-      var big = Math.random() < 0.05, r = (big ? 3 + Math.random() * 1.8 : 1.1 + Math.random() * 1.7) * k;
-      this.f.push({ x: Math.random() * (W + 200) - 100, y: -10 - Math.random() * 60, r: r, vx: 0, vy: (35 + Math.random() * 45) * k * (0.6 + r / (6 * k)), ph: Math.random() * 6.28, sw: (10 + Math.random() * 24) * k, big: big, rot: Math.random() * 6.28, s: null, g: 0, b: 0, a: 0.5 + Math.random() * 0.3 });
+      var r = (Math.random() < 0.05 ? 3 + Math.random() * 1.8 : 1.1 + Math.random() * 1.7) * k;
+      this.f.push(this.flake(Math.random() * (W + 200) - 100, -10 - Math.random() * 60, r, (35 + Math.random() * 45) * k * (0.6 + r / (6 * k))));
     }
     if (this.acc > 1) this.acc = 1;
   }
-  this.pause -= dt; if (this.gust > 0) this.gust -= dt;
+  this.pause -= dt; if (this.gust > -1) this.gust -= dt;
   var wind = this.gust > 0 ? this.gustDir * 2400 * k * Math.min(1, this.gust) : 0;
-  var keep = [];
+  var keep = [], SU = this.surf, ns = SU.length;
   for (var i = 0; i < this.f.length; i++) {
-    var f = this.f[i];
-    if (f.s) { keep.push(f); continue; }
-    var py = f.y;
-    if (f.g) { f.vx += wind * dt; f.vy += 160 * k * dt; f.vx *= 0.995; f.rot += dt * 6; }
+    var f = this.f[i], py = f.y;
+    if (f.g) { f.vx += wind * dt; f.vy += 160 * k * dt; f.vx *= 0.995; f.rot += dt * 6; if (this.gust <= -0.3) f.g = 0; }
     else {
       if (f.slide > 0) f.slide -= dt; else { f.ph += dt * 1.6; f.vx += (Math.sin(f.ph) * f.sw - f.vx) * Math.min(1, dt * 2.2); }
       var term = (35 + f.r / k * 9) * k; f.vy += (term - f.vy) * Math.min(1, dt * 1.5); f.rot += dt * 0.6;
@@ -3855,35 +3913,58 @@ Snow.prototype.step = function (dt) {
     f.x += f.vx * dt; f.y += f.vy * dt;
     if (f.x < -300 || f.x > W + 300 || f.y > H + 40) continue;
     if (!f.g && f.vy > 0) {
-      var bottom = f.y + f.r * 0.6, pb = py + f.r * 0.6, hit = null, hy = 1e9;
-      var corner = 0;
-      for (var s = 0; s < this.surf.length; s++) {
-        var su = this.surf[s]; if (f.x < su.x1 || f.x > su.x2 || f.pass === su.k) continue;
-        var dx = Math.min(f.x - su.x1, su.x2 - f.x), cy = 0;
-        if (su.rr && dx < su.rr) { var tt = su.rr - dx; cy = su.rr - Math.sqrt(Math.max(0, su.rr * su.rr - tt * tt)); }
-        var bi = Math.min(su.h.length - 1, Math.max(0, Math.floor((f.x - su.x1) / BIN))), top = su.y + cy - (cy > 0 ? 0 : su.h[bi]);
-        if (pb <= top + 1 && bottom >= top && top < hy) { hit = su; hy = top; corner = cy > 0.8 ? (f.x - su.x1 < su.x2 - f.x ? -1 : 1) : 0; }
+      var r6 = f.r * 0.6, bot = f.y + r6, pb = py + r6, hit = null, hb = 0, hy = 1e9;
+      for (var s = 0; s < ns; s++) {
+        var su = SU[s]; if (f.x < su.x1 || f.x >= su.x2) continue;
+        var b = ((f.x - su.x1) / BINS) | 0; if (b >= su.top.length) continue;
+        var t = su.top[b]; if (!(t === t)) continue;          // a gap between letters: it falls on through
+        var e = t - su.h[b];
+        if (pb <= e + 1 && bot >= e && e < hy) { hit = su; hy = e; hb = b; }
       }
-      if (hit && corner) {   // a round corner: it slides off the side
-        f.pass = hit.k; f.y = hy - f.r * 0.7; f.vy = 25 * k; f.vx = corner * (45 + Math.random() * 55) * k; f.slide = 0.5; keep.push(f); continue;
-      }
-      if (hit) {
-        var b = Math.min(hit.h.length - 1, Math.max(0, Math.floor((f.x - hit.x1) / BIN)));
-        if (!f.b && f.vy > 45 * k && Math.random() < 0.45) { f.b = 1; f.y = hy - f.r * 0.6 - 0.5; f.vy = -f.vy * (0.25 + Math.random() * 0.25); f.vx += (Math.random() * 2 - 1) * 40 * k; keep.push(f); continue; }
-        var lim = hit.ground ? CAP * 1.5 : (hit.cap ? hit.cap * k : CAP), edge = (b === 0 || b === hit.h.length - 1) ? lim * 0.35 : lim;
-        if (hit.h[b] >= edge) { f.x += (Math.random() < 0.5 ? -1 : 1) * BIN * 1.2; f.y = hy - f.r; keep.push(f); continue; }   // full here: it rolls off to the side
-        f.s = hit; f.y = hy - f.r * 0.55; f.vx = 0; f.vy = 0;
-        var add = f.r * 1.3, H = hit.h;
-        for (var d = -2; d <= 2; d++) { var bb = b + d; if (bb < 0 || bb >= H.length) continue; if (hit.rr) { var bx = hit.x1 + (bb + 0.5) * BIN; if (Math.min(bx - hit.x1, hit.x2 - bx) < hit.rr * 0.92) continue; } var e2 = (bb === 0 || bb === H.length - 1) ? lim * 0.35 : lim; H[bb] = Math.min(e2, H[bb] + add * [0.35, 0.7, 1, 0.7, 0.35][d + 2]); }
-      }
+      if (hit && this.land(f, hit, hb, hy)) continue;
     }
     keep.push(f);
   }
-  if (keep.length > o.max * 1.6) keep = keep.slice(keep.length - Math.floor(o.max * 1.6));
+  if (keep.length > max * 1.6) keep = keep.slice(keep.length - Math.floor(max * 1.6));
   this.f = keep;
-  var st = [];
-  for (var j = 0; j < this.streaks.length; j++) { var w = this.streaks[j]; w.x += this.gustDir * w.v * dt; if (w.x > -w.l - 50 && w.x < W + w.l + 50 && this.gust > -0.4) st.push(w); }
-  this.streaks = st;
+};
+// a flake reaches a surface: it bounces, slides down a slope or off an edge, or settles into the snow there
+Snow.prototype.land = function (f, su, b, e) {
+  var k = this.o.k, T = su.top, Hh = su.h, n = T.length, lim = (su.ground ? this.o.ground : Math.max(su.cap, minThick(su) + 1.5)) * k;
+  if (!f.b && f.vy > 45 * k && Math.random() < 0.3) { f.b = 1; f.y = e - f.r * 0.6 - 0.5; f.vy = -f.vy * (0.2 + Math.random() * 0.25); f.vx += (Math.random() * 2 - 1) * 35 * k; return false; }
+  var hold = su.ground ? 1e9 : (su.rr > BINS ? 0 : lim * 0.4);   // a square edge keeps a little snow, a round one keeps none
+  var eL = b > 0 ? T[b - 1] - Hh[b - 1] : NaN, eR = b < n - 1 ? T[b + 1] - Hh[b + 1] : NaN;
+  var dL = eL === eL ? eL - e : (Hh[b] >= hold ? 1e3 : -1), dR = eR === eR ? eR - e : (Hh[b] >= hold ? 1e3 : -1);
+  var SL = BINS * 1.15, full = Hh[b] >= gLim(su, b, lim);
+  if (dL > SL || dR > SL || full) {   // too steep or too full here: it slides to the lower side and keeps going
+    var dir = dL > dR ? -1 : dR > dL ? 1 : (Math.random() < 0.5 ? -1 : 1);
+    if (full && dL <= SL && dR <= SL && (dL < -SL * 4 && dR < -SL * 4)) { this.add(su, b, f.r * 0.4, lim); return true; }   // a dip that is full: it just settles
+    f.x = su.x1 + (b + 0.5 + dir) * BINS + dir * Math.random() * BINS * 0.4;
+    f.y = e - f.r * 0.8; f.vy = 14 * k; f.vx = dir * (28 + Math.random() * 36) * k; f.slide = 0.3; f.b = 1;
+    return false;
+  }
+  this.add(su, b, f.r * 1.3, lim);
+  return true;
+};
+// the ground fills into soft drifts, never a flat bar: each spot has its own fixed most-snow, 25 to 100 percent
+function gLim(su, b, lim) {
+  if (!su.ground) return lim;
+  var x = (b + 0.5) * BINS * (su.gs || 1);
+  return lim * (0.62 + 0.2 * Math.sin(x * 0.0105 + 1.3) + 0.12 * Math.sin(x * 0.027 + 0.4) + 0.06 * Math.sin(x * 0.067 + 2.1));
+}
+Snow.prototype.add = function (su, b, amt, lim) {
+  if (!su.ground) {   // flat tops fill as one even layer
+    var T0 = su.top, H0 = su.h, a0 = b, z0 = b, S0 = BINS * 1.15;
+    while (a0 > 0 && T0[a0 - 1] === T0[a0 - 1] && Math.abs(T0[a0 - 1] - T0[a0]) <= S0) a0--;
+    while (z0 < T0.length - 1 && T0[z0 + 1] === T0[z0 + 1] && Math.abs(T0[z0 + 1] - T0[z0]) <= S0) z0++;
+    var per = amt * 2.2 / (z0 - a0 + 1); for (var i0 = a0; i0 <= z0; i0++) H0[i0] = Math.min(lim, H0[i0] + per);
+    this.dirty = true; return;
+  }
+  var T = su.top, H = su.h, n = T.length, SL = BINS * 1.15, R = su.text ? 2 : 6, a = su.text ? amt : amt * 0.45;
+  H[b] = Math.min(gLim(su, b, lim), H[b] + a);
+  for (var d = 1; d <= R; d++) { var bb = b - d; if (bb < 0 || !(T[bb] === T[bb]) || Math.abs(T[bb] - T[bb + 1]) > SL) break; H[bb] = Math.min(gLim(su, bb, lim), H[bb] + a * (1 - d / (R + 1))); }
+  for (var d2 = 1; d2 <= R; d2++) { var bc = b + d2; if (bc >= n || !(T[bc] === T[bc]) || Math.abs(T[bc] - T[bc - 1]) > SL) break; H[bc] = Math.min(gLim(su, bc, lim), H[bc] + a * (1 - d2 / (R + 1))); }
+  this.dirty = true;
 };
 /* flakes are stamped from small pre-drawn pictures (one per size and background), so a frame is cheap */
 var flakeSprites = {};
@@ -3894,48 +3975,16 @@ function flakeSprite(r, light, big) {
   var c = cv.getContext('2d'), m = n / 2;
   if (big) {
     c.translate(m, m); c.lineCap = 'round';
-    c.strokeStyle = light ? 'rgba(80,110,150,.45)' : 'rgba(70,95,130,.3)'; c.lineWidth = q * 0.45 + (light ? 1.2 : 0.8); Snow.prototype.arms(c, q * 1.5);
-    c.strokeStyle = '#fff'; c.lineWidth = q * 0.34; Snow.prototype.arms(c, q * 1.5);
+    c.strokeStyle = light ? 'rgba(120,145,180,.28)' : 'rgba(70,95,130,.3)'; c.lineWidth = q * 0.45 + (light ? 1.2 : 0.8); flakeArms(c, q * 1.5);
+    c.strokeStyle = '#fff'; c.lineWidth = q * 0.34; flakeArms(c, q * 1.5);
   } else {
     var rr = q + (light ? 0.8 : 0.6), gd = c.createRadialGradient(m - q * 0.3, m - q * 0.3, 0, m, m, rr);
-    gd.addColorStop(0, '#fff'); gd.addColorStop(0.55, light ? '#f4f8fd' : '#fff'); gd.addColorStop(1, light ? 'rgba(130,160,198,.55)' : 'rgba(255,255,255,.1)');
+    gd.addColorStop(0, '#fff'); gd.addColorStop(0.6, '#fff'); gd.addColorStop(0.85, light ? 'rgba(200,214,232,.9)' : 'rgba(255,255,255,.5)'); gd.addColorStop(1, light ? 'rgba(170,190,215,0)' : 'rgba(255,255,255,0)');
     c.fillStyle = gd; c.beginPath(); c.arc(m, m, rr, 0, 6.2832); c.fill();
   }
   sp = { cv: cv, h: m }; flakeSprites[key] = sp; return sp;
 }
-Snow.prototype.draw = function () {
-  var c = this.cx, D = this.D, k = this.o.k || 1, light = this.o.light ? this.o.light() : false, BIN = this.o.bin || 6;
-  c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, this.W, this.H);
-  // snow caps: one filled shape per surface, with a thin shaded edge drawn as a second fill (no blur)
-  for (var s = 0; s < this.surf.length; s++) {
-    var su = this.surf[s], H = su.h; if (!H) continue;
-    var qa = 0, qb = H.length - 1; while (qa <= qb && H[qa] < 0.3) qa++; while (qb >= qa && H[qb] < 0.3) qb--;
-    if (qa > qb) continue;
-    var xa = su.x1 + qa * BIN, xb = Math.min(su.x2, su.x1 + (qb + 1) * BIN);
-    for (var pass = 0; pass < 2; pass++) {
-      var off = pass ? 0 : 1.2 * k;
-      c.beginPath(); c.moveTo(xa, su.y + 0.5);
-      var px = xa, py = su.y;
-      for (var q2 = qa; q2 <= qb; q2++) { var x = Math.min(su.x2, su.x1 + (q2 + 0.5) * BIN), y = su.y - H[q2] + off; c.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2); px = x; py = y; }
-      c.quadraticCurveTo(px, py, xb, su.y + 0.5); c.closePath();
-      c.fillStyle = pass ? 'rgba(255,255,255,.96)' : (light ? 'rgba(90,120,160,.28)' : 'rgba(0,0,0,.22)'); c.fill();
-    }
-  }
-  // falling flakes; any flake over text or a box is not drawn (it passes behind)
-  var Z = this.zones || [], nz = Z.length;
-  for (var i = 0; i < this.f.length; i++) {
-    var f = this.f[i]; if (f.s) continue;
-    var hide = false;
-    for (var zi = 0; zi < nz; zi++) { var z = Z[zi]; if (f.x + f.r > z[0] && f.x - f.r < z[0] + z[2] && f.y + f.r > z[1] && f.y - f.r < z[1] + z[3]) { hide = true; break; } }
-    if (hide) continue;
-    var sp = flakeSprite(f.r / k, light, f.big), sc = k;
-    c.globalAlpha = f.a;
-    if (f.big) { var co = Math.cos(f.rot) * sc, si = Math.sin(f.rot) * sc; c.setTransform(D * co, D * si, -D * si, D * co, D * f.x, D * f.y); c.drawImage(sp.cv, -sp.h, -sp.h); c.setTransform(D, 0, 0, D, 0, 0); }
-    else c.drawImage(sp.cv, f.x - sp.h * sc, f.y - sp.h * sc, sp.cv.width * sc, sp.cv.height * sc);
-  }
-  c.globalAlpha = 1;
-};
-Snow.prototype.arms = function (c, R) {
+function flakeArms(c, R) {
   c.beginPath();
   for (var a = 0; a < 6; a++) {
     var t = a * Math.PI / 3, ex = Math.cos(t) * R, ey = Math.sin(t) * R;
@@ -3945,71 +3994,286 @@ Snow.prototype.arms = function (c, R) {
     c.moveTo(mx, my); c.lineTo(mx + Math.cos(t2) * b, my + Math.sin(t2) * b);
   }
   c.stroke();
+}
+function drawFlake(c, f, D, ox, oy, k, light) {
+  var sp = flakeSprite(f.r / k, light, f.big);
+  c.globalAlpha = f.a;
+  if (f.big) { var co = Math.cos(f.rot) * k, si = Math.sin(f.rot) * k; c.setTransform(D * co, D * si, -D * si, D * co, D * (f.x - ox), D * (f.y - oy)); c.drawImage(sp.cv, -sp.h, -sp.h); c.setTransform(D, 0, 0, D, -ox * D, -oy * D); }
+  else c.drawImage(sp.cv, f.x - sp.h * k, f.y - sp.h * k, sp.cv.width * k, sp.cv.height * k);
+}
+// one snow cap: its underside follows the surface outline, its top follows the snow depth
+function capRun(c, su, a, z, lift) {
+  var flat = !su.ground, min = su.box ? 5 : 3;
+  if (z - a + 1 < min) return;
+  var ev = -1;
+  if (flat) { ev = 0; for (var b = a; b <= z; b++) ev += su.h[b]; ev /= (z - a + 1); if (ev < minThick(su)) return; }   // the whole top at once, as an even layer, once it is thick enough to read as snow on this screen
+  var eL = edgeExt(su, a * BINS, -1, su.top[a]), eR = edgeExt(su, (z + 1) * BINS, 1, su.top[z]);
+  if (su.box) { eL = Math.max(0, Math.min(BINS * 3, su.x1 + a * BINS - su.fl)); eR = Math.max(0, Math.min(BINS * 3, su.fr - (su.x1 + (z + 1) * BINS))); }   // boxes: right out to where the round corner starts
+  capPath(c, su, a, z, lift, ev, eL, eR);
+}
+// the thinnest strip worth drawing: at least about 2.5 real screen pixels, whatever the screen size
+var snowScale = 1;
+function minThick(su) { return su.box ? Math.max(5, 3 / snowScale) : Math.max(3, 2.6 / snowScale);
+}
+function edgeExt(su, px, dir, t) {   // how far the same flat top carries on past the last whole column (to the pixel)
+  if (!su.cols) return 0; var e = 0;
+  for (var i = 1; i <= BINS; i++) {
+    var ci = Math.floor((dir < 0 ? px - i : px + i - 1) * su.csc); if (ci < 0 || ci >= su.cols.length) break;
+    var v = su.cols[ci]; if (!(v === v) || Math.abs(v + su.coff - t) > 1.5) break; e = i;
+  }
+  return e;
+}
+function capPath(c, su, a, z, lift, ev, eL, eR) {
+  var T = su.top, H = ev >= 0 ? null : su.h, x0 = su.x1 + a * BINS - (eL || 0), x9 = su.x1 + (z + 1) * BINS + (eR || 0);
+  if (!H) { H = new Float32Array(T.length); for (var e = a; e <= z; e++) H[e] = ev; }
+  var tuck = su.box || su.ground ? 0.8 : 2;
+  c.moveTo(x0, T[a] + tuck);
+  var px = x0, py = T[a] - H[a] * (su.ground && a === 0 ? 1 : 0.15) + lift; c.lineTo(px, py);   // the ground runs straight off the screen edge
+  for (var b = a; b <= z; b++) { var x = su.x1 + (b + 0.5) * BINS, y = T[b] - H[b] + lift; c.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2); px = x; py = y; }
+  c.quadraticCurveTo(px, py, x9, T[z] - H[z] * (su.ground && z === T.length - 1 ? 1 : 0.15) + lift); c.lineTo(x9, T[z] + tuck);
+  for (var b2 = z; b2 >= a; b2--) c.lineTo(su.x1 + (b2 + 0.5) * BINS, T[b2] + tuck);
+  c.closePath();
+}
+Snow.prototype.draw = function (dt) {
+  var D = this.D, R = this.R, k = this.o.k, light = this.o.light ? this.o.light() : false;
+  var bands = this.gust > -0.3 || R.x > 0.5 || R.y > 0.5 || R.w < this.W - 1 || R.h < this.H - 1;
+  // falling flakes on the back canvas, which sits behind the words and pictures
+  var c = this.bx, DB = this.DB; c.setTransform(DB, 0, 0, DB, -R.x * DB, -R.y * DB); c.clearRect(R.x, R.y, R.w, R.h);
+  this.capT -= dt;
+  var redraw = bands || (this.dirty && this.capT <= 0), fc = this.fx;
+  if (redraw) { fc.setTransform(D, 0, 0, D, 0, 0); fc.clearRect(0, 0, this.W, this.H); }
+  for (var i = 0; i < this.f.length; i++) {
+    var f = this.f[i];
+    if (!bands || (!f.g && this.gust <= -0.3 && f.x - 8 > R.x && f.x + 8 < R.x + R.w && f.y - 8 > R.y && f.y + 8 < R.y + R.h)) drawFlake(c, f, DB, R.x, R.y, k, light);
+    else if (redraw) drawFlake(fc, f, D, 0, 0, k, light);   // out in the letterbox bands: on the front canvas
+  }
+  c.globalAlpha = 1;
+  if (!redraw) return;
+  fc.globalAlpha = 1; fc.setTransform(D, 0, 0, D, 0, 0);
+  // the snow caps, on the front canvas (over everything): a soft shade first, then the white
+  for (var pass = 0; pass < 2; pass++) {
+    fc.beginPath();
+    for (var s = 0; s < this.surf.length; s++) {
+      var su = this.surf[s], T = su.top, H = su.h, n = T.length, a = -1, whole = !su.ground;
+      for (var b = 0; b <= n; b++) {
+        var on = b < n && T[b] === T[b] && (whole || H[b] > 1.6);
+        if (on && a >= 0 && Math.abs(T[b] - T[b - 1]) > BINS * 1.15) { capRun(fc, su, a, b - 1, pass ? 0 : 1.2 * k); a = -1; }   // a step in the outline: two caps, no sliver down the side
+        if (on && a < 0) a = b;
+        if (!on && a >= 0) { capRun(fc, su, a, b - 1, pass ? 0 : 1.2 * k); a = -1; }
+      }
+    }
+    fc.fillStyle = pass ? 'rgba(255,255,255,.97)' : (light ? 'rgba(90,120,160,.3)' : 'rgba(0,0,0,.22)'); fc.fill();
+  }
+  this.dirty = false; this.capT = 0.066;
 };
 
-/* where snow can land: the tops of boxes, and the tops of each line of text */
-var snowZones = [], snowIds = new WeakMap(), snowNext = 1, snowArea = 1920 * 1080, snowTopBand = 40;
+/* ---------------------------------------------------------------- where snow can land
+   Letters: each line of text is drawn once into a small hidden canvas and the top edge of the ink is read back,
+   so snow sits on the real curve of every letter and falls through the gaps between them.
+   Pictures: the same from their pixels (transparent parts let snow through). Boxes: their top edge with its
+   round corners. All of it is cached, so it is only measured again when something changes. */
+var snowOnLight = false, snowIds = new WeakMap(), snowNext = 1, snowArea = 1920 * 1080, snowTopBand = 40, snowMinText = 60;
 function snowKey(el, n) { var id = snowIds.get(el); if (!id) { id = snowNext++; snowIds.set(el, id); } return id + ':' + n; }
-function shown(el, stop) {
-  for (var e = el; e && e !== stop.parentNode; e = e.parentElement) {
-    var cs = getComputedStyle(e);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.55) return false;
-  }
-  return true;
+var profCv = null, profCx = null, textCache = new WeakMap(), imgCache = {};
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { textCache = new WeakMap(); });
+function profCanvas(w, h) {
+  if (!profCv) { profCv = document.createElement('canvas'); profCx = profCv.getContext('2d', { willReadFrequently: true }); }
+  if (profCv.width < w || profCv.height < h) { profCv.width = Math.max(profCv.width, w); profCv.height = Math.max(profCv.height, h); }
+  profCx.setTransform(1, 0, 0, 1, 0, 0); profCx.globalAlpha = 1; profCx.clearRect(0, 0, w + 2, h + 2); return profCx;
 }
+// the top of the ink in each 4 px column (NaN where there is none)
+function scanTops(w, h, sc, n) {
+  var d = profCx.getImageData(0, 0, w, h).data, W4 = w * 4, out = new Float32Array(n), cols = new Float32Array(w);
+  for (var cx = 0; cx < w; cx++) { cols[cx] = NaN; for (var cy = 0; cy < h; cy++) if (d[cy * W4 + cx * 4 + 3] > 110) { cols[cx] = cy / sc; break; } }
+  out.cols = cols;
+  for (var b = 0; b < n; b++) {
+    var c0 = Math.floor(b * BINS * sc), c1 = Math.max(c0 + 1, Math.min(w, Math.floor((b + 1) * BINS * sc))), sum = 0, hits = 0;
+    for (var x = c0; x < c1; x++) for (var y = 0; y < h; y++) if (d[y * W4 + x * 4 + 3] > 110) { sum += y; hits++; break; }
+    out[b] = hits === c1 - c0 ? sum / hits / sc : NaN;
+  }
+  return out;
+}
+/* snow stays only on flat tops with sharp ends: the top bar of an E or T, the top of a 7, the top of a photo.
+   Round tops (S, O, 6, a snowman's head) and slopes shed it, like real snow, so nothing looks like an accent mark. */
+function flatTops(rel, lh) {
+  var n = rel.length, tol = 1.3, sharp = Math.max(5, Math.min(14, lh * 0.08)), wide = Math.max(3, Math.ceil(lh * 0.15 / BINS));
+  for (var r0 = 0; r0 < n;) {
+    if (!(rel[r0] === rel[r0])) { r0++; continue; }
+    var r1 = r0, rm = 1e9; while (r1 < n && rel[r1] === rel[r1]) { rm = Math.min(rm, rel[r1]); r1++; }
+    for (var q = r0; q < r1; q++) if (rel[q] > rm + tol) rel[q] = -rel[q];   // marked: below the top
+    for (var s0 = r0; s0 < r1;) {   // each flat piece must be 3+ columns wide and drop away sharply at both ends
+      if (rel[s0] < 0) { s0++; continue; }
+      var s1 = s0; while (s1 < r1 && rel[s1] >= 0) s1++;
+      var L = s0 > r0 ? -rel[s0 - 1] - rel[s0] : 1e9, R = s1 < r1 ? -rel[s1] - rel[s1 - 1] : 1e9;
+      if (s1 - s0 < wide || L < sharp || R < sharp) for (var z = s0; z < s1; z++) rel[z] = -rel[z];
+      s0 = s1;
+    }
+    for (var q2 = r0; q2 < r1; q2++) if (rel[q2] < 0) rel[q2] = NaN;
+    r0 = r1;
+  }
+}
+function fontOf(cs) { return cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; }
+function textLines(node, str, cs, L, o) {
+  var rg = document.createRange(), ch = [], tt = cs.textTransform;
+  for (var i = 0; i < str.length; i++) {
+    var t = str[i]; if (/[\s.,;:!?'"\u2019\u201c\u201d()\-]/.test(t)) continue;   // no caps on commas and full stops
+    var cc = str.charCodeAt(i); if (cc >= 0xD800 && cc <= 0xDBFF) { i++; continue; }
+    rg.setStart(node, i); rg.setEnd(node, i + 1);
+    var r = rg.getBoundingClientRect(); if (r.width < 0.5 || r.height < 0.5) continue;
+    var a = L(r.left, r.top), b = L(r.right, r.bottom);
+    ch.push({ t: tt === 'uppercase' ? t.toUpperCase() : tt === 'lowercase' ? t.toLowerCase() : t, x0: a.x - o.x, y0: a.y - o.y, x1: b.x - o.x, y1: b.y - o.y });
+  }
+  var lines = [];
+  for (var j = 0; j < ch.length; j++) {
+    var c = ch[j], ln = null;
+    for (var q = 0; q < lines.length; q++) if (Math.abs(lines[q][0].y0 - c.y0) < (c.y1 - c.y0) * 0.5) { ln = lines[q]; break; }
+    if (!ln) { ln = []; lines.push(ln); } ln.push(c);
+  }
+  var font = fontOf(cs), px = parseFloat(cs.fontSize) || 16, res = [];
+  for (var li = 0; li < lines.length; li++) {
+    var cs2 = lines[li], x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (var m = 0; m < cs2.length; m++) { x0 = Math.min(x0, cs2[m].x0); x1 = Math.max(x1, cs2[m].x1); y0 = Math.min(y0, cs2[m].y0); y1 = Math.max(y1, cs2[m].y1); }
+    var lh = y1 - y0; if (lh < snowMinText) continue;
+    var sc = 1, n = Math.ceil((x1 - x0) / BINS), w = Math.ceil(n * BINS * sc) + 1, h = Math.ceil(lh * sc) + 2;
+    if (n < 2 || w > 4200 || h > 1200) continue;
+    var cx = profCanvas(w, h); cx.font = font; cx.fillStyle = '#000'; cx.textBaseline = 'alphabetic';
+    for (var u = 0; u < cs2.length; u++) {
+      var cc2 = cs2[u], mt = cx.measureText(cc2.t), fa = mt.fontBoundingBoxAscent, fd = mt.fontBoundingBoxDescent;
+      if (!(fa > 0)) { fa = px * 0.8; fd = px * 0.2; }
+      var s = (cc2.y1 - cc2.y0) / (fa + fd);
+      cx.setTransform(s * sc, 0, 0, s * sc, (cc2.x0 - x0) * sc, (cc2.y0 - y0 + fa * s) * sc);
+      cx.fillText(cc2.t, 0, 0);
+    }
+    cx.setTransform(1, 0, 0, 1, 0, 0);
+    var tops = scanTops(w, h, sc, n), rel = new Float32Array(n), mn = 1e9;
+    for (var bb = 0; bb < n; bb++) { rel[bb] = tops[bb] === tops[bb] ? tops[bb] + y0 : NaN; if (rel[bb] < mn) mn = rel[bb]; }
+    if (mn > 1e8) continue;
+    flatTops(rel, lh);
+    var cols = new Float32Array(tops.cols.length); for (var ci = 0; ci < cols.length; ci++) cols[ci] = tops.cols[ci] + y0;
+    res.push({ x: x0, y: mn, rel: rel, cols: cols, cap: Math.max(2.5, Math.min(5, lh * 0.05)) });
+  }
+  return res;
+}
+function textSurfaces(node, el, cs, L, out, tag) {
+  var str = node.nodeValue; if (!str || !str.trim()) return;
+  if (light(cs.color) > 0.8 || snowOnLight) return;   // white words, or any words on a cream slide: white snow would only show as a lumpy outline
+  if (document.fonts && document.fonts.status === 'loading') return;   // measure letters only once the real fonts are in
+  var rg = document.createRange(); rg.selectNodeContents(node);
+  var rs = rg.getClientRects(); if (!rs.length) return;
+  var o = L(rs[0].left, rs[0].top), sig = str + '|' + fontOf(cs) + '|' + cs.letterSpacing + '|' + cs.textTransform;
+  for (var i = 0; i < rs.length; i++) { var a = L(rs[i].left, rs[i].top), b = L(rs[i].right, rs[i].bottom); sig += '|' + Math.round(a.x - o.x) + ',' + Math.round(a.y - o.y) + ',' + Math.round(b.x - a.x) + ',' + Math.round(b.y - a.y); }
+  var c = textCache.get(node);
+  if (!c || c.sig !== sig) { c = { sig: sig, lines: textLines(node, str, cs, L, o) }; textCache.set(node, c); }
+  for (var j = 0; j < c.lines.length; j++) {
+    var ln = c.lines[j], y = ln.y + o.y; if (y < snowTopBand) continue;
+    var top = new Float32Array(ln.rel.length); for (var q = 0; q < top.length; q++) top[q] = ln.rel[q] + o.y;
+    out.push({ k: snowKey(el, tag + ':' + j), x1: ln.x + o.x, x2: ln.x + o.x + top.length * BINS, top: top, top0: y, cap: ln.cap, rr: 99, text: true, cols: ln.cols, coff: o.y, csc: 1 });
+  }
+}
+// a picture: the top of its visible pixels (respects object-fit and round corners)
+function pictureSurface(img, src, key, a, b, rad, fit, rot, out, cap) {
+  var w = b.x - a.x, h = b.y - a.y; if (w < 40 || h < snowMinText * 1.3) return;   // small pictures (the header logo, icons) get none
+  if (!img.complete || !img.naturalWidth) return;
+  var ck = src + '|' + Math.round(w) + 'x' + Math.round(h) + '|' + fit + '|' + Math.round(rad) + '|' + (rot ? rot.a.toFixed(3) + ':' + Math.round(rot.w) : 0), c = imgCache[ck];
+  if (!c) {
+    var n = Math.ceil(w / BINS), sc = Math.max(0.5, Math.min(1, 720 / w)), cw = Math.ceil(n * BINS * sc) + 1, chh = Math.ceil(h * sc) + 1;
+    c = { rel: null };
+    try {
+      var cx = profCanvas(cw, chh), nw = img.naturalWidth, nh = img.naturalHeight, dx = 0, dy = 0, dw = w, dh = h;
+      if (fit === 'contain' || fit === 'scale-down') { var s1 = Math.min(w / nw, h / nh); dw = nw * s1; dh = nh * s1; dx = (w - dw) / 2; dy = (h - dh) / 2; }
+      else if (fit === 'cover') { var s2 = Math.max(w / nw, h / nh); dw = nw * s2; dh = nh * s2; dx = (w - dw) / 2; dy = (h - dh) * 0.12; }
+      cx.save(); cx.beginPath();
+      if (rad > 0 && cx.roundRect) cx.roundRect(0, 0, w * sc, h * sc, rad * sc); else cx.rect(0, 0, w * sc, h * sc);
+      cx.clip();
+      if (rot) { var bw = rot.w, bh = rot.h; cx.translate(w * sc / 2, h * sc / 2); cx.rotate(rot.a); cx.drawImage(img, -bw * sc / 2, -bh * sc / 2, bw * sc, bh * sc); }
+      else cx.drawImage(img, dx * sc, dy * sc, dw * sc, dh * sc);
+      cx.restore();
+      c.rel = scanTops(cw, chh, sc, n); c.cols = c.rel.cols; c.csc = sc; flatTops(c.rel, h);
+    } catch (e) { c.rel = null; }
+    imgCache[ck] = c;
+  }
+  if (!c.rel) return;
+  var top = new Float32Array(c.rel.length), mn = 1e9;
+  for (var i = 0; i < top.length; i++) { top[i] = c.rel[i] + a.y; if (top[i] < mn) mn = top[i]; }
+  if (mn > 1e8 || mn < snowTopBand) return;
+  out.push({ k: key, x1: a.x, x2: a.x + top.length * BINS, top: top, top0: mn, cap: cap || 9, rr: rad, cols: c.cols, coff: a.y, csc: c.csc });
+}
+function boxSurface(el, a, b, rad, out) {
+  var w = b.x - a.x, n = Math.ceil(w / BINS); if (n < 2 || a.y < snowTopBand) return;
+  var top = new Float32Array(n);
+  for (var i = 0; i < n; i++) {
+    var x = (i + 0.5) * BINS, dx = Math.min(x, w - x);
+    top[i] = dx < Math.max(rad, 2) + 1 ? NaN : a.y;
+  }
+  out.push({ k: snowKey(el, 'b'), x1: a.x, x2: a.x + n * BINS, top: top, top0: a.y, cap: 10, rr: rad, box: true, fl: a.x + rad * 0.75, fr: b.x - rad * 0.75 });
+}
+function radiusOf(cs, w) { var v = cs.borderTopLeftRadius || '0'; var r = parseFloat(v) || 0; if (/%/.test(v)) r = r / 100 * w; return r; }
+function light(c) { var m = (c || '').match(/[\d.]+/g); if (!m || m.length < 3) return 0; return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }
 function isBox(el, cs) {
   var t = el.tagName;
-  if (t === 'IMG' || t === 'VIDEO' || t === 'CANVAS' || t === 'svg' || t === 'BUTTON') return true;
-  if (cs.backgroundImage !== 'none') return true;
-  var bg = cs.backgroundColor; if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) return true;
-  return parseFloat(cs.borderTopWidth) >= 2 && cs.borderTopStyle !== 'none' && !/rgba\(.*,\s*0\)$/.test(cs.borderTopColor);
+  if (t === 'VIDEO' || t === 'CANVAS' || t === 'svg' || t === 'BUTTON') return true;
+  var bg = cs.backgroundColor, rgb = (bg || '').match(/[\d.]+/g), fill = rgb && (rgb.length < 4 || +rgb[3] >= 0.5);
+  if (fill) return true;
+  if (cs.backgroundImage !== 'none') {   // a picture or gradient: a box, unless it is words with a drawn underline (then snow goes on the letters)
+    for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) return false;
+    return true;
+  }
+  return false;   // a frame drawn only by its border gets no snow (it ate the black border on cream slides)
 }
-function collectSurfaces(root, toLocal, out, depth) {
+// elements still moving or fading in: no snow on them until they stop (and none ever on things that keep moving)
+function animTargets(root) {
+  var set = new Set(), busy = false; if (!root || !root.getAnimations) return set;
+  var list = root.getAnimations({ subtree: true });
+  for (var i = 0; i < list.length; i++) {
+    var an = list[i]; if (an.playState !== 'running') continue;
+    var ef = an.effect; if (!ef || !ef.target || ef.pseudoElement) continue;
+    set.add(ef.target);
+    if (ef.getComputedTiming().iterations !== Infinity) busy = true;
+  }
+  if (busy) snowBusy = true;
+  return set;
+}
+function shown(el) { var cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) >= 0.55; }
+function collectSurfaces(root, L, out, depth, anim) {
   if (!root || depth > 14) return;
   var kids = root.children;
   for (var i = 0; i < kids.length; i++) {
-    var el = kids[i];
-    if (el.tagName === 'ASIDE' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.id === 'snow' || el.classList.contains('notes')) continue;
+    var el = kids[i], t = el.tagName;
+    if (t === 'ASIDE' || t === 'SCRIPT' || t === 'STYLE' || el.id === 'snowback' || el.classList.contains('notes') || el.hasAttribute('data-nosnow')) continue;
+    if (anim.has(el)) continue;
     var cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.55) continue;
-    if (el.classList.contains('hatwrap')) { logoSurfaces(el.querySelector('img'), toLocal, out); continue; }
-    if (isBox(el, cs)) {
-      var rc = el.getBoundingClientRect(); if (rc.width < 10 || rc.height < 6) continue;
-      var a = toLocal(rc.left, rc.top), b = toLocal(rc.right, rc.bottom), rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, rc.height / 2, rc.width / 2) * (b.x - a.x) / rc.width;
-      if ((b.x - a.x) * (b.y - a.y) > snowArea * 0.4) { collectSurfaces(el, toLocal, out, depth + 1); continue; }   // a backdrop panel (curtains, full-slide pictures): look inside it instead
-      snowZones.push([a.x, a.y, b.x - a.x, b.y - a.y]);
-      if (a.y > snowTopBand) out.push({ k: snowKey(el, 0), x1: a.x, x2: b.x, y: a.y, rr: rad, cap: 11 });
+    if (t === 'IMG') {
+      var r = el.getBoundingClientRect(); if (r.width < 6) continue;
+      var a = L(r.left, r.top), b = L(r.right, r.bottom), rot = null;
+      if (cs.transform && cs.transform !== 'none' && el.offsetWidth) {   // a turned picture (a hat): draw it turned
+        var m = cs.transform.match(/matrix\(([^)]+)\)/); if (m) { var v = m[1].split(',').map(parseFloat), zz = Math.hypot(v[0], v[1]); if (Math.abs(v[1]) > 0.01) rot = { a: Math.atan2(v[1], v[0]), w: el.offsetWidth * zz, h: el.offsetHeight * zz }; }
+      }
+      pictureSurface(el, el.currentSrc || el.src, snowKey(el, 'i'), a, b, rot ? 0 : radiusOf(cs, b.x - a.x), cs.objectFit, rot, out, 9);
       continue;
     }
-    // text lines that belong directly to this element
-    var n = 0;
-    for (var c = el.firstChild; c; c = c.nextSibling) {
-      if (c.nodeType !== 3 || !c.textContent.trim()) continue;
-      var rg = document.createRange(); rg.selectNodeContents(c);
-      var rs = rg.getClientRects();
-      for (var j = 0; j < rs.length; j++) {
-        var r = rs[j]; if (r.width < 8) continue;
-        var p = toLocal(r.left, r.top + r.height * 0.16), q = toLocal(r.right, r.top), z2 = toLocal(r.right, r.bottom);
-        snowZones.push([p.x - 3, p.y, z2.x - p.x + 6, z2.y - p.y]);
-        if (p.y > snowTopBand) out.push({ k: snowKey(el, ++n), x1: p.x + 2, x2: q.x - 2, y: p.y, cap: 6 });
-      }
+    if (isBox(el, cs)) {
+      var rc = el.getBoundingClientRect(); if (rc.width < 10 || rc.height < 6) continue;
+      var a2 = L(rc.left, rc.top), b2 = L(rc.right, rc.bottom);
+      if ((b2.x - a2.x) * (b2.y - a2.y) > snowArea * 0.4) { collectSurfaces(el, L, out, depth + 1, anim); continue; }   // a backdrop panel: look inside it
+      if (b2.y - a2.y < 70 || parseFloat(cs.borderTopWidth) >= 2 || light(cs.backgroundColor) > 0.8) continue;   // small pills, framed boxes, white cards: no snow (white on white just looks lumpy)
+      var ring = /0px 0px 0px ([\d.]+)px/.exec(cs.boxShadow || ''); if (ring) { var rr2 = parseFloat(ring[1]); a2 = { x: a2.x - rr2, y: a2.y - rr2 }; b2 = { x: b2.x + rr2, y: b2.y }; }   // the ring is in CSS px, which are already slide px
+      boxSurface(el, a2, b2, Math.min(radiusOf(cs, el.offsetWidth || rc.width), (el.offsetHeight || rc.height) / 2, (el.offsetWidth || rc.width) / 2), out);   // the corner radius is already in slide px
+      continue;
     }
-    collectSurfaces(el, toLocal, out, depth + 1);
+    var n = 0;
+    for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) textSurfaces(c, el, cs, L, out, 't' + (n++));
+    collectSurfaces(el, L, out, depth + 1, anim);
   }
 }
-// the Slicio logo: snow sits along the crust and on the word SLICIO (points measured on the 800 x 1024 stacked logo)
-var LOGO_CRUST = [[430, 22], [480, 40], [530, 62], [580, 92], [620, 122], [655, 155], [680, 190]];
-function logoSurfaces(img, toLocal, out) {
-  if (!img) return;
-  var rc = img.getBoundingClientRect(); if (rc.width < 20) return;
-  var sx = rc.width / 800, sy = rc.height / 1024, P = function (x, y) { return toLocal(rc.left + x * sx, rc.top + y * sy); };
-  for (var i = 0; i < LOGO_CRUST.length - 1; i++) {
-    var a = P(LOGO_CRUST[i][0], LOGO_CRUST[i][1]), b = P(LOGO_CRUST[i + 1][0], LOGO_CRUST[i][1]);
-    out.push({ k: snowKey(img, 'c' + i), x1: a.x, x2: b.x, y: a.y, cap: 10 });
+// a picture covered by something in front of it (the logo under its hat): no snow where it is hidden
+function hideUnder(out, front, back) {
+  if (!front || !back) return;
+  for (var b = 0; b < back.top.length; b++) {
+    var x = back.x1 + (b + 0.5) * BINS; if (x < front.x1 || x >= front.x2) continue;
+    var fb = ((x - front.x1) / BINS) | 0, ft = front.top[fb];
+    if (ft === ft && back.top[b] >= ft - 2) back.top[b] = NaN;
   }
-  var z1 = P(0, 0), z9 = P(800, 1024); snowZones.push([z1.x, z1.y + (z9.y - z1.y) * 0.02, z9.x - z1.x, (z9.y - z1.y) * 0.98]);
-  var w1 = P(8, 612), w2 = P(792, 612); out.push({ k: snowKey(img, 'w'), x1: w1.x, x2: w2.x, y: w1.y, cap: 12 });
-  var p1 = P(185, 965), p2 = P(610, 965); out.push({ k: snowKey(img, 'p'), x1: p1.x, x2: p2.x, y: p1.y, cap: 6 });
 }
 function stageExt() {   // the stage spills into the letterbox bands on 16:10 and 4:3 screens; the snow covers them too
   if (document.body.classList.contains('reader')) return { x: 0, y: 0 };
@@ -4019,47 +4283,147 @@ function stageLocal() {
   var r = stage.getBoundingClientRect(), s = r.width / 1920, e = stageExt();
   return function (x, y) { return { x: (x - r.left) / s + e.x, y: (y - r.top) / s + e.y }; };
 }
-function stageSurfaces() {
-  var out = [], L = stageLocal(), E = stageExt(); snowArea = (1920 + 2 * E.x) * (1080 + 2 * E.y); snowTopBand = 40;
-  if (S.mode === 'intro') collectSurfaces($('#intro'), L, out, 0);
-  else if (S.mode === 'show') {
-    var m = meta[S.cur]; if (m) collectSurfaces(m.el, L, out, 0);
-    ['#c-logo', '#c-label', '#c-count'].forEach(function (sel) { var e = $(sel); if (e && shown(e, e)) collectSurfaces({ children: [e] }, L, out, 0); });
+function stageRoot() { return S.mode === 'intro' ? $('#intro') : (S.mode === 'show' && meta[S.cur] ? meta[S.cur].el : null); }
+function hatPairs(root, out, start) {   // logo + hat: the hat hides the logo under it
+  var hw = root ? root.querySelectorAll('.hatwrap') : [];
+  for (var i = 0; i < hw.length; i++) {
+    var lg = hw[i].querySelector('img:not(.hat)'), ht = hw[i].querySelector('img.hat'), sl = null, sh = null;
+    for (var j = start; j < out.length; j++) { if (lg && out[j].k === snowKey(lg, 'i')) sl = out[j]; if (ht && out[j].k === snowKey(ht, 'i')) sh = out[j]; }
+    hideUnder(out, sh, sl);
   }
+}
+function stageSurfaces() {
+  var out = [], L = stageLocal(), E = stageExt(), root = stageRoot(); snowArea = 1920 * 1080; snowTopBand = 40 + E.y; snowMinText = 60; snowScale = stage.getBoundingClientRect().width / 1920 || 1; snowOnLight = S.mode === 'show' && stage.getAttribute('data-tone') === 'flour';
+  if (root) { collectSurfaces(root, L, out, 0, animTargets(root)); hatPairs(root, out, 0); }
+  if (S.mode === 'show') ['#c-logo', '#c-label', '#c-count'].forEach(function (sel) { var e = $(sel); if (e && shown(e)) collectSurfaces({ children: [e] }, L, out, 0, animTargets(e)); });
   return out;
 }
 function festaSurfaces() {
-  var out = [], f = $('#festa'), L = function (x, y) { return { x: x, y: y }; }; snowArea = window.innerWidth * window.innerHeight; snowTopBand = window.innerHeight * 0.06;
+  var out = [], f = $('#festa'), L = function (x, y) { return { x: x, y: y }; }; snowArea = window.innerWidth * window.innerHeight; snowTopBand = window.innerHeight * 0.06; snowMinText = window.innerHeight * 0.056; snowOnLight = false; snowScale = 1;
   if (!f || !f.classList.contains('on')) return out;
-  collectSurfaces($('.f-center', f), L, out, 0); collectSurfaces({ children: [$('.f-now', f)] }, L, out, 0);
+  var anim = animTargets(f);
+  collectSurfaces($('.f-center', f), L, out, 0, anim); hatPairs($('.f-center', f), out, 0);
+  collectSurfaces({ children: [$('.f-now', f)] }, L, out, 0, anim);
+  collectSurfaces($('.f-scene', f), L, out, 0, anim);
   return out;
+}
+// the back canvas goes inside the slide on screen, in front of any full-slide backdrop picture, behind the content
+function snowBackHost(root) {
+  var host = root;
+  for (var guard = 0; guard < 4; guard++) {
+    var kids = host.children, after = null, dive = null;
+    for (var i = 0; i < kids.length; i++) {
+      var c = kids[i]; if (c.id === 'snowback' || c.tagName === 'ASIDE' || !c.offsetWidth) continue;
+      if (c.offsetWidth * c.offsetHeight < 1920 * 1080 * 0.5) continue;
+      if (!c.textContent.trim()) { after = c; continue; }                // a backdrop (photo, shade, line): snow in front of it
+      var cs = getComputedStyle(c), bg = cs.backgroundColor;
+      if (!dive && parseFloat(cs.borderTopWidth) < 2 && (cs.backgroundImage !== 'none' || (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)))) dive = c;   // a full panel with its own colour: snow goes inside it
+    }
+    if (dive) { host = dive; continue; }
+    return { host: host, after: after };
+  }
+  return { host: host, after: null };
+}
+var snowHostOf = null;
+function placeSnowBack() {
+  var bk = $('#snowback'), root = stageRoot(); if (!bk || !root) return;
+  if (snowHostOf === root && bk.isConnected) return;
+  var p = snowBackHost(root); p.host.insertBefore(bk, p.after ? p.after.nextSibling : p.host.firstChild); snowHostOf = root;
 }
 function snowLoop(t) {
   snowRaf = requestAnimationFrame(snowLoop);
-  var dt = Math.min(0.05, (t - (snowLast || t)) / 1000); snowLast = t;
+  if (document.hidden) { snowLast = t; return; }
+  if (snowWatch.last) {   // the real frame rate of the page, drawing included
+    var gap = t - snowWatch.last; if (gap < 250) { snowGap = snowGap ? snowGap * 0.93 + gap * 0.07 : gap; snowBest = Math.min(snowBest * 1.0005, Math.max(4, snowGap)); }
+  }
+  snowWatch.last = t;
+  if (snowLast && t - snowLast < snowFps) return;   // snow moves at most about 30 times a second (24 on weak computers)
+  var dt = Math.min(0.066, (t - (snowLast || t)) / 1000); snowLast = t;
+  var t0 = performance.now();
   camTick(dt);
   [snowStage, snowFesta].forEach(function (sn) {
     if (!sn || !sn.live || (sn === snowStage && (S.blank || S.white))) return;
-    sn.size(); sn.surfT -= dt; if (sn.surfT <= 0) { sn.refresh(); sn.surfT = sn.gust > 0 ? 0.25 : 0.6; }
-    sn.step(dt); sn.draw();
+    if (sn === snowStage) { placeSnowBack(); if (sn.surfT <= dt) placeHats(); }
+    sn.size();
+    sn.surfT -= dt; if (snowPoke) sn.surfT = Math.min(sn.surfT, 0.04);
+    if (sn.surfT <= 0) { snowVid = videoPlaying(); sn.refresh(); sn.surfT = sn.busy ? 0.1 : (sn.gust > 0 ? 0.25 : 0.5); }
+    sn.step(dt); sn.draw(dt);
   });
+  if (snowPoke || (snowStage && snowStage.gust > -0.3) || !snowCalmAt) snowCalmAt = t + 1200;   // slide changes and page load are always heavy: do not judge the computer on them
+  snowPoke = 0;
+  var cost = performance.now() - t0; snowCost = snowCost * 0.95 + cost * 0.05;   // a slow computer gets less snow
+  if (t < snowCalmAt) return;
+  var slow = snowCost > 6 || (!snowVid && snowGap > snowBest * 1.3);   // the snow's own work, or the whole page, is running slow (not counted while a video plays: video sets its own pace)
+  if (slow) {
+    if (snowQ > 0.3) snowQ = Math.max(0.3, snowQ - 0.02);
+    else if (++snowSlow > 240) snowLite();   // still slow at the lowest setting for about 8 seconds: go light
+    snowFast = 0;
+  } else { snowSlow = 0;
+    if (SNOW_LITE && !SNOW_HW_LITE && snowLiteN < 2 && snowGap < snowBest * 1.1 && ++snowFast > 360) snowFull();   // smooth again for about 15 seconds: back to full snow (once)
+    if (snowCost < 3 && snowGap < snowBest * 1.12 && snowQ < (SNOW_LITE ? 0.6 : 1)) snowQ = Math.min(1, snowQ + 0.003); }
 }
-function xmasGust(dir) { if (snowStage) snowStage.blow(dir); camHide(dir); }
+var snowWatch = { last: 0 }, snowVid = false;
+function videoPlaying() { var r = stageRoot(), f = $('#festa'), v = (f && f.classList.contains('on') ? f : r) ? (f && f.classList.contains('on') ? f : r).querySelectorAll('video') : []; for (var i = 0; i < v.length; i++) if (!v[i].paused) return true; return false; }
+function snowLite() {
+  if (SNOW_LITE) return; SNOW_LITE = true; snowLiteN++; snowSlow = 0; snowFast = 0; snowRes = 0.5; snowFps = 41; snowQ = Math.min(snowQ, 0.3);
+  document.documentElement.classList.add('xmas-lite');
+}
+function snowFull() {   // a hiccup, not a weak computer: full snow again
+  SNOW_LITE = false; snowFast = 0; snowRes = 1; snowFps = 31;
+  document.documentElement.classList.remove('xmas-lite');
+}
+function xmasGust(dir) { if (snowStage) { snowStage.blow(dir); snowHostOf = null; } camHide(dir); }
 function xmasFesta(on) {
   if (!snowFesta) return;
-  if (on) { snowFesta.f = []; snowFesta.sMap = {}; snowFesta.surf = []; snowFesta.live = true; snowFesta.on = true; snowFesta.pause = 0.9; snowFesta.surfT = 0; if (snowStage) snowStage.live = false; }
-  else { snowFesta.blow(1); setTimeout(function () { if (!$('#festa').classList.contains('on')) { snowFesta.live = false; var c = snowFesta.cx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, snowFesta.cv.width, snowFesta.cv.height); } }, 1600); if (snowStage) snowStage.live = true; }
+  if (on) { setTimeout(festaFit, 2300); snowFesta.f = []; snowFesta.sMap = {}; snowFesta.surf = []; snowFesta.live = true; snowFesta.on = true; snowFesta.pause = 0.9; snowFesta.surfT = 0; snowFesta.dirty = true; if (snowStage) snowStage.live = false; }
+  else {
+    snowFesta.blow(1);
+    setTimeout(function () {
+      if ($('#festa').classList.contains('on')) return;
+      snowFesta.live = false;
+      [snowFesta.bx, snowFesta.fx].forEach(function (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); });
+    }, 1600);
+    if (snowStage) snowStage.live = true;
+  }
 }
 function lightsInto(box, n) {
   if (!box || box.children.length) return;
   // a sagging wire between hooks, with one bulb hanging at the bottom of each sag
   var W = n * 100, d = 'M0 4';
   for (var i = 0; i < n; i++) d += ' Q' + (i * 100 + 50) + ' 44 ' + (i * 100 + 100) + ' 4';
-  box.innerHTML = '<svg class="wire" viewBox="0 0 ' + W + ' 40" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#17261b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>';
+  box.innerHTML = '<svg class="wire" viewBox="0 0 ' + W + ' 40" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#3a5a42" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>';
   var cols = ['r', 'g', 'y', 'b', 'w'];
   for (var j = 0; j < n; j++) { var b = document.createElement('i'); b.className = 'bulb ' + cols[j % cols.length]; b.style.left = ((j + 0.5) / n * 100) + '%'; b.style.setProperty('--d', (-Math.random() * 2.4).toFixed(2) + 's'); box.appendChild(b); }
 }
+/* Santa hats on the team photos (slide 4). Head centre, top of the hair and head width, measured on the
+   480 x 600 photos; the hat is the one from the app's Christmas icon, turned level. */
+var TEAM_HATS = { logan: [225, 30, 346, 0.34], christian: [248, 38, 315, 0.34], nino: [228, 22, 278, 0.26], connor: [242, 18, 281, 0.32] };
+function teamHats() {
+  var imgs = document.querySelectorAll('.pcard .portrait img:not(.phat)');
+  for (var i = 0; i < imgs.length; i++) {
+    var im = imgs[i], m = /team\/(\w+)\./.exec(im.getAttribute('src') || ''), d = m && TEAM_HATS[m[1]], pt = im.parentNode;
+    if (!d || pt.querySelector('.phat')) continue;
+    pt.setAttribute('data-nosnow', '');
+    var bx = document.createElement('div'); bx.className = 'phatbox';   // the hat stays inside the photo frame
+    var h = document.createElement('img'); h.className = 'phat'; h.src = 'assets/xmas/hat.webp'; h.alt = ''; h._d = d;
+    bx.appendChild(h); pt.appendChild(bx);
+  }
+  placeHats();
+}
+// sized from the portrait as it is on screen (the photo fills it like object-fit: cover, 12% from the top)
+function placeHats() {
+  var hs = document.querySelectorAll('.pcard .portrait .phat');
+  for (var i = 0; i < hs.length; i++) {
+    var h = hs[i], d = h._d, pt = h.parentNode.parentNode, W = pt.offsetWidth, Hh = pt.offsetHeight;
+    if (!d || !W || (h._w === W && h._h === Hh)) continue;
+    h._w = W; h._h = Hh;
+    var sc = Math.max(W / 480, Hh / 600), offX = (W - 480 * sc) / 2, offY = (Hh - 600 * sc) * 0.12;
+    var hw = d[2] * 0.8 * sc, hh = hw * 218 / 255, bx = d[0] * sc + offX, by = (d[1] + d[3] * d[2]) * sc + offY;   // where the white band sits
+    h.style.width = hw.toFixed(1) + 'px'; h.style.left = (bx - 0.392 * hw).toFixed(1) + 'px'; h.style.top = (by - 0.665 * hh).toFixed(1) + 'px';
+  }
+}
 function initXmas() {
+  lyricsInit();
   var sw = $('#xmasbtn');
   if (sw && !XMAS) sw.hidden = true;   // the regular deck stays exactly as it was; only the Christmas one shows the switch back
   if (sw && XMAS) {
@@ -4067,155 +4431,168 @@ function initXmas() {
     sw.addEventListener('click', function (e) { e.stopPropagation(); var u = new URLSearchParams(location.search); if (XMAS) u.delete('xmas'); else u.set('xmas', '1'); var q = u.toString(); location.href = location.pathname + (q ? '?' + q : ''); });
   }
   if (!XMAS || READER || NOTES || qs.get('pdf') === '1') return;
-  document.documentElement.classList.add('xmas');
-  lightsInto($('#xlights'), 30); lightsInto($('#festa .f-lights'), 26); festaScene(); cam.next = 14 + Math.random() * 8;
+  document.documentElement.classList.add('xmas'); if (SNOW_LITE) document.documentElement.classList.add('xmas-lite');
+  teamHats();
+  lightsInto($('#xlights'), 30); lightsInto($('#festa .f-lights'), 26); festaScene(); cam.next = 10;
   var st = $('#festa .f-stars');
   if (st && !st.children.length) for (var i = 0; i < 40; i++) { var s = document.createElement('i'); s.style.left = (Math.random() * 100) + '%'; s.style.top = (Math.random() * 62) + '%'; s.style.setProperty('--d', (Math.random() * 3).toFixed(2) + 's'); s.style.setProperty('--z', (0.5 + Math.random()).toFixed(2)); st.appendChild(s); }
   if (REDUCE) return;
-  var c1 = $('#snow'), c2 = $('#festa .f-snow');
-  if (c1) { snowStage = new Snow(c1, { w: function () { var e = stageExt(); c1.style.left = -e.x + 'px'; c1.style.top = -e.y + 'px'; c1.style.width = (1920 + 2 * e.x) + 'px'; c1.style.height = (1080 + 2 * e.y) + 'px'; return 1920 + 2 * e.x; }, h: function () { return 1080 + 2 * stageExt().y; }, surfaces: stageSurfaces, light: function () { return S.mode === 'show' && stage.getAttribute('data-tone') === 'flour'; }, rate: 22, max: 700, k: 1.1, bin: 6, cap: 15 }); snowStage.live = true; }
-  if (c2) { snowFesta = new Snow(c2, { w: function () { return window.innerWidth; }, h: function () { return window.innerHeight; }, surfaces: festaSurfaces, rate: 50, max: 1300, dpr: true, k: Math.max(1, Math.min(window.innerWidth, window.innerHeight) / 900), bin: 6, cap: 18 }); snowFesta.live = false; }
+  document.addEventListener('keydown', function () { snowPoke = 1; }, true);
+  document.addEventListener('pointerdown', function () { snowPoke = 1; }, true);
+  var c1 = $('#snow'), b1 = $('#snowback'), c2 = $('#festa .f-snowtop'), b2 = $('#festa .f-snow');
+  if (c1 && b1) {
+    snowStage = new Snow(b1, c1, {
+      w: function () { var e = stageExt(); c1.style.left = -e.x + 'px'; c1.style.top = -e.y + 'px'; c1.style.width = (1920 + 2 * e.x) + 'px'; c1.style.height = (1080 + 2 * e.y) + 'px'; return 1920 + 2 * e.x; },
+      h: function () { return 1080 + 2 * stageExt().y; },
+      back: function () { var e = stageExt(); return { x: e.x, y: e.y, w: 1920, h: 1080 }; },
+      surfaces: stageSurfaces, light: function () { return S.mode === 'show' && stage.getAttribute('data-tone') === 'flour'; },
+      rate: 22, max: 650, k: 1.1, ground: 14 });
+    snowStage.live = true;
+  }
+  if (c2 && b2) {
+    snowFesta = new Snow(b2, c2, {
+      w: function () { return window.innerWidth; }, h: function () { return window.innerHeight; },
+      back: function () { return { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight }; },
+      surfaces: festaSurfaces, rate: 45, max: 1100, dpr: true, k: Math.max(1, Math.min(window.innerWidth, window.innerHeight) / 900), ground: 12 });
+    snowFesta.live = false;
+  }
   snowRaf = requestAnimationFrame(snowLoop);
 }
 
-/* ---------------------------------------------------------------- Christmas visitors
-   Now and then (rarely, so they never pull focus) one small visitor pops up at the bottom of a slide, only where
-   nothing is written; Santa's sleigh crosses the sky. On the Christmas outro they are all out together. */
-var XART = {
-  snowman: '<svg viewBox="0 -12 120 186" class="xa snowman"><ellipse cx="60" cy="166" rx="44" ry="5" fill="#000" opacity=".12"/>'
-    + '<g stroke="#5b3a1e" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M37 72 L10 52 M17 57 L8 60 M17 57 L13 46"/><path d="M83 72 L110 52 M103 57 L112 60 M103 57 L107 46"/></g>'
-    + '<circle cx="60" cy="128" r="37" fill="#fff" stroke="#cfdbe8" stroke-width="2"/><circle cx="60" cy="76" r="27" fill="#fff" stroke="#cfdbe8" stroke-width="2"/><circle cx="60" cy="36" r="19" fill="#fff" stroke="#cfdbe8" stroke-width="2"/>'
-    + '<rect x="38" y="51" width="44" height="9" rx="4.5" fill="#e01619"/><rect x="66" y="55" width="10" height="24" rx="3.5" fill="#b8121a"/>'
-    + '<g fill="#1c1a19"><circle cx="60" cy="69" r="2.6"/><circle cx="60" cy="80" r="2.6"/><circle cx="60" cy="91" r="2.6"/><circle cx="53" cy="32" r="2.4"/><circle cx="67" cy="32" r="2.4"/>'
-    + '<circle cx="51" cy="42" r="1.4"/><circle cx="55.5" cy="44.6" r="1.4"/><circle cx="60" cy="45.6" r="1.4"/><circle cx="64.5" cy="44.6" r="1.4"/><circle cx="69" cy="42" r="1.4"/></g>'
-    + '<path d="M60 36 L79 40 L60 41.5 Z" fill="#f08a24"/>'
-    + '<rect x="39" y="15" width="42" height="5" rx="2" fill="#1c1a19"/><rect x="46" y="-8" width="28" height="24" rx="2" fill="#1c1a19"/><rect x="46" y="10" width="28" height="4" fill="#e01619"/></svg>',
-  tree: '<svg viewBox="0 0 120 176" class="xa tree"><ellipse cx="60" cy="171" rx="46" ry="5" fill="#000" opacity=".12"/><rect x="52" y="146" width="16" height="24" rx="2" fill="#6b4423"/>'
-    + '<path d="M60 14 L98 70 L80 70 L106 110 L84 110 L112 150 L8 150 L36 110 L14 110 L40 70 L22 70 Z" fill="#1f7a3d"/>'
-    + '<path d="M60 14 L98 70 L80 70 L106 110 L84 110 L112 150 L60 150 Z" fill="#000" opacity=".13"/>'
-    + '<g fill="#fff"><path d="M22 70 Q41 64 60 70 Q79 64 98 70 L94 74 Q79 69 60 74 Q41 69 26 74 Z"/><path d="M14 110 Q37 103 60 110 Q83 103 106 110 L102 114 Q83 108 60 114 Q37 108 18 114 Z"/><path d="M8 150 Q34 143 60 150 Q86 143 112 150 L108 154 Q86 148 60 154 Q34 148 12 154 Z"/></g>'
-    + '<g class="orn"><circle cx="48" cy="58" r="4" fill="#e01619"/><circle cx="70" cy="88" r="4" fill="#ffd24a"/><circle cx="42" cy="98" r="4" fill="#58b4ff"/><circle cx="80" cy="126" r="4" fill="#e01619"/><circle cx="56" cy="134" r="4" fill="#ffd24a"/><circle cx="30" cy="138" r="4" fill="#58b4ff"/><circle cx="64" cy="104" r="4" fill="#e01619"/></g>'
-    + '<path d="M60 0 L63.5 9 L73 9.3 L65.6 15 L68.2 24 L60 18.8 L51.8 24 L54.4 15 L47 9.3 L56.5 9 Z" fill="#ffd24a"/></svg>',
-  reindeer: '<svg viewBox="0 -4 170 150" class="xa reindeer"><ellipse cx="82" cy="140" rx="54" ry="5" fill="#000" opacity=".12"/>'
-    + '<g class="lg b"><path d="M58 92 L52 136" stroke="#6f4526" stroke-width="7" stroke-linecap="round"/><rect x="47" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
-    + '<g class="lg f"><path d="M100 92 L102 136" stroke="#6f4526" stroke-width="7" stroke-linecap="round"/><rect x="97" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
-    + '<ellipse cx="82" cy="80" rx="44" ry="21" fill="#8a5a33"/><ellipse cx="84" cy="89" rx="32" ry="10" fill="#c69a6b"/><ellipse cx="38" cy="72" rx="7" ry="5" fill="#f3e6d6"/>'
-    + '<g class="lg f2"><path d="M114 92 L120 136" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/><rect x="115" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
-    + '<g class="lg b2"><path d="M72 92 L70 136" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/><rect x="65" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
-    + '<path d="M110 74 L127 40 L141 46 L125 84 Z" fill="#8a5a33"/>'
-    + '<g stroke="#5b3a1e" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M133 30 L127 10 M129 18 L119 12 M128 12 L133 2"/><path d="M141 29 L146 8 M145 16 L155 10 M146 9 L143 0"/></g>'
-    + '<ellipse cx="128" cy="32" rx="8" ry="3.4" transform="rotate(-28 128 32)" fill="#7a4d2a"/>'
-    + '<ellipse cx="140" cy="40" rx="17" ry="11" transform="rotate(-12 140 40)" fill="#8a5a33"/><ellipse cx="154" cy="44" rx="8" ry="6" fill="#a7744a"/>'
-    + '<circle cx="160" cy="42" r="3.4" fill="#2a1a10"/><circle cx="139" cy="36" r="2.2" fill="#1c1a19"/></svg>',
-  santa: '<svg viewBox="0 0 400 130" class="xa santa">'
-    + '<g stroke="#d9a628" stroke-width="1.6" fill="none"><path d="M176 23 L262 46 M176 23 L340 40"/></g>'
-    + RDF(250, 20) + RDF(330, 14)
-    + '<path d="M46 40 C30 30 34 8 56 10 C64 -2 86 2 84 22 C96 30 86 46 70 44 Z" fill="#7a4a24"/><path d="M58 12 L62 4 M70 8 L74 1" stroke="#5b3a1e" stroke-width="2"/>'
-    + '<rect x="104" y="24" width="38" height="34" rx="12" fill="#d61f26"/><rect x="104" y="44" width="38" height="5" fill="#fff"/>'
-    + '<path d="M24 66 Q22 38 52 40 L158 40 Q184 40 180 66 L170 88 L44 88 Q24 88 24 66 Z" fill="#d61f26"/><path d="M30 52 L176 52" stroke="#d9a628" stroke-width="3"/>'
-    + '<path d="M56 88 L56 102 M150 88 L150 102" stroke="#d9a628" stroke-width="4"/><path d="M14 102 L176 102 Q198 102 196 84" stroke="#d9a628" stroke-width="5" fill="none" stroke-linecap="round"/>'
-    + '<path d="M138 32 L170 24" stroke="#d61f26" stroke-width="9" stroke-linecap="round"/><rect x="162" y="20" width="7" height="10" rx="2" transform="rotate(-14 165 25)" fill="#fff"/><circle cx="174" cy="23" r="5" fill="#1c1a19"/>'
-    + '<circle cx="124" cy="15" r="11" fill="#f2c6a0"/><path d="M113 16 Q124 40 135 16 Q130 22 124 22 Q118 22 113 16 Z" fill="#fff"/><circle cx="128" cy="12" r="1.6" fill="#1c1a19"/><circle cx="131" cy="17" r="2.2" fill="#e9a08a"/>'
-    + '<path d="M112 9 Q120 -8 140 2 Q132 4 136 10 Z" fill="#d61f26"/><rect x="111" y="6" width="25" height="5" rx="2.5" fill="#fff"/><circle cx="141" cy="3" r="4" fill="#fff"/></svg>',
-  kids: '<svg viewBox="0 0 250 160" class="xa kids"><ellipse cx="125" cy="148" rx="110" ry="4" fill="#000" opacity=".12"/>'
-    + KID(84, '#2f6fd1', '#e01619', 'push') + '<circle cx="150" cy="118" r="30" fill="#fff" stroke="#cfdbe8" stroke-width="2"/>'
-    + KID(214, '#e01619', '#1f7a3d', 'throw') + '</svg>',
-  city: ''
-};
-function RDF(x, y) {   // a flying reindeer, legs stretched out
-  return '<g transform="translate(' + x + ' ' + y + ') scale(.42)"><ellipse cx="82" cy="80" rx="44" ry="20" fill="#8a5a33"/><ellipse cx="38" cy="72" rx="7" ry="5" fill="#f3e6d6"/>'
-    + '<g stroke="#7a4d2a" stroke-width="7" stroke-linecap="round"><path d="M108 90 L138 112"/><path d="M100 92 L126 120"/><path d="M60 90 L28 112"/><path d="M54 90 L20 104"/></g>'
-    + '<path d="M110 74 L127 40 L141 46 L125 84 Z" fill="#8a5a33"/><g stroke="#5b3a1e" stroke-width="4" stroke-linecap="round" fill="none"><path d="M133 30 L127 10 M129 18 L119 12"/><path d="M141 29 L146 8 M145 16 L155 10"/></g>'
-    + '<ellipse cx="140" cy="40" rx="17" ry="11" transform="rotate(-12 140 40)" fill="#8a5a33"/><circle cx="160" cy="42" r="4" fill="#2a1a10"/><circle cx="139" cy="36" r="2.4" fill="#1c1a19"/></g>';
-}
-function KID(x, coat, hat, pose) {   // a kid in a coat, hat, mittens and boots: head, body, two arms, two legs
-  var arms = pose === 'push'
-    ? '<path d="M' + (x + 6) + ' 84 L' + (x + 34) + ' 104" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><path d="M' + (x + 4) + ' 92 L' + (x + 32) + ' 114" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><circle cx="' + (x + 36) + '" cy="106" r="5" fill="' + hat + '"/><circle cx="' + (x + 34) + '" cy="116" r="5" fill="' + hat + '"/>'
-    : '<path d="M' + (x - 6) + ' 82 L' + (x - 20) + ' 106" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><circle cx="' + (x - 21) + '" cy="109" r="5" fill="' + hat + '"/><path d="M' + (x + 6) + ' 80 L' + (x + 16) + ' 56" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><circle cx="' + (x + 17) + '" cy="52" r="5" fill="' + hat + '"/><circle cx="' + (x + 19) + '" cy="44" r="7" fill="#fff" stroke="#cfdbe8" stroke-width="1.5"/>';
-  var lean = pose === 'push' ? ' transform="rotate(14 ' + x + ' 146)"' : '';
-  return '<g' + lean + '>'
-    + '<path d="M' + (x - 5) + ' 112 L' + (x - 8) + ' 142" stroke="#26324a" stroke-width="8" stroke-linecap="round"/><path d="M' + (x + 5) + ' 112 L' + (x + 8) + ' 142" stroke="#26324a" stroke-width="8" stroke-linecap="round"/>'
-    + '<rect x="' + (x - 15) + '" y="140" width="12" height="7" rx="3" fill="#1c1a19"/><rect x="' + (x + 3) + '" y="140" width="12" height="7" rx="3" fill="#1c1a19"/>'
-    + '<rect x="' + (x - 11) + '" y="74" width="22" height="42" rx="9" fill="' + coat + '"/><rect x="' + (x - 11) + '" y="76" width="22" height="6" rx="3" fill="#fff" opacity=".85"/>'
-    + arms
-    + '<circle cx="' + x + '" cy="62" r="11" fill="#f2c6a0"/><circle cx="' + (x + 4) + '" cy="61" r="1.6" fill="#1c1a19"/><path d="M' + (x + 1) + ' 66 Q' + (x + 5) + ' 69 ' + (x + 8) + ' 65" stroke="#8a4b3a" stroke-width="1.4" fill="none"/>'
-    + '<path d="M' + (x - 12) + ' 60 Q' + x + ' 40 ' + (x + 12) + ' 60 Z" fill="' + hat + '"/><rect x="' + (x - 12) + '" y="57" width="24" height="5" rx="2.5" fill="#fff"/><circle cx="' + x + '" cy="47" r="4" fill="#fff"/>'
-    + '</g>';
-}
-function cityArt() {   // snowy rooftops with lit windows
-  var b = '', x = 0, seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-  while (x < 1200) {
-    var w = 50 + Math.floor(rnd() * 70), h = 40 + Math.floor(rnd() * 70), y = 120 - h;
-    b += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + (rnd() < .5 ? '#1b2440' : '#232d4d') + '"/>';
-    b += '<rect x="' + (x - 2) + '" y="' + (y - 4) + '" width="' + (w + 4) + '" height="6" rx="3" fill="#fff"/>';
-    for (var wy = y + 10; wy < 112; wy += 14) for (var wx = x + 8; wx < x + w - 10; wx += 14) if (rnd() < .45) b += '<rect x="' + wx + '" y="' + wy + '" width="6" height="7" fill="#ffd77a" class="' + (rnd() < .2 ? 'win' : '') + '"/>';
-    x += w + 2;
-  }
-  return '<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" class="xa city">' + b + '</svg>';
-}
-XART.city = cityArt();
-
-var cam = { t: 0, next: 0, el: null };
+/* ---------------------------------------------------------------- Christmas visitors (3D clip art: Microsoft Fluent Emoji, MIT licence)
+   One small visitor at a time, rarely, and only once enough snow has piled up on the ground: a snowman, a tree,
+   a reindeer walking by, Santa peeking over the snowbank, or a kid rolling a snowball out of the fallen snow.
+   Only in a spot at the bottom where nothing is written. On the outro they are all out together. */
+var XA = 'assets/xmas/';
+var cam = { t: 0, next: 0, el: null, kind: '' };
 function camRects() {   // everything visible on the slide, to find an empty spot at the bottom
-  var out = [], L = stageLocal(), m = S.mode === 'intro' ? $('#intro') : (meta[S.cur] && meta[S.cur].el); if (!m) return out;
+  var out = [], L = stageLocal(), E = stageExt(), m = stageRoot(); if (!m) return out;
   var walk = function (root, d) {
     if (d > 14) return;
     for (var i = 0; i < root.children.length; i++) {
-      var el = root.children[i]; if (el.tagName === 'ASIDE' || el.classList.contains('notes')) continue;
+      var el = root.children[i]; if (el.tagName === 'ASIDE' || el.id === 'snowback' || el.classList.contains('notes')) continue;
       var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.3) continue;
       var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
       var a = L(r.left, r.top), b = L(r.right, r.bottom);
       if ((b.x - a.x) * (b.y - a.y) > 1920 * 1080 * 0.4) { walk(el, d + 1); continue; }
-      if (isBox(el, cs) || el.children.length === 0) out.push([a.x, a.y, b.x, b.y]); else walk(el, d + 1);
+      if (isBox(el, cs) || el.tagName === 'IMG' || el.children.length === 0) out.push([a.x - E.x, a.y - E.y, b.x - E.x, b.y - E.y]); else walk(el, d + 1);
     }
   };
   walk(m, 0);
-  ['#c-logo', '#c-label', '#c-count', '#dock'].forEach(function (s) { var e = $(s); if (!e) return; var r = e.getBoundingClientRect(); if (r.width < 2) return; var a = L(r.left, r.top), b = L(r.right, r.bottom); out.push([a.x, a.y, b.x, b.y]); });
+  ['#c-logo', '#c-label', '#c-count', '#dock'].forEach(function (s) { var e = $(s); if (!e) return; var r = e.getBoundingClientRect(); if (r.width < 2) return; var a = L(r.left, r.top), b = L(r.right, r.bottom); out.push([a.x - E.x, a.y - E.y, b.x - E.x, b.y - E.y]); });
   return out;
+}
+function groundDepth(x1, x2) {   // stage x
+  var g = snowStage && snowStage.sMap.__ground; if (!g) return 0;
+  var e = stageExt().x, a = Math.max(0, Math.floor((x1 + e) / BINS)), b = Math.min(g.h.length - 1, Math.ceil((x2 + e) / BINS)), s = 0, n = 0;
+  for (var i = a; i <= b; i++) { s += g.h[i]; n++; }
+  return n ? s / n : 0;
+}
+var CAM = {   // width, height (stage px), how long it stays (s)
+  snowman: [118, 139, 7, 0], tree: [90, 140, 7, 0], reindeer: [140, 140, 7, 160], santa: [122, 130, 6, 0], kid: [330, 116, 7, 150]
+};
+function camHTML(kind) {
+  if (kind === 'kid') return '<div class="kidrun"><i class="ball"></i><img src="' + XA + 'kid.webp" alt=""></div>';
+  return '<img src="' + XA + (kind === 'reindeer' ? 'deer' : kind) + '.webp" alt="">';
 }
 function camShow(force) {
   var box = $('#xcameo'); if (!box || cam.el) return;
-  var kinds = ['snowman', 'tree', 'reindeer', 'kids'], kind = force || kinds[Math.floor(Math.random() * kinds.length)];
-  var E = stageExt(), W = 1920 + 2 * E.x, H = 1080 + 2 * E.y, size = { snowman: [96, 148], tree: [96, 140], reindeer: [150, 130], kids: [210, 134], city: [W, 64] }[kind];
-  var el = document.createElement('div'); el.className = 'cam cam-' + kind; el.innerHTML = XART[kind];
-  if (kind === 'santa') {
-    var y = 70 + Math.random() * 120 - E.y;
-    el.style.top = y + 'px'; el.style.width = '300px'; el.style.left = (-320 - E.x) + 'px'; el.style.setProperty('--fly', (W + 640) + 'px');
-  } else {
-    var R = camRects(), w = size[0], h = size[1], spots = [];
-    for (var x = 20; x + w < W - 20; x += 24) {
-      var x1 = x - E.x, y1 = 1080 + E.y - h - 4, ok = true;
-      for (var i = 0; i < R.length; i++) { var r = R[i]; if (r[0] < x1 + w + 10 && r[2] > x1 - 10 && r[1] < y1 + h && r[3] > y1 - 10) { ok = false; break; } }
-      if (ok) spots.push(x1);
-      if (kind === 'city') break;
-    }
-    if (!spots.length) { cam.next = 8 + Math.random() * 6; return; }   // no empty spot on this slide: try later
-    el.style.left = spots[Math.floor(Math.random() * spots.length)] + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px';
-    el.style.bottom = (-E.y) + 'px';
+  var kinds = ['snowman', 'tree', 'reindeer', 'kid'], kind = force || kinds[Math.floor(Math.random() * kinds.length)];
+  var E = stageExt(), W = 1920 + 2 * E.x, sz = CAM[kind], w = sz[0], h = sz[1], k = snowStage ? snowStage.o.k : 1;
+  var R = camRects(), spots = [];
+  for (var x = 20; x + w < W - 20; x += 24) {
+    var x1 = x - E.x, y1 = 1080 + E.y - h - 4, ok = true;
+    if (x1 - sz[3] < 20 - E.x) continue;
+    for (var i = 0; i < R.length; i++) { var r = R[i]; if (r[0] < x1 + w + 10 && r[2] > x1 - sz[3] - 10 && r[1] < y1 + h && r[3] > y1 - 10) { ok = false; break; } }
+    if (ok && (force || groundDepth(x1, x1 + w) >= 6 * k)) spots.push(x1);
   }
-  box.appendChild(el); cam.el = el; void el.offsetWidth; el.classList.add('in');
-  var life = kind === 'santa' ? 7000 : 6500;
-  cam.t = setTimeout(function () { camHide(0); }, life);
+  if (!spots.length) { cam.next = 4; return; }   // no room or not enough snow here yet: look again soon
+  var x0 = spots[Math.floor(Math.random() * spots.length)], depth = groundDepth(x0, x0 + w);
+  var el = document.createElement('div'); el.className = 'cam cam-' + kind; el.innerHTML = camHTML(kind);
+  el.style.left = x0 + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px';
+  el.style.bottom = (-E.y + (kind === 'santa' ? -h * 0.12 : depth * 0.35)) + 'px';   // feet a little sunk into the snow; Santa's shoulders below the snowbank
+  el.style.setProperty('--life', sz[2] + 's');
+  box.appendChild(el); cam.el = el; cam.kind = kind; void el.offsetWidth; el.classList.add('in');
+  cam.t = setTimeout(function () { camHide(0); }, sz[2] * 1000);
 }
 function camHide(dir) {
-  var el = cam.el; if (!el) return; cam.el = null; clearTimeout(cam.t);
+  var el = cam.el; if (!el) return; cam.el = null; cam.kind = ''; clearTimeout(cam.t);
   if (dir) el.style.setProperty('--gx', (dir * 600) + 'px');
   el.classList.remove('in'); el.classList.add(dir ? 'blown' : 'out');
   setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
-  cam.next = 30 + Math.random() * 25;   // rare: one visitor every 30 to 55 seconds
+  cam.next = 25 + Math.random() * 20;
 }
 function camTick(dt) {
-  if (!XART || REDUCE || (S.mode !== 'show' && S.mode !== 'intro') || S.blank || S.white || ($('#festa') && $('#festa').classList.contains('on'))) return;
-  if (cam.el) return;
+  if (REDUCE || !XMAS || (S.mode !== 'show' && S.mode !== 'intro') || S.blank || S.white || ($('#festa') && $('#festa').classList.contains('on'))) return;
+  if (cam.el) {
+    if (cam.kind === 'kid') {   // the snowball picks up the snow it rolls over
+      var ball = cam.el.querySelector('.ball'), g = snowStage && snowStage.sMap.__ground;
+      if (ball && g) {
+        var r = ball.getBoundingClientRect(), L = stageLocal(), a = L(r.left, r.bottom), b = L(r.right, r.bottom);
+        for (var i = Math.max(0, Math.floor(a.x / BINS)); i <= Math.min(g.h.length - 1, Math.ceil(b.x / BINS)); i++) if (g.h[i] > 1) { g.h[i] *= 0.6; snowStage.dirty = true; }
+      }
+    }
+    return;
+  }
+  if (!snowStage || snowStage.calm < 10) return;   // only once snow has been falling a while
   cam.next -= dt; if (cam.next <= 0) camShow();
 }
 function festaScene() {
   var sc = $('#festa .f-scene'); if (!sc || sc.children.length) return;
-  sc.innerHTML = '<div class="fs-city">' + XART.city + '</div><div class="fs-snowman">' + XART.snowman + '</div><div class="fs-tree">' + XART.tree + '</div><div class="fs-tree t2">' + XART.tree + '</div>'
-    + '<div class="fs-kids">' + XART.kids + '</div><div class="fs-deer">' + XART.reindeer + '</div><div class="fs-santa">' + XART.santa + '</div>';
+  sc.innerHTML = '<img class="fs-snowman" src="' + XA + 'snowman.webp" alt="">'
+    + '<div class="fs-kid" data-nosnow><div class="kidrun"><i class="ball"></i><img src="' + XA + 'kid.webp" alt=""></div></div>'
+    + '<img class="fs-deer" data-nosnow src="' + XA + 'deer.webp" alt=""><img class="fs-tree" src="' + XA + 'tree.webp" alt=""><img class="fs-tree t2" src="' + XA + 'tree.webp" alt="">';
 }
+function festaFit() {   // on any screen shape: hide a scene piece that would touch the words or the song pill
+  var f = $('#festa'), sc = $('#festa .f-scene'); if (!f || !sc) return;
+  var keep = [], pad = 14;
+  $$('.f-center > *, .f-now', f).forEach(function (e) { var r = e.getBoundingClientRect(); if (r.width) keep.push(r); });
+  for (var i = 0; i < sc.children.length; i++) {
+    var el = sc.children[i]; el.style.visibility = '';
+    var r0 = el.getBoundingClientRect(), r = r0, hit = false;
+    if (el.classList.contains('fs-kid')) r = { left: r.left - r.height * 1.3, right: r.right, top: r.top, bottom: r.bottom };   // where he rolls to
+    var tg = $('.f-tag', f), tr = tg ? tg.getBoundingClientRect() : null, gap = window.innerWidth * 0.06;   // nothing stands level with the slogan close beside it
+    if (tr && r.top < tr.bottom + 20 && r.left < tr.right + gap && r.right > tr.left - gap) hit = true;
+    for (var j = 0; j < keep.length && !hit; j++) { var k2 = keep[j]; if (r.left < k2.right + pad && r.right > k2.left - pad && r.top < k2.bottom + pad && r.bottom > k2.top - pad) { hit = true; break; } }
+    for (var m = 0; m < i && !hit; m++) { var o = sc.children[m]; if (o.style.visibility === 'hidden') continue; var q = o.getBoundingClientRect(); if (r0.left < q.right - 6 && r0.right > q.left + 6) hit = true; }
+    if (hit) el.style.visibility = 'hidden';
+  }
+}
+window.addEventListener('resize', function () { if (XMAS) festaFit(); });
 window.__xmasCam = function (k) { camHide(0); cam.el = null; camShow(k); return !!cam.el; };   // for tests
-window.__xmasPerf = function () { return { flakes: snowStage ? snowStage.f.length : 0, zones: snowStage && snowStage.zones ? snowStage.zones.length : 0 }; };
+window.__xmasPerf = function () { var s = snowFesta && snowFesta.live ? snowFesta : snowStage; return { flakes: s ? s.f.length : 0, surfaces: s ? s.surf.length : 0, q: Math.round(snowQ * 100) / 100, cost: Math.round(snowCost * 10) / 10, lite: SNOW_LITE, frameMs: Math.round(snowGap * 10) / 10 }; };
+window.__xmasSurf = function () { var s = snowFesta && snowFesta.live ? snowFesta : snowStage; return s ? s.surf.map(function (u) { var n = 0, h = 0; for (var i = 0; i < u.top.length; i++) { if (u.top[i] === u.top[i]) n++; h += u.h[i]; } return { k: u.k, x1: Math.round(u.x1), y: Math.round(u.top0), bins: u.top.length, solid: n, snow: Math.round(h) }; }) : []; };
+
+/* ---------------------------------------------------------------- live lyrics for the outro song (both versions)
+   The deck shows lyrics only from a file you add yourself next to the song: assets/lyrics.lrc
+   (the usual timed lyrics format, lines like "[01:02.50] words"). Nothing is shown when there is no file. */
+var lyr = { lines: null, el: null, base: '', cur: -1, timer: 0 };
+function lyricsInit() {
+  var now = $('#festa .f-now'); if (!now || READER || NOTES || qs.get('pdf') === '1') return;
+  lyr.el = now; lyr.base = now.innerHTML;
+  fetch('assets/lyrics.lrc', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var out = [];
+    String(t || '').split(/\r?\n/).forEach(function (ln) {
+      var m, re = /\[(\d+):(\d+(?:\.\d+)?)\]/g, times = [], last = 0;
+      while ((m = re.exec(ln))) { times.push(parseInt(m[1], 10) * 60 + parseFloat(m[2])); last = re.lastIndex; }
+      var words = ln.slice(last).trim(); if (!times.length) return;
+      times.forEach(function (tm) { out.push({ t: tm, s: words }); });
+    });
+    out.sort(function (a, b) { return a.t - b.t; });
+    if (out.length) { lyr.lines = out; lyr.timer = setInterval(lyricsTick, 150); }
+  }).catch(function () {});
+}
+function lyricsTick() {
+  var a = outro.local, f = $('#festa');
+  if (!lyr.lines || !lyr.el || !a || a.paused || !f || !f.classList.contains('on')) { if (lyr.cur !== -1) { lyr.cur = -1; lyr.el.innerHTML = lyr.base; lyr.el.classList.remove('lyric'); } return; }
+  var t = a.currentTime, i = -1;
+  for (var j = 0; j < lyr.lines.length; j++) { if (lyr.lines[j].t <= t + 0.05) i = j; else break; }
+  if (i === lyr.cur) return;
+  lyr.cur = i;
+  var s = i >= 0 ? lyr.lines[i].s : '';
+  if (!s) { lyr.el.innerHTML = lyr.base; lyr.el.classList.remove('lyric'); return; }
+  lyr.el.textContent = s; lyr.el.classList.add('lyric');
+}
 
 function init() {
   initGate();
