@@ -2226,6 +2226,69 @@ body:not(.reader) #s-app .ap-grid li{min-height:380px}
 body:not(.reader) #s-app .ap-grid li:nth-child(3) p{margin-top:-2px}
 body:not(.reader) #s-app .ap-grid{top:392px}
 body:not(.reader) #s-app .ap-grid li{min-height:340px}
+
+/* Dec 7: slide 12 sign: Italian first and big, English under it; solid sign so the curtain rope no longer runs through the words */
+#s-test2 .cur-plaque{background:linear-gradient(180deg,#3a070d,#24050a);padding:34px 80px 40px}
+#s-test2 .cur-plaque p{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:112px;line-height:1.05;color:#f6d47a;letter-spacing:0;margin-bottom:14px;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+#s-test2 .cur-plaque b{font-size:80px;letter-spacing:.04em;line-height:1}
+
+/* ---------- festa: the Italian Slicio takeover while the outro song plays (Dec 7) ---------- */
+#festa{position:fixed;inset:0;z-index:400;overflow:hidden;cursor:pointer;--verde:#008c45;--bianco:#f4f5f0;--rosso:#cd212a}
+#festa[hidden]{display:none}
+#festa.out{opacity:0;transition:opacity .8s ease}
+#festa .f-bg{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 46%,#b3141f 0%,#6d0b13 48%,#2a0507 100%)}
+#festa .f-bg::after{content:"";position:absolute;inset:0;background:url(assets/img/pattern-white.webp) 0 0/26vmin 26vmin;opacity:.07}
+#festa.on .f-bg{animation:f-show .12s linear .72s both}
+#festa .f-rays{position:absolute;left:50%;top:47%;width:230vmax;height:230vmax;margin:-115vmax 0 0 -115vmax;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(246,212,122,.13) 0 7deg,transparent 7deg 20deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%)}
+#festa.on .f-rays{animation:f-show .8s ease 1s both,f-spin 48s linear 1s infinite}
+#festa .f-flag i{position:absolute;top:-10vh;bottom:-10vh;left:0;width:125vw;transform:translateX(-140vw) skewX(-14deg)}
+#festa .f-flag i:nth-child(1){background:var(--verde)}
+#festa .f-flag i:nth-child(2){background:var(--bianco)}
+#festa .f-flag i:nth-child(3){background:var(--rosso)}
+#festa.on .f-flag i{animation:f-wipe 1.25s cubic-bezier(.72,0,.28,1) both}
+#festa.on .f-flag i:nth-child(2){animation-delay:.11s}
+#festa.on .f-flag i:nth-child(3){animation-delay:.22s}
+#festa .f-bunting{position:absolute;left:-2vw;right:-2vw;top:0;display:flex;transform:translateY(-120%)}
+#festa .f-bunting::before{content:"";position:absolute;left:0;right:0;top:.6vmin;height:.5vmin;background:#e8b84a}
+#festa .f-bunting i{flex:1;height:10vmin;margin:0 .5vmin;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--verde);transform-origin:50% 0;animation:f-flutter 2.4s ease-in-out infinite}
+#festa .f-bunting i:nth-child(3n+2){background:var(--bianco);animation-delay:-.8s}
+#festa .f-bunting i:nth-child(3n){background:var(--rosso);animation-delay:-1.6s}
+#festa.on .f-bunting{animation:f-drop .9s cubic-bezier(.3,1.5,.5,1) 1.25s both}
+#festa .f-center{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:96vw}
+#festa .f-grazie{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:13vmin;line-height:1;color:#f6d47a;white-space:nowrap;
+  text-shadow:0 .5vmin 0 #8a5a12,0 1.6vmin 3vmin rgba(0,0,0,.45);opacity:0}
+#festa.on .f-grazie{animation:f-pop .8s cubic-bezier(.3,1.6,.5,1) .95s both,f-sway 3.2s ease-in-out 1.9s infinite}
+#festa .f-logo{height:37vmin;width:auto;margin:2.4vmin 0 1.6vmin;filter:drop-shadow(0 1.4vmin 2.4vmin rgba(0,0,0,.45));opacity:0}
+#festa.on .f-logo{animation:f-pop .8s cubic-bezier(.3,1.6,.5,1) 1.2s both,f-bob 2.6s ease-in-out 2.1s infinite}
+#festa .f-tag{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:9vmin;line-height:1;color:var(--flour);letter-spacing:.02em;opacity:0;
+  padding-bottom:1.4vmin;background:linear-gradient(90deg,var(--verde) 0 33.3%,var(--bianco) 33.3% 66.6%,var(--rosso) 66.6%) 50% 100%/100% 1vmin no-repeat}
+#festa.on .f-tag{animation:f-rise .7s cubic-bezier(.2,.9,.3,1) 1.55s both}
+#festa .f-now{position:absolute;left:0;right:0;bottom:3.6vmin;text-align:center;font-size:2.7vmin;font-weight:700;color:rgba(250,247,242,.9);opacity:0}
+#festa .f-note{display:inline-block;color:#f6d47a;animation:f-bob 1.4s ease-in-out infinite}
+#festa .f-note.n2{animation-delay:-.7s}
+#festa.on .f-now{animation:f-show .6s ease 2s both}
+#festa .f-fall>*{position:absolute;top:-20vmin;opacity:0}
+#festa.on .f-fall>*{animation:f-fall var(--dur) linear var(--del) infinite}
+#festa .f-slice{filter:drop-shadow(0 .8vmin 1.2vmin rgba(0,0,0,.35))}
+#festa .f-leaf{background:linear-gradient(135deg,#4cbb63,#17652f);border-radius:0 80% 0 80%}
+#festa .f-conf{border-radius:.3vmin}
+#festa .f-conf.c0{background:var(--verde)}#festa .f-conf.c1{background:var(--bianco)}#festa .f-conf.c2{background:var(--rosso)}
+@keyframes f-show{from{opacity:0}to{opacity:1}}
+@keyframes f-spin{to{transform:rotate(360deg)}}
+@keyframes f-wipe{from{transform:translateX(-140vw) skewX(-14deg)}to{transform:translateX(140vw) skewX(-14deg)}}
+@keyframes f-drop{from{transform:translateY(-120%)}to{transform:translateY(0)}}
+@keyframes f-flutter{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes f-pop{0%{opacity:0;transform:scale(.25) rotate(-10deg)}100%{opacity:1;transform:none}}
+@keyframes f-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.03)}}
+@keyframes f-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4vmin)}}
+@keyframes f-rise{from{opacity:0;transform:translateY(4vmin)}to{opacity:1;transform:none}}
+@keyframes f-fall{0%{opacity:0;transform:translate(0,0) rotate(0)}6%{opacity:1}92%{opacity:1}100%{opacity:0;transform:translate(var(--sway),128vh) rotate(var(--spin))}}
+.reduce #festa *{animation-duration:.01s!important;animation-iteration-count:1!important;animation-delay:0s!important}
+.reduce #festa .f-flag{display:none}
+#festa .f-fall{position:absolute;inset:0;z-index:1}#festa .f-bunting{z-index:2}#festa .f-center{z-index:3}#festa .f-now{z-index:3}#festa .f-flag{position:absolute;inset:0;z-index:5}
+body.reader #festa,html.pdf #festa{display:none!important}
 </style>
 </head>
 <body class="mode-intro">
@@ -2517,7 +2580,7 @@ body:not(.reader) #s-app .ap-grid li{min-height:340px}
   </div>
   <div class="cur-l" aria-hidden="true"></div><div class="cur-r" aria-hidden="true"></div>
   <div class="cur-tl" aria-hidden="true"><svg class="cur-tie" viewBox="0 0 160 240" aria-hidden="true"><defs><linearGradient id="ct-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".5" stop-color="#d9a234"/><stop offset="1" stop-color="#9c6f1c"/></linearGradient></defs><path d="M6 40C40 70 120 70 154 40" fill="none" stroke="url(#ct-g)" stroke-width="16" stroke-linecap="round"/><path d="M6 40C40 70 120 70 154 40" fill="none" stroke="#9c6f1c" stroke-width="3" stroke-dasharray="6 8"/><line x1="120" y1="58" x2="120" y2="110" stroke="url(#ct-g)" stroke-width="6"/><circle cx="120" cy="116" r="15" fill="url(#ct-g)" stroke="#9c6f1c" stroke-width="3"/><path d="M104 128h32l12 92h-56z" fill="url(#ct-g)" stroke="#9c6f1c" stroke-width="3"/><path d="M108 140v74M116 140v76M124 140v76M132 140v74" stroke="#9c6f1c" stroke-width="2"/></svg></div><div class="cur-tr" aria-hidden="true"><svg class="cur-tie" viewBox="0 0 160 240" aria-hidden="true"><defs><linearGradient id="ct-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".5" stop-color="#d9a234"/><stop offset="1" stop-color="#9c6f1c"/></linearGradient></defs><path d="M6 40C40 70 120 70 154 40" fill="none" stroke="url(#ct-g)" stroke-width="16" stroke-linecap="round"/><path d="M6 40C40 70 120 70 154 40" fill="none" stroke="#9c6f1c" stroke-width="3" stroke-dasharray="6 8"/><line x1="120" y1="58" x2="120" y2="110" stroke="url(#ct-g)" stroke-width="6"/><circle cx="120" cy="116" r="15" fill="url(#ct-g)" stroke="#9c6f1c" stroke-width="3"/><path d="M104 128h32l12 92h-56z" fill="url(#ct-g)" stroke="#9c6f1c" stroke-width="3"/><path d="M108 140v74M116 140v76M124 140v76M132 140v74" stroke="#9c6f1c" stroke-width="2"/></svg></div>
-  <div class="cur-plaque"><p>Prossima degustazione</p><b class="disp">Our next tasting</b></div>
+  <div class="cur-plaque"><p lang="it">Il prossimo assaggio</p><b class="disp">Our next tasting</b></div>
   <svg class="cur-val" viewBox="0 0 1920 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cv-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a050b"/><stop offset=".6" stop-color="#6e0f19"/><stop offset="1" stop-color="#4e0811"/></linearGradient><linearGradient id="cv-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe39a"/><stop offset=".5" stop-color="#d9a234"/><stop offset="1" stop-color="#9c6f1c"/></linearGradient></defs><path d="M0 0H1920V128Q1840.0 176 1760.0 128Q1680.0 176 1600.0 128Q1520.0 176 1440.0 128Q1360.0 176 1280.0 128Q1200.0 176 1120.0 128Q1040.0 176 960.0 128Q880.0 176 800.0 128Q720.0 176 640.0 128Q560.0 176 480.0 128Q400.0 176 320.0 128Q240.0 176 160.0 128Q80.0 176 0.0 128Z" fill="url(#cv-red)"/><path d="M0 6H1920" stroke="url(#cv-gold)" stroke-width="6"/><path d="M0 128Q80.0 176 160.0 128Q240.0 176 320.0 128Q400.0 176 480.0 128Q560.0 176 640.0 128Q720.0 176 800.0 128Q880.0 176 960.0 128Q1040.0 176 1120.0 128Q1200.0 176 1280.0 128Q1360.0 176 1440.0 128Q1520.0 176 1600.0 128Q1680.0 176 1760.0 128Q1840.0 176 1920.0 128" fill="none" stroke="url(#cv-gold)" stroke-width="7"/><g transform="translate(160.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(320.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(480.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(640.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(800.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(960.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(1120.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(1280.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(1440.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(1600.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g><g transform="translate(1760.0 128)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8b84a" stroke-width="3"/><circle cx="0" cy="16" r="6" fill="#f6d47a" stroke="#9c6f1c" stroke-width="2"/><path d="M-7 21h14l4 26h-22z" fill="url(#cv-gold)" stroke="#9c6f1c" stroke-width="2"/></g></svg>
   <aside class="notes">
     <p data-s="0">Nino. With our next tasting...</p>
@@ -2587,7 +2650,7 @@ body:not(.reader) #s-app .ap-grid li{min-height:340px}
 </section>
 <section class="slide nopat" id="s-bmc" data-title="Revised BMC" data-tone="flour" data-time="55" data-steps="10" data-who="Revised BMC" data-speaker="Connor">
   <h2 class="disp cv-title">Revised BMC: <span class="red">what we added</span></h2>
-  <div class="cv cv-u2 cv-now"><section class="cb1" data-n="1" data-u1="Same few slices every day. Small or soggy slices. Pop's Pizza, the one slice shop we knew."><h3><i>1</i>Customer problems</h3><ul><li class="m-red">Too expensive for the size</li><li class="m-red">Dry crust</li><li>Same few slices</li><li class="m-red">Slice sellers in Mundelein: Pop's and Jimano's (lunch only)</li></ul></section><section class="cb4" data-n="4" data-u1="Rotating slices plus 2 that never leave. Revealed Sunday. Crust Club app."><h3><i>4</i>Solution</h3><ul><li>New slices every week, Slice of the Month, OG slices</li><li>Revealed every Sunday, in the app and on our site</li><li>Crust Club app</li></ul></section><section class="cb9" data-n="9" data-u1="Slices per pickup. Repeat customers. Taste ratings, would-you-buy answers."><h3><i>9</i>Key metrics</h3><ul><li>Would-buy % at taste tests</li><li class="m-gold">Website visits</li><li class="m-gold">Followers and views</li><li class="m-gold">App downloads</li><li class="m-gold">App Store reviews and ratings</li></ul></section><section class="cb3" data-n="3" data-u1="Giant slices. New lineup every week, plus two slices that never leave. Let It Crust."><h3><i>3</i>Unique value</h3><ul><li class="m-red">More pizza for your money</li><li>Giant slices from fresh dough</li><li>New every week, plus OG slices that never leave</li></ul></section><section class="cb8" data-n="8" data-u1="Crust Club rewards. QR taste tests. Menu open without an account."><h3><i>8</i>Customer relationships</h3><ul><li>Crust Club, monthly vote</li><li class="m-gold">App Store reviews</li></ul></section><section class="cb5" data-n="5" data-u1="Weekly pickups and pop-ups. Catering for groups. Sunday reveal on Instagram and TikTok."><h3><i>5</i>Channels</h3><ul><li>Instagram and TikTok</li><li class="m-gold">YouTube</li><li class="m-gold">DoorDash, Uber Eats</li><li>Pickups and pop-ups</li><li class="m-green">Pop-ups near work crews</li></ul></section><section class="cb2" data-n="2" data-u1="Students and families. Teams, clubs and offices. Early followers."><h3><i>2</i>Customer segments</h3><ul><li>High school students first</li><li class="m-green">College students</li><li>Families, teams, clubs and offices</li><li class="m-gold">Delivery app users</li></ul></section><section class="cb7" data-n="7" data-u1="$1.81 of food and box on a $7.04 average slice. Kitchen time and permits. $6,004 to start, about $384 a month."><h3><i>7</i>Cost structure</h3><ul><li>Food and box, kitchen time and permits</li><li class="m-gold">Delivery app fees</li><li>$6,004 to start, about $384 a month</li></ul></section><section class="cb6" data-n="6" data-u1="Slices in three price tiers. Sauces and drinks. Catering, 40 slice minimum."><h3><i>6</i>Revenue streams</h3><ul><li>Classic $6.50, specialty $8.50, premium $10.50</li><li>Sauces, drinks and catering</li></ul></section></div>
+  <div class="cv cv-u2 cv-now"><section class="cb1" data-n="1" data-u1="Same few slices every day. Small or soggy slices. Pop's Pizza, the one slice shop we knew."><h3><i>1</i>Customer problems</h3><ul><li class="m-red">Too expensive for the size</li><li class="m-red">Dry crust</li><li>Same few slices</li><li class="m-red">Slice sellers in Mundelein: Pop's, plus Jimano's at lunch only</li></ul></section><section class="cb4" data-n="4" data-u1="Rotating slices plus 2 that never leave. Revealed Sunday. Crust Club app."><h3><i>4</i>Solution</h3><ul><li>New slices every week, Slice of the Month, OG slices</li><li>Revealed every Sunday, in the app and on our site</li><li>Crust Club app</li></ul></section><section class="cb9" data-n="9" data-u1="Slices per pickup. Repeat customers. Taste ratings, would-you-buy answers."><h3><i>9</i>Key metrics</h3><ul><li>Would-buy % at taste tests</li><li class="m-gold">Website visits</li><li class="m-gold">Followers and views</li><li class="m-gold">App downloads</li><li class="m-gold">App Store reviews and ratings</li></ul></section><section class="cb3" data-n="3" data-u1="Giant slices. New lineup every week, plus two slices that never leave. Let It Crust."><h3><i>3</i>Unique value</h3><ul><li class="m-red">More pizza for your money</li><li>Giant slices from fresh dough</li><li>New every week, plus OG slices that never leave</li></ul></section><section class="cb8" data-n="8" data-u1="Crust Club rewards. QR taste tests. Menu open without an account."><h3><i>8</i>Customer relationships</h3><ul><li>Crust Club, monthly vote</li><li class="m-gold">App Store reviews</li></ul></section><section class="cb5" data-n="5" data-u1="Weekly pickups and pop-ups. Catering for groups. Sunday reveal on Instagram and TikTok."><h3><i>5</i>Channels</h3><ul><li>Instagram and TikTok</li><li class="m-gold">YouTube</li><li class="m-gold">DoorDash, Uber Eats</li><li>Pickups and pop-ups</li><li class="m-green">Pop-ups near work crews</li></ul></section><section class="cb2" data-n="2" data-u1="Students and families. Teams, clubs and offices. Early followers."><h3><i>2</i>Customer segments</h3><ul><li>High school students first</li><li class="m-green">College students</li><li>Families, teams, clubs and offices</li><li class="m-gold">Delivery app users</li></ul></section><section class="cb7" data-n="7" data-u1="$1.81 of food and box on a $7.04 average slice. Kitchen time and permits. $6,004 to start, about $384 a month."><h3><i>7</i>Cost structure</h3><ul><li>Food and box, kitchen time and permits</li><li class="m-gold">Delivery app fees</li><li>$6,004 to start, about $384 a month</li></ul></section><section class="cb6" data-n="6" data-u1="Slices in three price tiers. Sauces and drinks. Catering, 40 slice minimum."><h3><i>6</i>Revenue streams</h3><ul><li>Classic $6.50, specialty $8.50, premium $10.50</li><li>Sauces, drinks and catering</li></ul></section></div>
   <div class="pos bmc-zoom" aria-hidden="true"></div>
   <ul class="pos bmc-legend u2l"><li class="lg-lab">From:</li><li class="m-red">Problem survey and interviews</li><li class="m-green">Solution survey, demo, interviews</li><li class="m-gold">Built, posted, mentor meeting</li></ul>
   <aside class="notes">
@@ -2644,15 +2707,22 @@ body:not(.reader) #s-app .ap-grid li{min-height:340px}
     <p class="t-m soft rv" style="--d:.5s">Instagram @slicio_pizza, TikTok @slicio.pizza, <br>YouTube @SlicioPizza</p>
   </div>
   <img class="pos th-logo rv" style="--d:.6s" src="assets/logo/stacked-white-1024.webp" alt="Slicio Pizza. Let It Crust.">
-  <div class="pos th-yt" hidden><p>Now playing: <b>Sarà perché ti amo</b><br>Ricchi e Poveri</p></div>
   <aside class="notes">
     <p data-s="0">All four: "Thank you." Then press Next to start the music.</p>
-    <p class="do">On this last slide, Next starts "Sarà perché ti amo" (only from Logan's Mac copy; no video shows) and the slide stays. Next again stops it. Back also stops it.</p>
+    <p class="do">On this last slide, Next starts "Sarà perché ti amo" (only from Logan's Mac copy; no video) and the Slicio festa fills the screen. Next again stops it. Back also stops it.</p>
   </aside>
 </section>
 
 
   <div id="egg"></div>
+</div>
+<!-- festa: full-screen Italian celebration while the outro song plays (deck.js festa()) -->
+<div id="festa" hidden aria-hidden="true">
+  <div class="f-bg"></div><div class="f-rays"></div><div class="f-fall"></div>
+  <div class="f-bunting"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="f-center"><p class="f-grazie">Grazie mille!</p><img class="f-logo" src="assets/logo/stacked-white-1024.webp" alt=""><p class="f-tag">Let It Crust.</p></div>
+  <p class="f-now"><span class="f-note">&#9834;</span> Sarà perché ti amo &middot; Ricchi e Poveri <span class="f-note n2">&#9835;</span></p>
+  <div class="f-flag"><i></i><i></i><i></i></div>
 </div>
 </div>
 
@@ -2965,47 +3035,27 @@ function chrome() {
 }
 
 /* ---------------------------------------------------------------- outro song on the Thank you slide
-   "Sarà perché ti amo" (Ricchi e Poveri), played through the official YouTube player (no audio file in the site).
-   The player stays visible on the slide (YouTube terms: at least 200 x 200). Offline: no tile, no error. */
-var OUTRO_ID = 'm3xfP4M50wo';
+   "Sarà perché ti amo" (Ricchi e Poveri) from assets/outro.mp3, a file that lives ONLY in Logan's own copy on his Mac
+   (never on the website, never in git). No video anywhere (Logan, Dec 7). When the song starts, the "festa" layer
+   (an Italian Slicio celebration) takes over the whole screen; Next again (or Back) stops both.
+   Without the file (the website) Next on the last slide does nothing. */
 var OUTRO_START = 0;   // second of the song to start from; change this one number to start later
 var OUTRO_VOL = 70;
-var outro = { p: null, local: null, ready: false, failed: false, loading: false, on: false, want: false, vol: 0, fadeI: null };
-window.__slicioOutro = function () { var st = -2; try { st = outro.p && outro.p.getPlayerState && !outro.local ? outro.p.getPlayerState() : -2; } catch (e) {} return { err: outro.err, ready: outro.ready, failed: outro.failed, on: outro.on, vol: outro.vol, state: outro.local ? (outro.local.paused ? 2 : 1) : st, local: !!outro.local, muted: !!(outro.ready && outro.p && outro.p.isMuted && outro.p.isMuted()), tile: !!($('.th-yt') && !$('.th-yt').hidden) }; };
+var outro = { local: null, ready: false, failed: false, loading: false, on: false, want: false, vol: 0, fadeI: null, err: null };
+window.__slicioOutro = function () { var L = outro.local; return { err: outro.err, ready: outro.ready, failed: outro.failed, on: outro.on, vol: outro.vol, state: L ? (L.paused ? 2 : 1) : -2, t: L ? Math.round(L.currentTime * 10) / 10 : 0, local: !!L, festa: !!($('#festa') && $('#festa').classList.contains('on')) }; };
 function outroSlide() { return $('#s-thanks'); }
 function outroLoad() {
   if (outro.loading || outro.failed || NOTES || READER || document.documentElement.classList.contains('pdf')) return;
   outro.loading = true;
-  // 1st choice: a song file next to the deck (assets/outro.mp3, only in Logan's own offline copy, never on the website)
+  // Loaded as soon as the show starts, so it is ready long before the last slide (Dec 7: it used to wait until slide 17)
   var a = new Audio(); a.preload = 'auto'; a.loop = false;
-  a.addEventListener('canplaythrough', function once() { a.removeEventListener('canplaythrough', once); if (outro.ready) return; outro.local = a; outro.ready = true; var t = $('.th-yt-frame'); if (t) t.style.display = 'none'; outroSync(); });
-  a.addEventListener('error', function () { if (!outro.ready) outroFail(); });  // Dec 7 (Logan): no video on the last slide, so no YouTube fallback; the song plays only from his Mac copy
+  a.addEventListener('error', function () { outro.err = a.error && a.error.code; outroFail(); });
   a.src = 'assets/outro.mp3';
-}
-function ytLoad() {
-  var go = function () {
-    try {
-      outro.p = new YT.Player('th-yt-player', {
-        host: 'https://www.youtube-nocookie.com', videoId: OUTRO_ID, width: 356, height: 200,
-        playerVars: { start: OUTRO_START, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1 },
-        events: {
-          onReady: function () { outro.ready = true; var f = outro.p.getIframe && outro.p.getIframe(); if (f) { f.tabIndex = -1; f.setAttribute('title', 'Now playing: Sarà perché ti amo, Ricchi e Poveri'); } outroSync(); },
-          onError: function (ev) { outro.err = ev && ev.data; outroFail(); }
-        }
-      });
-    } catch (e) { outroFail(); }
-  };
-  if (window.YT && window.YT.Player) { go(); return; }
-  var prevReady = window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady = function () { if (prevReady) try { prevReady(); } catch (e) {} go(); };
-  var s = document.createElement('script');
-  s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
-  s.onerror = function () { outroFail(); };
-  document.head.appendChild(s);
+  try { a.load(); } catch (e) {}
+  outro.local = a; outro.ready = true;
 }
 function outroFail() {
-  outro.failed = true; outro.ready = false; clearInterval(outro.fadeI);
-  var tile = $('.th-yt'); if (tile) tile.hidden = true;
+  outro.failed = true; outro.ready = false; outro.on = false; clearInterval(outro.fadeI); festa(false);
 }
 function outroFade(to, ms, done) {
   clearInterval(outro.fadeI);
@@ -3013,30 +3063,67 @@ function outroFade(to, ms, done) {
   outro.fadeI = setInterval(function () {
     var k = Math.min(1, (Date.now() - t0) / ms);
     outro.vol = Math.round(from + (to - from) * k);
-    try { if (outro.local) outro.local.volume = outro.vol / 100; else outro.p.setVolume(outro.vol); } catch (e) {}
+    try { outro.local.volume = outro.vol / 100; } catch (e) {}
     if (k >= 1) { clearInterval(outro.fadeI); if (done) done(); }
   }, 50);
 }
 function outroSync() {
   if (outro.failed || NOTES || READER) return;
   var here = S.mode === 'show' && meta[S.cur] && meta[S.cur].el === outroSlide();
-  // load the player a little early (from slide 18) so the song can start the moment it is asked for
-  if (S.mode === 'show' && S.cur >= TOTAL - 3) outroLoad();
+  if (S.mode === 'show') outroLoad();
   if (!here) { outro.want = false; }
   if (!outro.ready) return;
-  var tile = $('.th-yt');
+  var L = outro.local;
   if (outro.want && !outro.on) {
-    outro.on = true; if (tile) tile.hidden = false;
-    if (outro.local) { var L = outro.local; outro.vol = 0; L.volume = 0; try { L.currentTime = OUTRO_START; } catch (e) {} var pr = L.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    else { try { outro.p.seekTo(OUTRO_START, true); outro.p.unMute(); outro.vol = 0; outro.p.setVolume(0); outro.p.playVideo(); } catch (e) { outroFail(); return; } }
+    outro.on = true;
+    outro.vol = 0; L.volume = 0; try { L.currentTime = OUTRO_START; } catch (e) {}
+    var pr = L.play();  // called straight from the click or key press, so the browser allows it
+    if (pr && pr.catch) pr.catch(function (e) { outro.err = String(e && e.name || e); });
+    festa(true);
     outroFade(OUTRO_VOL, 1000);
   } else if (!outro.want && outro.on) {
     outro.on = false;
-    outroFade(0, 700, function () { try { if (outro.local) outro.local.pause(); else outro.p.pauseVideo(); } catch (e) {} if (tile && !outro.on) tile.hidden = true; });
+    festa(false);
+    outroFade(0, 700, function () { try { if (!outro.on) L.pause(); } catch (e) {} });
   }
 }
 /* the song is started and stopped by the clicker: on the last slide, Next starts it, Next again stops it (the slide stays) */
-function outroToggle() { outro.want = !outro.want; outroSync(); broadcast(); }
+function outroToggle() { outroLoad(); if (outro.failed) return; outro.want = !outro.want; outroSync(); broadcast(); }
+
+/* ---------------------------------------------------------------- festa: the Italian takeover while the song plays */
+var festaT = [];
+function festa(on) {
+  var f = $('#festa'); if (!f || READER || NOTES) return;
+  festaT.forEach(clearTimeout); festaT = [];
+  if (on) {
+    f.hidden = false;
+    var box = $('.f-fall', f);
+    if (box && !box.children.length && !REDUCE) {
+      // keep every falling piece clear of the words, whatever the window shape
+      var gz = $('.f-grazie', f), half = gz ? gz.offsetWidth / window.innerWidth * 50 + 2 : 30, lane = Math.max(4, 50 - half);
+      var kinds = ['hot-honey-pepperoni', 'margherita', 'vodka-cutlet', 'nutella', 'buffalo-chicken', 'og-pepperoni', 'og-cheese'];
+      for (var i = 0; i < 34; i++) {
+        var el, r = Math.random(), sz;
+        if (i % 3 === 0) { el = document.createElement('img'); el.src = 'assets/slices/' + kinds[i % kinds.length] + '.svg'; el.alt = ''; el.className = 'f-slice'; sz = 9 + Math.random() * 7; }
+        else if (i % 3 === 1) { el = document.createElement('i'); el.className = 'f-leaf'; sz = 2.6 + Math.random() * 2; }
+        else { el = document.createElement('i'); el.className = 'f-conf c' + (i % 3 === 2 ? (Math.floor(Math.random() * 3)) : 0); sz = 1.2 + Math.random() * 1.1; }
+        var wv = (el.tagName === 'IMG' ? sz * window.innerHeight / window.innerWidth : 1.5) + 2, room = Math.max(0.5, lane - wv);
+        el.style.left = (i % 2 ? 100 - lane + 1 + Math.random() * room : 0.5 + Math.random() * room) + 'vw';  // side lanes only, so nothing crosses the words
+        el.style.width = sz + 'vmin'; if (el.tagName === 'I') el.style.height = (el.className === 'f-leaf' ? sz * 0.62 : sz * 0.5) + 'vmin';
+        el.style.setProperty('--dur', (5.5 + Math.random() * 5).toFixed(2) + 's');
+        el.style.setProperty('--del', (1.2 + Math.random() * 6).toFixed(2) + 's');
+        el.style.setProperty('--sway', ((Math.random() * 2) - 1).toFixed(1) + 'vw');
+        el.style.setProperty('--spin', (Math.random() < .5 ? -1 : 1) * (200 + Math.random() * 340) + 'deg');
+        box.appendChild(el);
+      }
+    }
+    f.hidden = false; void f.offsetWidth;
+    f.classList.remove('out'); f.classList.add('on');
+  } else if (f.classList.contains('on')) {
+    f.classList.remove('on'); f.classList.add('out');
+    festaT.push(setTimeout(function () { f.classList.remove('out'); f.hidden = true; var box = $('.f-fall', f); if (box) box.innerHTML = ''; }, 900));
+  }
+}
 
 function showSlide(i, step, instant) {
   i = clamp(i, 0, TOTAL - 1);
