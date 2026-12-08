@@ -2301,9 +2301,29 @@ body.reader #festa,html.pdf #festa{display:none!important}
 #songlock #sl-msg{grid-column:1/-1;min-height:20px;font-size:16px;color:var(--honey)}
 #songlock #sl-x{position:absolute;right:10px;top:6px;background:none;border:0;color:#aaa;font-size:28px;cursor:pointer}
 body.reader #songlock,body.reader #intro .songbtn{display:none!important}
+
+/* ---------- the gate: password before the pitch shows (Dec 7) ---------- */
+#gate{position:fixed;inset:0;z-index:9999;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:var(--body);padding:24px}
+html.unlocked #gate{display:none}
+html:not(.unlocked) body>*:not(#gate):not(script){visibility:hidden!important}
+html:not(.unlocked) audio,html:not(.unlocked) video{visibility:hidden}
+#gate .g-logo{width:min(260px,50vw);height:auto}
+#gate .g-t{font-weight:800;font-size:clamp(18px,2.2vw,28px);letter-spacing:.08em;text-transform:uppercase}
+#gate .g-row{display:flex;gap:12px;width:min(480px,90vw)}
+#gate input{flex:1;min-width:0;font:inherit;font-size:22px;padding:14px 18px;border-radius:14px;border:3px solid #fff;background:#fff;color:#1c1a19}
+#gate input:focus{outline:none;border-color:var(--honey)}
+#gate button{font:inherit;font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase;padding:14px 26px;border-radius:14px;border:3px solid #fff;background:#1c1a19;color:#fff;cursor:pointer}
+#gate #g-msg{min-height:26px;font-weight:700;font-size:20px;color:#ffe08a}
 </style>
 </head>
 <body class="mode-intro">
+<script>try{if(localStorage.getItem('slicio-song-pw')||/[?&]pdf=1/.test(location.search))document.documentElement.classList.add('unlocked')}catch(e){}</script>
+<form id="gate" autocomplete="off">
+  <img class="g-logo" src="assets/logo/stacked-white-1024.webp" alt="Slicio Pizza">
+  <p class="g-t">This pitch is locked</p>
+  <div class="g-row"><input id="g-pw" type="password" aria-label="Password" placeholder="Password" spellcheck="false" autofocus><button type="submit">Open</button></div>
+  <p id="g-msg" role="status"></p>
+</form>
 <div id="bgfill" data-tone="red"></div>
 <div id="viewport">
 <div id="c-prog" aria-hidden="true"></div>
@@ -2464,11 +2484,11 @@ body.reader #songlock,body.reader #intro .songbtn{display:none!important}
     <article class="sg-col at2">
       <h3 class="disp">Families, 30 to 55</h3>
       <p class="sg-proof">Plus teams, clubs, offices</p>
-      <div class="persona"><span class="ava">J</span><div><p class="pill ex">Example persona</p><b>Example: Jennifer, 42</b><p>Nurse, 3 kids. Friday pizza night at a fair price.</p></div></div>
+      <div class="persona"><span class="ava">J</span><div><p class="pill ex">Example persona</p><b>Example: Jennifer, 42</b><p>Nurse, 3 kids. Friday night pizza at a fair price.</p></div></div>
     </article>
   </div>
   <aside class="notes">
-    <p data-s="0">Christian. Our first customers are students, 14 to 22: 91 of our 105 problem survey answers. Our example persona, Diego, is 16, has soccer until 5:30 and about $40 a week to spend. He wants a big, cheap meal fast. Our second segment is families and groups, 30 to 55, like Jennifer, 42, a nurse with three kids who wants Friday pizza night at a fair price.</p>
+    <p data-s="0">Christian. Our first customers are students, 14 to 22: 91 of our 105 problem survey answers. Our example persona, Diego, is 16, has soccer until 5:30 and about $40 a week to spend. He wants a big, cheap meal fast. Our second segment is families and groups, 30 to 55, like Jennifer, 42, a nurse with three kids who wants Friday night pizza at a fair price.</p>
     <p class="must">Must say: 91 of 105 problem survey answers were students. Diego and Jennifer are example personas, not real people.</p>
     <p class="ask">If asked: 57 of our 67 solution survey answers were students too. Groups means teams, clubs and offices. Diego lives on TikTok, Snapchat and Instagram; Jennifer finds things in Facebook parent groups.</p>
   </aside>
@@ -2538,7 +2558,7 @@ body.reader #songlock,body.reader #intro .songbtn{display:none!important}
       <li class="at4">6 crusts = 1 free slice</li>
     </ul>
   </div>
-  <figure class="pos dm-vid rv z" style="--d:.15s"><video src="assets/video/demo.mp4" poster="assets/video/demo.jpg" muted loop playsinline preload="metadata"></video></figure>
+  <figure class="pos dm-vid rv z" style="--d:.15s"><video src="assets/video/demo.mp4" poster="assets/video/demo.jpg" data-rate="1.5" muted loop playsinline preload="metadata"></video></figure>
   <aside class="notes">
     <p data-s="0">Christian. This is the demo they saw. Every Sunday at noon, three new slices go on the board. In the app you see the board, tap a slice for what's on it, and vote for the Slice of the Month. Every slice earns a crust, and 6 crusts earn a free slice.</p>
     <p class="must">Must say: 3 new slices every Sunday at noon. 6 crusts = 1 free slice.</p>
@@ -3086,6 +3106,39 @@ function useSong(url) {
   var a = new Audio(); a.preload = 'auto'; a.loop = false; a.src = url; try { a.load(); } catch (e) {}
   outro.local = a; outro.ready = true; outro.locked = false; outro.failed = false; lockUI();
 }
+/* ---- the gate: the whole pitch needs the password (Logan, Dec 7). Checked by unlocking assets/gate.lock, so the
+   password itself is not in this code. Remembered on that computer; the same password unlocks the ending song. */
+function unlocked() { return document.documentElement.classList.contains('unlocked'); }
+function gateCheck(pw) {
+  var C = window.crypto && crypto.subtle; if (!C) return Promise.reject(new Error('no crypto'));
+  return fetch('assets/gate.lock').then(function (r) { if (!r.ok) throw new Error('no gate file'); return r.arrayBuffer(); }).then(function (buf) {
+    return C.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) { return C.deriveKey({ name: 'PBKDF2', salt: buf.slice(0, 16), iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+      .then(function (key) { return C.decrypt({ name: 'AES-GCM', iv: new Uint8Array(buf.slice(16, 28)) }, key, buf.slice(28)); });
+  });
+}
+function gateLock() {
+  try { localStorage.removeItem(PW_KEY); } catch (e) {}
+  document.documentElement.classList.remove('unlocked'); var i = $('#g-pw'); if (i) later(function () { i.focus(); }, 30);
+}
+function initGate() {
+  var f = $('#gate'); if (!f) return;
+  if (unlocked() && qs.get('pdf') !== '1') {          // remembered: make sure it is still the right password
+    var pw = null; try { pw = localStorage.getItem(PW_KEY); } catch (e) {}
+    if (pw) gateCheck(pw).catch(function (e) { if (e && e.name === 'OperationError') gateLock(); });
+  } else if (!unlocked()) { later(function () { $('#g-pw').focus(); }, 30); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var i = $('#g-pw'), pw = i.value.trim(), msg = $('#g-msg'); if (!pw) return;
+    msg.textContent = 'Checking...';
+    gateCheck(pw).then(function () {
+      try { localStorage.setItem(PW_KEY, pw); } catch (err) {}
+      document.documentElement.classList.add('unlocked'); i.value = ''; i.blur(); msg.textContent = '';
+      if (outro.locked && !outro.ready) lockedLoad();
+    }).catch(function (err) { msg.textContent = err && err.name === 'OperationError' ? 'Wrong password' : 'Could not check the password. Check the Wi-Fi and try again.'; i.select(); });
+  });
+}
+
 function lockedLoad() {
   outro.ready = false; outro.locked = true; outro.local = null;
   var pw = null; try { pw = localStorage.getItem(PW_KEY); } catch (e) {}
@@ -3455,6 +3508,7 @@ var NEXT = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, Enter: 1, n: 1, N
 var PREV = { ArrowLeft: 1, ArrowUp: 1, PageUp: 1, Backspace: 1, p: 1, P: 1 };
 function goChip() { var c = $('#gochip'); c.hidden = !S.go; if (S.go) c.textContent = 'Go to slide: ' + (S.go.buf || '_'); }
 function onKey(e) {
+  if (!unlocked()) return;
   if (e.target && e.target.closest && e.target.closest('#songlock')) { if (e.key === 'Escape') lockClose(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   var k = e.key;
@@ -3608,6 +3662,7 @@ function registerSW() {
    1.2 s later while its slide is still on screen, it is loaded again and played, up to 3 tries. */
 function playVid(v, slide, tries) {
   v.muted = true; v.defaultMuted = true; v.volume = 0; v.loop = true; v.playsInline = true;
+  var rate = parseFloat(v.getAttribute('data-rate')); if (rate > 0) { v.defaultPlaybackRate = rate; v.playbackRate = rate; }  // data-rate speeds a video up (slide 9 demo: 1.5x, Dec 7)
   if (v.error || v.readyState === 0 && v.networkState === 3) { try { v.load(); } catch (e) { /* ignore */ } }
   var t0 = v.currentTime, p;
   try { p = v.play(); } catch (e) { p = null; }
@@ -3641,6 +3696,7 @@ function fillIn() {
 }
 
 function init() {
+  initGate();
   fillIn();
   if (qs.get('pdf') === '1') document.documentElement.classList.add('pdf');
   generate();
