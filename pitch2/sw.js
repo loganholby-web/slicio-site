@@ -1,5 +1,5 @@
 /* Slicio pitch offline cache. Scope: this folder only (the pitch page and its assets). Written by docs/pitch2/build_deck.py. */
-const VERSION = 'f7aebedbbf';
+const VERSION = '634aaf7ba8';
 const CACHE = 'slicio-pitch2-' + VERSION;
 const ASSETS = [
 "./",

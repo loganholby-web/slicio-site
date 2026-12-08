@@ -2327,10 +2327,10 @@ html.xmas .hatwrap .hat{display:block}
 html.xmas #snow{display:block;position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:150;pointer-events:none}
 html.xmas #xlights{display:block;position:absolute;left:calc(-10px - var(--extx,0px));right:calc(-10px - var(--extx,0px));top:calc(-6px - var(--exty,0px));height:56px;z-index:149;pointer-events:none}
 #xlights .wire,#festa .f-lights .wire{position:absolute;left:0;top:0;width:100%;height:100%}
-.bulb{position:absolute;top:66%;width:15px;height:23px;margin-left:-7.5px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:var(--c);box-shadow:0 0 14px 4px var(--g);animation:twinkle 2.4s var(--d,0s) ease-in-out infinite}
+.bulb{position:absolute;top:66%;width:15px;height:23px;margin-left:-7.5px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:var(--c);box-shadow:0 0 14px 4px var(--g);animation:twinkle 3.2s var(--d,0s) ease-in-out infinite;will-change:opacity}
 .bulb::before{content:"";position:absolute;left:50%;top:-6px;width:9px;height:8px;margin-left:-4.5px;border-radius:2px;background:#2b2f2a}
 .bulb.r{--c:#ff3b3b;--g:rgba(255,60,60,.75)}.bulb.g{--c:#3ddc6e;--g:rgba(61,220,110,.7)}.bulb.y{--c:#ffd24a;--g:rgba(255,210,74,.8)}.bulb.b{--c:#58b4ff;--g:rgba(88,180,255,.75)}.bulb.w{--c:#fff6dc;--g:rgba(255,246,220,.8)}
-@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}45%{opacity:.55;filter:brightness(.7);box-shadow:0 0 4px 1px var(--g)}60%{opacity:1;filter:brightness(1.3)}}
+@keyframes twinkle{0%,100%{opacity:1}45%{opacity:.5}60%{opacity:.95}}   /* opacity only: runs on the GPU compositor, no repaints */
 @media (prefers-reduced-motion:reduce){.bulb{animation:none}}
 /* outro, Christmas */
 #festa .f-grazie .xm,#festa .f-lights,#festa .f-stars,#festa .f-snow{display:none}
@@ -2349,6 +2349,45 @@ html.xmas #festa .f-snow{display:block;position:absolute;left:0;top:0;width:100%
 html.xmas #festa .f-now{z-index:4}
 #intro .songbtn{bottom:120px}
 #intro .xmasbtn[hidden]{display:none}
+/* Christmas visitors (one at a time, rare, only in empty spots) */
+#xcameo{display:none}
+html.xmas #xcameo{display:block;position:absolute;inset:0;z-index:148;pointer-events:none;overflow:visible}
+.cam{position:absolute;opacity:0;transform:translateY(60%);transition:transform .9s cubic-bezier(.2,1.25,.4,1),opacity .5s}
+.cam .xa{display:block;width:100%;height:100%;overflow:visible}
+.cam.in{opacity:1;transform:none}
+.cam.out{opacity:0;transform:translateY(70%);transition:transform .8s ease-in,opacity .6s .2s}
+.cam.blown{opacity:0;transform:translate(var(--gx),-40px) rotate(calc(var(--gx) / 30));transition:transform .8s ease-in,opacity .7s}
+.cam-city{left:0!important;right:0;width:auto!important}
+.cam-city.in{opacity:.9}
+.cam-santa{height:auto;transform:none;transition:opacity .4s}
+.cam-santa.in{animation:sleigh 7s linear forwards}
+.cam-santa.out,.cam-santa.blown{transition:opacity .4s}
+@keyframes sleigh{0%{transform:translate(0,0)}50%{transform:translate(calc(var(--fly) / 2),-26px)}100%{transform:translate(var(--fly),6px)}}
+.xa.reindeer .lg{transform-box:fill-box;transform-origin:50% 0}
+.cam-reindeer.in .lg.f,.cam-reindeer.in .lg.b2,.fs-deer .lg.f,.fs-deer .lg.b2{animation:step .6s ease-in-out infinite alternate}
+.cam-reindeer.in .lg.b,.cam-reindeer.in .lg.f2,.fs-deer .lg.b,.fs-deer .lg.f2{animation:step .6s ease-in-out infinite alternate-reverse}
+@keyframes step{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.cam-reindeer.in{animation:trot 6.5s ease-in-out forwards}
+@keyframes trot{0%{translate:0 0}100%{translate:-70px 0}}
+.xa.tree .orn circle{animation:twinkle 2.6s ease-in-out infinite}.xa.tree .orn circle:nth-child(2n){animation-delay:-1.2s}
+.xa.city .win{animation:twinkle 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cam,.fs-santa{display:none}}
+/* the Christmas outro scene */
+#festa .f-scene{display:none}
+html.xmas #festa .f-scene{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s 1.2s}
+html.xmas #festa.on .f-scene{opacity:1}
+#festa .f-scene>div{position:absolute;bottom:0}
+#festa .f-scene .xa{display:block;width:100%;height:100%;overflow:visible}
+#festa .fs-city{left:0;right:0;height:13vh;opacity:.85}
+#festa .f-scene{--sm:min(24vh,17vw);--kd:min(17vh,11vw);--tb:min(30vh,20vw);--ts:min(20vh,13vw);--rd:min(15vh,10vw)}
+#festa .fs-snowman{left:2vw;height:var(--sm);aspect-ratio:120/186;bottom:1vh}
+#festa .fs-kids{left:calc(3vw + var(--sm) * 120 / 186);height:var(--kd);aspect-ratio:250/160;bottom:.5vh}
+#festa .fs-tree{right:2vw;height:var(--tb);aspect-ratio:120/176}
+#festa .fs-tree.t2{right:calc(2vw + var(--tb) * 0.4);height:var(--ts)}
+#festa .fs-deer{right:calc(3vw + var(--tb) * 0.4 + var(--ts) * 120 / 176);height:var(--rd);aspect-ratio:170/150;bottom:.5vh}
+#festa .fs-santa{top:10.5vh;bottom:auto;left:0;width:25vh;height:8vh;animation:sky 9s linear infinite}
+@keyframes sky{0%{transform:translateX(-40vh)}55%{transform:translateX(110vw) translateY(-3vh)}100%{transform:translateX(110vw)}}
+html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.2vmin;padding:.5vmin 2vmin;border-radius:99px;background:rgba(12,40,24,.82);white-space:nowrap;font-size:2.2vmin}
 </style>
 </head>
 <body class="mode-intro">
@@ -2784,6 +2823,7 @@ html.xmas #festa .f-now{z-index:4}
 
 
   <div id="egg"></div>
+  <div id="xcameo" aria-hidden="true"></div>
   <div id="xlights" aria-hidden="true"></div>
   <canvas id="snow" width="1920" height="1080" aria-hidden="true"></canvas>
 </div>
@@ -2792,6 +2832,7 @@ html.xmas #festa .f-now{z-index:4}
 <div id="festa" hidden aria-hidden="true">
   <div class="f-bg"></div><div class="f-rays"></div><div class="f-stars"></div><div class="f-fall"></div>
   <div class="f-lights"></div>
+  <div class="f-scene" aria-hidden="true"></div>
   <div class="f-bunting"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="f-center"><p class="f-grazie"><span class="std">Grazie mille!</span><span class="xm">Buon Natale!</span></p><span class="hatwrap f-logo"><img src="assets/logo/stacked-white-1024.webp" alt=""><svg class="hat" viewBox="0 0 200 165" aria-hidden="true"><defs><linearGradient id="HATG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3262b"/><stop offset=".65" stop-color="#c81c22"/><stop offset="1" stop-color="#9c1218"/></linearGradient></defs><path d="M22 128 C34 82 80 34 142 22 C172 16 194 38 186 70 C174 58 158 56 146 64 C146 88 156 110 176 128 Z" fill="url(#HATG2)"/><path d="M146 64 C146 88 156 110 176 128 L150 128 C138 108 136 84 146 64 Z" fill="#000" opacity=".14"/><rect x="8" y="118" width="184" height="40" rx="20" fill="#fff"/><g fill="#e6ecf2"><circle cx="34" cy="146" r="5"/><circle cx="66" cy="132" r="4"/><circle cx="98" cy="148" r="5"/><circle cx="132" cy="131" r="4"/><circle cx="164" cy="146" r="5"/></g><circle cx="186" cy="74" r="18" fill="#fff"/><circle cx="191" cy="69" r="6" fill="#e6ecf2"/></svg></span><p class="f-tag">Let It Crust.</p></div>
   <p class="f-now"><span class="f-note">&#9834;</span> Sarà perché ti amo &middot; Ricchi e Poveri <span class="f-note n2">&#9835;</span></p>
@@ -3756,7 +3797,8 @@ Snow.prototype.size = function () {
   this.W = w; this.H = h; this.D = d;
 };
 Snow.prototype.refresh = function () {
-  var list = this.o.surfaces ? this.o.surfaces() : [], old = this.sMap, map = {}, out = [];
+  snowZones = [];
+  var list = this.o.surfaces ? this.o.surfaces() : []; this.zones = snowZones; var old = this.sMap, map = {}, out = [];
   var BIN = this.o.bin || 6;
   for (var i = 0; i < list.length; i++) {
     var s = list[i]; if (s.x2 - s.x1 < 8) continue;
@@ -3783,18 +3825,18 @@ Snow.prototype.blow = function (dir) {
     var fl = this.f[i]; fl.s = null; fl.g = 1;
     fl.vx = dir * (600 + Math.random() * 900) * k; fl.vy = -(40 + Math.random() * 260) * k;
   }
-  for (var j = 0; j < 46; j++) this.streaks.push({ x: dir < 0 ? this.W + Math.random() * this.W * 0.5 : -Math.random() * this.W * 0.5, y: Math.random() * this.H, l: (120 + Math.random() * 260) * k, v: (2200 + Math.random() * 1600) * k, a: 0.25 + Math.random() * 0.35, w: 1 + Math.random() * 1.6 });
+  if (false) for (var j = 0; j < 30; j++) this.streaks.push({ x: dir < 0 ? this.W + Math.random() * this.W * 0.5 : -Math.random() * this.W * 0.5, y: Math.random() * this.H, l: (120 + Math.random() * 260) * k, v: (2200 + Math.random() * 1600) * k, a: 0.14 + Math.random() * 0.22, w: 0.8 + Math.random() * 1.1 });
   for (var s = 0; s < this.surf.length; s++) if (this.surf[s].h) this.surf[s].h.fill(0);
 };
 Snow.prototype.step = function (dt) {
   var o = this.o, k = o.k || 1, W = this.W, H = this.H, BIN = o.bin || 6, CAP = (o.cap || 16) * k;
   if (this.on && this.pause <= 0) {
     this.fresh = Math.max(0, (this.fresh || 0) - dt);
-    this.acc += dt * o.rate * (this.fresh > 0 ? 2.6 : 1);
+    this.acc += dt * o.rate * (this.fresh > 0 ? 1.8 : 1);
     while (this.acc >= 1 && this.f.length < o.max) {
       this.acc -= 1;
-      var big = Math.random() < 0.14, r = (big ? 3.6 + Math.random() * 2.6 : 1.4 + Math.random() * 2.2) * k;
-      this.f.push({ x: Math.random() * (W + 200) - 100, y: -10 - Math.random() * 60, r: r, vx: 0, vy: (35 + Math.random() * 45) * k * (0.6 + r / (6 * k)), ph: Math.random() * 6.28, sw: (10 + Math.random() * 24) * k, big: big, rot: Math.random() * 6.28, s: null, g: 0, b: 0, a: 0.75 + Math.random() * 0.25 });
+      var big = Math.random() < 0.05, r = (big ? 3 + Math.random() * 1.8 : 1.1 + Math.random() * 1.7) * k;
+      this.f.push({ x: Math.random() * (W + 200) - 100, y: -10 - Math.random() * 60, r: r, vx: 0, vy: (35 + Math.random() * 45) * k * (0.6 + r / (6 * k)), ph: Math.random() * 6.28, sw: (10 + Math.random() * 24) * k, big: big, rot: Math.random() * 6.28, s: null, g: 0, b: 0, a: 0.5 + Math.random() * 0.3 });
     }
     if (this.acc > 1) this.acc = 1;
   }
@@ -3807,21 +3849,23 @@ Snow.prototype.step = function (dt) {
     var py = f.y;
     if (f.g) { f.vx += wind * dt; f.vy += 160 * k * dt; f.vx *= 0.995; f.rot += dt * 6; }
     else {
-      f.ph += dt * 1.6; f.vx += (Math.sin(f.ph) * f.sw - f.vx) * Math.min(1, dt * 2.2);
+      if (f.slide > 0) f.slide -= dt; else { f.ph += dt * 1.6; f.vx += (Math.sin(f.ph) * f.sw - f.vx) * Math.min(1, dt * 2.2); }
       var term = (35 + f.r / k * 9) * k; f.vy += (term - f.vy) * Math.min(1, dt * 1.5); f.rot += dt * 0.6;
     }
     f.x += f.vx * dt; f.y += f.vy * dt;
     if (f.x < -300 || f.x > W + 300 || f.y > H + 40) continue;
     if (!f.g && f.vy > 0) {
       var bottom = f.y + f.r * 0.6, pb = py + f.r * 0.6, hit = null, hy = 1e9;
+      var corner = 0;
       for (var s = 0; s < this.surf.length; s++) {
-        var su = this.surf[s]; if (f.x < su.x1 || f.x > su.x2) continue;
-        var bi = Math.min(su.h.length - 1, Math.max(0, Math.floor((f.x - su.x1) / BIN))), top = su.y - su.h[bi];
-        if (pb <= top + 1 && bottom >= top && top < hy) {
-          if (!su.ground && f.pass === su.k) continue;
-          if (!su.ground && Math.random() > (su.c || 0.5) * (this.fresh > 0 ? 1.25 : 1)) { f.pass = su.k; continue; }   // this one falls past, in front of it
-          hit = su; hy = top;
-        }
+        var su = this.surf[s]; if (f.x < su.x1 || f.x > su.x2 || f.pass === su.k) continue;
+        var dx = Math.min(f.x - su.x1, su.x2 - f.x), cy = 0;
+        if (su.rr && dx < su.rr) { var tt = su.rr - dx; cy = su.rr - Math.sqrt(Math.max(0, su.rr * su.rr - tt * tt)); }
+        var bi = Math.min(su.h.length - 1, Math.max(0, Math.floor((f.x - su.x1) / BIN))), top = su.y + cy - (cy > 0 ? 0 : su.h[bi]);
+        if (pb <= top + 1 && bottom >= top && top < hy) { hit = su; hy = top; corner = cy > 0.8 ? (f.x - su.x1 < su.x2 - f.x ? -1 : 1) : 0; }
+      }
+      if (hit && corner) {   // a round corner: it slides off the side
+        f.pass = hit.k; f.y = hy - f.r * 0.7; f.vy = 25 * k; f.vx = corner * (45 + Math.random() * 55) * k; f.slide = 0.5; keep.push(f); continue;
       }
       if (hit) {
         var b = Math.min(hit.h.length - 1, Math.max(0, Math.floor((f.x - hit.x1) / BIN)));
@@ -3830,7 +3874,7 @@ Snow.prototype.step = function (dt) {
         if (hit.h[b] >= edge) { f.x += (Math.random() < 0.5 ? -1 : 1) * BIN * 1.2; f.y = hy - f.r; keep.push(f); continue; }   // full here: it rolls off to the side
         f.s = hit; f.y = hy - f.r * 0.55; f.vx = 0; f.vy = 0;
         var add = f.r * 1.3, H = hit.h;
-        for (var d = -2; d <= 2; d++) { var bb = b + d; if (bb < 0 || bb >= H.length) continue; var e2 = (bb === 0 || bb === H.length - 1) ? lim * 0.35 : lim; H[bb] = Math.min(e2, H[bb] + add * [0.35, 0.7, 1, 0.7, 0.35][d + 2]); }
+        for (var d = -2; d <= 2; d++) { var bb = b + d; if (bb < 0 || bb >= H.length) continue; if (hit.rr) { var bx = hit.x1 + (bb + 0.5) * BIN; if (Math.min(bx - hit.x1, hit.x2 - bx) < hit.rr * 0.92) continue; } var e2 = (bb === 0 || bb === H.length - 1) ? lim * 0.35 : lim; H[bb] = Math.min(e2, H[bb] + add * [0.35, 0.7, 1, 0.7, 0.35][d + 2]); }
       }
     }
     keep.push(f);
@@ -3841,45 +3885,53 @@ Snow.prototype.step = function (dt) {
   for (var j = 0; j < this.streaks.length; j++) { var w = this.streaks[j]; w.x += this.gustDir * w.v * dt; if (w.x > -w.l - 50 && w.x < W + w.l + 50 && this.gust > -0.4) st.push(w); }
   this.streaks = st;
 };
+/* flakes are stamped from small pre-drawn pictures (one per size and background), so a frame is cheap */
+var flakeSprites = {};
+function flakeSprite(r, light, big) {
+  var q = Math.max(1, Math.round(r * 2)) / 2, key = q + (light ? 'L' : 'D') + (big ? 'B' : '');
+  var sp = flakeSprites[key]; if (sp) return sp;
+  var R = big ? q * 1.6 + 2 : q + 1.5, n = Math.ceil(R * 2 + 2), cv = document.createElement('canvas'); cv.width = cv.height = n;
+  var c = cv.getContext('2d'), m = n / 2;
+  if (big) {
+    c.translate(m, m); c.lineCap = 'round';
+    c.strokeStyle = light ? 'rgba(80,110,150,.45)' : 'rgba(70,95,130,.3)'; c.lineWidth = q * 0.45 + (light ? 1.2 : 0.8); Snow.prototype.arms(c, q * 1.5);
+    c.strokeStyle = '#fff'; c.lineWidth = q * 0.34; Snow.prototype.arms(c, q * 1.5);
+  } else {
+    var rr = q + (light ? 0.8 : 0.6), gd = c.createRadialGradient(m - q * 0.3, m - q * 0.3, 0, m, m, rr);
+    gd.addColorStop(0, '#fff'); gd.addColorStop(0.55, light ? '#f4f8fd' : '#fff'); gd.addColorStop(1, light ? 'rgba(130,160,198,.55)' : 'rgba(255,255,255,.1)');
+    c.fillStyle = gd; c.beginPath(); c.arc(m, m, rr, 0, 6.2832); c.fill();
+  }
+  sp = { cv: cv, h: m }; flakeSprites[key] = sp; return sp;
+}
 Snow.prototype.draw = function () {
-  var c = this.cx, D = this.D, k = this.o.k || 1, light = this.o.light ? this.o.light() : false;
+  var c = this.cx, D = this.D, k = this.o.k || 1, light = this.o.light ? this.o.light() : false, BIN = this.o.bin || 6;
   c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, this.W, this.H);
-  // icy wind streaks
-  for (var j = 0; j < this.streaks.length; j++) {
-    var w = this.streaks[j], x2 = w.x - this.gustDir * w.l, gr = c.createLinearGradient(w.x, w.y, x2, w.y);
-    var wc = light ? '120,160,205,' : '225,240,255,'; gr.addColorStop(0, 'rgba(' + wc + w.a + ')'); gr.addColorStop(1, 'rgba(' + wc + '0)');
-    c.strokeStyle = gr; c.lineWidth = w.w * k; c.beginPath(); c.moveTo(w.x, w.y); c.lineTo(x2, w.y + (Math.random() - 0.5) * 2); c.stroke();
-  }
-  var BIN = this.o.bin || 6;
+  // snow caps: one filled shape per surface, with a thin shaded edge drawn as a second fill (no blur)
   for (var s = 0; s < this.surf.length; s++) {
-    var su = this.surf[s], H = su.h, mx = 0; if (!H) continue;
-    for (var q = 0; q < H.length; q++) if (H[q] > mx) mx = H[q];
-    if (mx < 0.6) continue;
-    c.beginPath(); c.moveTo(su.x1, su.y + 0.5);
-    var px = su.x1, py = su.y;
-    for (var q2 = 0; q2 < H.length; q2++) {
-      var x = Math.min(su.x2, su.x1 + (q2 + 0.5) * BIN), y = su.y - H[q2];
-      c.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2); px = x; py = y;
+    var su = this.surf[s], H = su.h; if (!H) continue;
+    var qa = 0, qb = H.length - 1; while (qa <= qb && H[qa] < 0.3) qa++; while (qb >= qa && H[qb] < 0.3) qb--;
+    if (qa > qb) continue;
+    var xa = su.x1 + qa * BIN, xb = Math.min(su.x2, su.x1 + (qb + 1) * BIN);
+    for (var pass = 0; pass < 2; pass++) {
+      var off = pass ? 0 : 1.2 * k;
+      c.beginPath(); c.moveTo(xa, su.y + 0.5);
+      var px = xa, py = su.y;
+      for (var q2 = qa; q2 <= qb; q2++) { var x = Math.min(su.x2, su.x1 + (q2 + 0.5) * BIN), y = su.y - H[q2] + off; c.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2); px = x; py = y; }
+      c.quadraticCurveTo(px, py, xb, su.y + 0.5); c.closePath();
+      c.fillStyle = pass ? 'rgba(255,255,255,.96)' : (light ? 'rgba(90,120,160,.28)' : 'rgba(0,0,0,.22)'); c.fill();
     }
-    c.quadraticCurveTo(px, py, su.x2, su.y + 0.5); c.closePath();
-    c.fillStyle = '#fff'; c.shadowColor = light ? 'rgba(60,90,135,.55)' : 'rgba(0,0,0,.35)'; c.shadowBlur = 4 * k; c.shadowOffsetY = 1.5 * k;
-    c.fill(); c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
-    if (light) { c.strokeStyle = 'rgba(95,130,175,.55)'; c.lineWidth = 1.1 * k; c.stroke(); }
   }
+  // falling flakes; any flake over text or a box is not drawn (it passes behind)
+  var Z = this.zones || [], nz = Z.length;
   for (var i = 0; i < this.f.length; i++) {
-    var f = this.f[i], r = f.r;
-    if (f.s) continue;
+    var f = this.f[i]; if (f.s) continue;
+    var hide = false;
+    for (var zi = 0; zi < nz; zi++) { var z = Z[zi]; if (f.x + f.r > z[0] && f.x - f.r < z[0] + z[2] && f.y + f.r > z[1] && f.y - f.r < z[1] + z[3]) { hide = true; break; } }
+    if (hide) continue;
+    var sp = flakeSprite(f.r / k, light, f.big), sc = k;
     c.globalAlpha = f.a;
-    if (f.big && !f.s) {                                   // a real six-armed flake
-      c.save(); c.translate(f.x, f.y); c.rotate(f.rot);
-      c.strokeStyle = light ? 'rgba(60,90,135,.75)' : 'rgba(70,95,130,.45)'; c.lineWidth = r * 0.55 + (light ? 2 : 1.2) * k; c.lineCap = 'round'; this.arms(c, r * 1.7);
-      c.strokeStyle = '#fff'; c.lineWidth = r * 0.42; this.arms(c, r * 1.7);
-      c.restore();
-    } else {
-      var rr = r + (light ? 0.8 : 0.6) * k, gd = c.createRadialGradient(f.x - r * 0.3, f.y - r * 0.3, 0, f.x, f.y, rr);
-      gd.addColorStop(0, '#fff'); gd.addColorStop(0.55, light ? '#f4f8fd' : '#fff'); gd.addColorStop(1, light ? 'rgba(120,150,190,.9)' : 'rgba(255,255,255,.15)');
-      c.fillStyle = gd; c.beginPath(); c.arc(f.x, f.y, rr, 0, 6.2832); c.fill();
-    }
+    if (f.big) { var co = Math.cos(f.rot) * sc, si = Math.sin(f.rot) * sc; c.setTransform(D * co, D * si, -D * si, D * co, D * f.x, D * f.y); c.drawImage(sp.cv, -sp.h, -sp.h); c.setTransform(D, 0, 0, D, 0, 0); }
+    else c.drawImage(sp.cv, f.x - sp.h * sc, f.y - sp.h * sc, sp.cv.width * sc, sp.cv.height * sc);
   }
   c.globalAlpha = 1;
 };
@@ -3896,7 +3948,7 @@ Snow.prototype.arms = function (c, R) {
 };
 
 /* where snow can land: the tops of boxes, and the tops of each line of text */
-var snowIds = new WeakMap(), snowNext = 1, snowArea = 1920 * 1080, snowTopBand = 40;
+var snowZones = [], snowIds = new WeakMap(), snowNext = 1, snowArea = 1920 * 1080, snowTopBand = 40;
 function snowKey(el, n) { var id = snowIds.get(el); if (!id) { id = snowNext++; snowIds.set(el, id); } return id + ':' + n; }
 function shown(el, stop) {
   for (var e = el; e && e !== stop.parentNode; e = e.parentElement) {
@@ -3923,9 +3975,10 @@ function collectSurfaces(root, toLocal, out, depth) {
     if (el.classList.contains('hatwrap')) { logoSurfaces(el.querySelector('img'), toLocal, out); continue; }
     if (isBox(el, cs)) {
       var rc = el.getBoundingClientRect(); if (rc.width < 10 || rc.height < 6) continue;
-      var a = toLocal(rc.left, rc.top), b = toLocal(rc.right, rc.bottom), rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, 30) * 0.6 * (b.x - a.x) / rc.width;
+      var a = toLocal(rc.left, rc.top), b = toLocal(rc.right, rc.bottom), rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, rc.height / 2, rc.width / 2) * (b.x - a.x) / rc.width;
       if ((b.x - a.x) * (b.y - a.y) > snowArea * 0.4) { collectSurfaces(el, toLocal, out, depth + 1); continue; }   // a backdrop panel (curtains, full-slide pictures): look inside it instead
-      if (a.y > snowTopBand) out.push({ k: snowKey(el, 0), x1: a.x + rad, x2: b.x - rad, y: a.y, c: 0.75, cap: 16 });
+      snowZones.push([a.x, a.y, b.x - a.x, b.y - a.y]);
+      if (a.y > snowTopBand) out.push({ k: snowKey(el, 0), x1: a.x, x2: b.x, y: a.y, rr: rad, cap: 11 });
       continue;
     }
     // text lines that belong directly to this element
@@ -3936,8 +3989,9 @@ function collectSurfaces(root, toLocal, out, depth) {
       var rs = rg.getClientRects();
       for (var j = 0; j < rs.length; j++) {
         var r = rs[j]; if (r.width < 8) continue;
-        var p = toLocal(r.left, r.top + r.height * 0.16), q = toLocal(r.right, r.top);
-        if (p.y > snowTopBand) out.push({ k: snowKey(el, ++n), x1: p.x + 2, x2: q.x - 2, y: p.y, c: 0.4, cap: 8 });
+        var p = toLocal(r.left, r.top + r.height * 0.16), q = toLocal(r.right, r.top), z2 = toLocal(r.right, r.bottom);
+        snowZones.push([p.x - 3, p.y, z2.x - p.x + 6, z2.y - p.y]);
+        if (p.y > snowTopBand) out.push({ k: snowKey(el, ++n), x1: p.x + 2, x2: q.x - 2, y: p.y, cap: 6 });
       }
     }
     collectSurfaces(el, toLocal, out, depth + 1);
@@ -3951,10 +4005,11 @@ function logoSurfaces(img, toLocal, out) {
   var sx = rc.width / 800, sy = rc.height / 1024, P = function (x, y) { return toLocal(rc.left + x * sx, rc.top + y * sy); };
   for (var i = 0; i < LOGO_CRUST.length - 1; i++) {
     var a = P(LOGO_CRUST[i][0], LOGO_CRUST[i][1]), b = P(LOGO_CRUST[i + 1][0], LOGO_CRUST[i][1]);
-    out.push({ k: snowKey(img, 'c' + i), x1: a.x, x2: b.x, y: a.y, c: 0.5, cap: 10 });
+    out.push({ k: snowKey(img, 'c' + i), x1: a.x, x2: b.x, y: a.y, cap: 10 });
   }
-  var w1 = P(8, 612), w2 = P(792, 612); out.push({ k: snowKey(img, 'w'), x1: w1.x, x2: w2.x, y: w1.y, c: 0.5, cap: 12 });
-  var p1 = P(185, 965), p2 = P(610, 965); out.push({ k: snowKey(img, 'p'), x1: p1.x, x2: p2.x, y: p1.y, c: 0.4, cap: 8 });
+  var z1 = P(0, 0), z9 = P(800, 1024); snowZones.push([z1.x, z1.y + (z9.y - z1.y) * 0.02, z9.x - z1.x, (z9.y - z1.y) * 0.98]);
+  var w1 = P(8, 612), w2 = P(792, 612); out.push({ k: snowKey(img, 'w'), x1: w1.x, x2: w2.x, y: w1.y, cap: 12 });
+  var p1 = P(185, 965), p2 = P(610, 965); out.push({ k: snowKey(img, 'p'), x1: p1.x, x2: p2.x, y: p1.y, cap: 6 });
 }
 function stageExt() {   // the stage spills into the letterbox bands on 16:10 and 4:3 screens; the snow covers them too
   if (document.body.classList.contains('reader')) return { x: 0, y: 0 };
@@ -3982,13 +4037,14 @@ function festaSurfaces() {
 function snowLoop(t) {
   snowRaf = requestAnimationFrame(snowLoop);
   var dt = Math.min(0.05, (t - (snowLast || t)) / 1000); snowLast = t;
+  camTick(dt);
   [snowStage, snowFesta].forEach(function (sn) {
-    if (!sn || !sn.live) return;
-    sn.size(); sn.surfT -= dt; if (sn.surfT <= 0) { sn.refresh(); sn.surfT = 0.3; }
+    if (!sn || !sn.live || (sn === snowStage && (S.blank || S.white))) return;
+    sn.size(); sn.surfT -= dt; if (sn.surfT <= 0) { sn.refresh(); sn.surfT = sn.gust > 0 ? 0.25 : 0.6; }
     sn.step(dt); sn.draw();
   });
 }
-function xmasGust(dir) { if (snowStage) snowStage.blow(dir); }
+function xmasGust(dir) { if (snowStage) snowStage.blow(dir); camHide(dir); }
 function xmasFesta(on) {
   if (!snowFesta) return;
   if (on) { snowFesta.f = []; snowFesta.sMap = {}; snowFesta.surf = []; snowFesta.live = true; snowFesta.on = true; snowFesta.pause = 0.9; snowFesta.surfT = 0; if (snowStage) snowStage.live = false; }
@@ -4012,15 +4068,154 @@ function initXmas() {
   }
   if (!XMAS || READER || NOTES || qs.get('pdf') === '1') return;
   document.documentElement.classList.add('xmas');
-  lightsInto($('#xlights'), 30); lightsInto($('#festa .f-lights'), 26);
+  lightsInto($('#xlights'), 30); lightsInto($('#festa .f-lights'), 26); festaScene(); cam.next = 14 + Math.random() * 8;
   var st = $('#festa .f-stars');
   if (st && !st.children.length) for (var i = 0; i < 40; i++) { var s = document.createElement('i'); s.style.left = (Math.random() * 100) + '%'; s.style.top = (Math.random() * 62) + '%'; s.style.setProperty('--d', (Math.random() * 3).toFixed(2) + 's'); s.style.setProperty('--z', (0.5 + Math.random()).toFixed(2)); st.appendChild(s); }
   if (REDUCE) return;
   var c1 = $('#snow'), c2 = $('#festa .f-snow');
-  if (c1) { snowStage = new Snow(c1, { w: function () { var e = stageExt(); c1.style.left = -e.x + 'px'; c1.style.top = -e.y + 'px'; c1.style.width = (1920 + 2 * e.x) + 'px'; c1.style.height = (1080 + 2 * e.y) + 'px'; return 1920 + 2 * e.x; }, h: function () { return 1080 + 2 * stageExt().y; }, surfaces: stageSurfaces, light: function () { return S.mode === 'show' && stage.getAttribute('data-tone') === 'flour'; }, rate: 34, max: 900, k: 1.25, bin: 6, cap: 15 }); snowStage.live = true; }
-  if (c2) { snowFesta = new Snow(c2, { w: function () { return window.innerWidth; }, h: function () { return window.innerHeight; }, surfaces: festaSurfaces, rate: 70, max: 1700, dpr: true, k: Math.max(1, Math.min(window.innerWidth, window.innerHeight) / 900), bin: 6, cap: 18 }); snowFesta.live = false; }
+  if (c1) { snowStage = new Snow(c1, { w: function () { var e = stageExt(); c1.style.left = -e.x + 'px'; c1.style.top = -e.y + 'px'; c1.style.width = (1920 + 2 * e.x) + 'px'; c1.style.height = (1080 + 2 * e.y) + 'px'; return 1920 + 2 * e.x; }, h: function () { return 1080 + 2 * stageExt().y; }, surfaces: stageSurfaces, light: function () { return S.mode === 'show' && stage.getAttribute('data-tone') === 'flour'; }, rate: 22, max: 700, k: 1.1, bin: 6, cap: 15 }); snowStage.live = true; }
+  if (c2) { snowFesta = new Snow(c2, { w: function () { return window.innerWidth; }, h: function () { return window.innerHeight; }, surfaces: festaSurfaces, rate: 50, max: 1300, dpr: true, k: Math.max(1, Math.min(window.innerWidth, window.innerHeight) / 900), bin: 6, cap: 18 }); snowFesta.live = false; }
   snowRaf = requestAnimationFrame(snowLoop);
 }
+
+/* ---------------------------------------------------------------- Christmas visitors
+   Now and then (rarely, so they never pull focus) one small visitor pops up at the bottom of a slide, only where
+   nothing is written; Santa's sleigh crosses the sky. On the Christmas outro they are all out together. */
+var XART = {
+  snowman: '<svg viewBox="0 -12 120 186" class="xa snowman"><ellipse cx="60" cy="166" rx="44" ry="5" fill="#000" opacity=".12"/>'
+    + '<g stroke="#5b3a1e" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M37 72 L10 52 M17 57 L8 60 M17 57 L13 46"/><path d="M83 72 L110 52 M103 57 L112 60 M103 57 L107 46"/></g>'
+    + '<circle cx="60" cy="128" r="37" fill="#fff" stroke="#cfdbe8" stroke-width="2"/><circle cx="60" cy="76" r="27" fill="#fff" stroke="#cfdbe8" stroke-width="2"/><circle cx="60" cy="36" r="19" fill="#fff" stroke="#cfdbe8" stroke-width="2"/>'
+    + '<rect x="38" y="51" width="44" height="9" rx="4.5" fill="#e01619"/><rect x="66" y="55" width="10" height="24" rx="3.5" fill="#b8121a"/>'
+    + '<g fill="#1c1a19"><circle cx="60" cy="69" r="2.6"/><circle cx="60" cy="80" r="2.6"/><circle cx="60" cy="91" r="2.6"/><circle cx="53" cy="32" r="2.4"/><circle cx="67" cy="32" r="2.4"/>'
+    + '<circle cx="51" cy="42" r="1.4"/><circle cx="55.5" cy="44.6" r="1.4"/><circle cx="60" cy="45.6" r="1.4"/><circle cx="64.5" cy="44.6" r="1.4"/><circle cx="69" cy="42" r="1.4"/></g>'
+    + '<path d="M60 36 L79 40 L60 41.5 Z" fill="#f08a24"/>'
+    + '<rect x="39" y="15" width="42" height="5" rx="2" fill="#1c1a19"/><rect x="46" y="-8" width="28" height="24" rx="2" fill="#1c1a19"/><rect x="46" y="10" width="28" height="4" fill="#e01619"/></svg>',
+  tree: '<svg viewBox="0 0 120 176" class="xa tree"><ellipse cx="60" cy="171" rx="46" ry="5" fill="#000" opacity=".12"/><rect x="52" y="146" width="16" height="24" rx="2" fill="#6b4423"/>'
+    + '<path d="M60 14 L98 70 L80 70 L106 110 L84 110 L112 150 L8 150 L36 110 L14 110 L40 70 L22 70 Z" fill="#1f7a3d"/>'
+    + '<path d="M60 14 L98 70 L80 70 L106 110 L84 110 L112 150 L60 150 Z" fill="#000" opacity=".13"/>'
+    + '<g fill="#fff"><path d="M22 70 Q41 64 60 70 Q79 64 98 70 L94 74 Q79 69 60 74 Q41 69 26 74 Z"/><path d="M14 110 Q37 103 60 110 Q83 103 106 110 L102 114 Q83 108 60 114 Q37 108 18 114 Z"/><path d="M8 150 Q34 143 60 150 Q86 143 112 150 L108 154 Q86 148 60 154 Q34 148 12 154 Z"/></g>'
+    + '<g class="orn"><circle cx="48" cy="58" r="4" fill="#e01619"/><circle cx="70" cy="88" r="4" fill="#ffd24a"/><circle cx="42" cy="98" r="4" fill="#58b4ff"/><circle cx="80" cy="126" r="4" fill="#e01619"/><circle cx="56" cy="134" r="4" fill="#ffd24a"/><circle cx="30" cy="138" r="4" fill="#58b4ff"/><circle cx="64" cy="104" r="4" fill="#e01619"/></g>'
+    + '<path d="M60 0 L63.5 9 L73 9.3 L65.6 15 L68.2 24 L60 18.8 L51.8 24 L54.4 15 L47 9.3 L56.5 9 Z" fill="#ffd24a"/></svg>',
+  reindeer: '<svg viewBox="0 -4 170 150" class="xa reindeer"><ellipse cx="82" cy="140" rx="54" ry="5" fill="#000" opacity=".12"/>'
+    + '<g class="lg b"><path d="M58 92 L52 136" stroke="#6f4526" stroke-width="7" stroke-linecap="round"/><rect x="47" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
+    + '<g class="lg f"><path d="M100 92 L102 136" stroke="#6f4526" stroke-width="7" stroke-linecap="round"/><rect x="97" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
+    + '<ellipse cx="82" cy="80" rx="44" ry="21" fill="#8a5a33"/><ellipse cx="84" cy="89" rx="32" ry="10" fill="#c69a6b"/><ellipse cx="38" cy="72" rx="7" ry="5" fill="#f3e6d6"/>'
+    + '<g class="lg f2"><path d="M114 92 L120 136" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/><rect x="115" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
+    + '<g class="lg b2"><path d="M72 92 L70 136" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/><rect x="65" y="133" width="10" height="5" rx="1.5" fill="#2a1a10"/></g>'
+    + '<path d="M110 74 L127 40 L141 46 L125 84 Z" fill="#8a5a33"/>'
+    + '<g stroke="#5b3a1e" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M133 30 L127 10 M129 18 L119 12 M128 12 L133 2"/><path d="M141 29 L146 8 M145 16 L155 10 M146 9 L143 0"/></g>'
+    + '<ellipse cx="128" cy="32" rx="8" ry="3.4" transform="rotate(-28 128 32)" fill="#7a4d2a"/>'
+    + '<ellipse cx="140" cy="40" rx="17" ry="11" transform="rotate(-12 140 40)" fill="#8a5a33"/><ellipse cx="154" cy="44" rx="8" ry="6" fill="#a7744a"/>'
+    + '<circle cx="160" cy="42" r="3.4" fill="#2a1a10"/><circle cx="139" cy="36" r="2.2" fill="#1c1a19"/></svg>',
+  santa: '<svg viewBox="0 0 400 130" class="xa santa">'
+    + '<g stroke="#d9a628" stroke-width="1.6" fill="none"><path d="M176 23 L262 46 M176 23 L340 40"/></g>'
+    + RDF(250, 20) + RDF(330, 14)
+    + '<path d="M46 40 C30 30 34 8 56 10 C64 -2 86 2 84 22 C96 30 86 46 70 44 Z" fill="#7a4a24"/><path d="M58 12 L62 4 M70 8 L74 1" stroke="#5b3a1e" stroke-width="2"/>'
+    + '<rect x="104" y="24" width="38" height="34" rx="12" fill="#d61f26"/><rect x="104" y="44" width="38" height="5" fill="#fff"/>'
+    + '<path d="M24 66 Q22 38 52 40 L158 40 Q184 40 180 66 L170 88 L44 88 Q24 88 24 66 Z" fill="#d61f26"/><path d="M30 52 L176 52" stroke="#d9a628" stroke-width="3"/>'
+    + '<path d="M56 88 L56 102 M150 88 L150 102" stroke="#d9a628" stroke-width="4"/><path d="M14 102 L176 102 Q198 102 196 84" stroke="#d9a628" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    + '<path d="M138 32 L170 24" stroke="#d61f26" stroke-width="9" stroke-linecap="round"/><rect x="162" y="20" width="7" height="10" rx="2" transform="rotate(-14 165 25)" fill="#fff"/><circle cx="174" cy="23" r="5" fill="#1c1a19"/>'
+    + '<circle cx="124" cy="15" r="11" fill="#f2c6a0"/><path d="M113 16 Q124 40 135 16 Q130 22 124 22 Q118 22 113 16 Z" fill="#fff"/><circle cx="128" cy="12" r="1.6" fill="#1c1a19"/><circle cx="131" cy="17" r="2.2" fill="#e9a08a"/>'
+    + '<path d="M112 9 Q120 -8 140 2 Q132 4 136 10 Z" fill="#d61f26"/><rect x="111" y="6" width="25" height="5" rx="2.5" fill="#fff"/><circle cx="141" cy="3" r="4" fill="#fff"/></svg>',
+  kids: '<svg viewBox="0 0 250 160" class="xa kids"><ellipse cx="125" cy="148" rx="110" ry="4" fill="#000" opacity=".12"/>'
+    + KID(84, '#2f6fd1', '#e01619', 'push') + '<circle cx="150" cy="118" r="30" fill="#fff" stroke="#cfdbe8" stroke-width="2"/>'
+    + KID(214, '#e01619', '#1f7a3d', 'throw') + '</svg>',
+  city: ''
+};
+function RDF(x, y) {   // a flying reindeer, legs stretched out
+  return '<g transform="translate(' + x + ' ' + y + ') scale(.42)"><ellipse cx="82" cy="80" rx="44" ry="20" fill="#8a5a33"/><ellipse cx="38" cy="72" rx="7" ry="5" fill="#f3e6d6"/>'
+    + '<g stroke="#7a4d2a" stroke-width="7" stroke-linecap="round"><path d="M108 90 L138 112"/><path d="M100 92 L126 120"/><path d="M60 90 L28 112"/><path d="M54 90 L20 104"/></g>'
+    + '<path d="M110 74 L127 40 L141 46 L125 84 Z" fill="#8a5a33"/><g stroke="#5b3a1e" stroke-width="4" stroke-linecap="round" fill="none"><path d="M133 30 L127 10 M129 18 L119 12"/><path d="M141 29 L146 8 M145 16 L155 10"/></g>'
+    + '<ellipse cx="140" cy="40" rx="17" ry="11" transform="rotate(-12 140 40)" fill="#8a5a33"/><circle cx="160" cy="42" r="4" fill="#2a1a10"/><circle cx="139" cy="36" r="2.4" fill="#1c1a19"/></g>';
+}
+function KID(x, coat, hat, pose) {   // a kid in a coat, hat, mittens and boots: head, body, two arms, two legs
+  var arms = pose === 'push'
+    ? '<path d="M' + (x + 6) + ' 84 L' + (x + 34) + ' 104" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><path d="M' + (x + 4) + ' 92 L' + (x + 32) + ' 114" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><circle cx="' + (x + 36) + '" cy="106" r="5" fill="' + hat + '"/><circle cx="' + (x + 34) + '" cy="116" r="5" fill="' + hat + '"/>'
+    : '<path d="M' + (x - 6) + ' 82 L' + (x - 20) + ' 106" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><circle cx="' + (x - 21) + '" cy="109" r="5" fill="' + hat + '"/><path d="M' + (x + 6) + ' 80 L' + (x + 16) + ' 56" stroke="' + coat + '" stroke-width="8" stroke-linecap="round"/><circle cx="' + (x + 17) + '" cy="52" r="5" fill="' + hat + '"/><circle cx="' + (x + 19) + '" cy="44" r="7" fill="#fff" stroke="#cfdbe8" stroke-width="1.5"/>';
+  var lean = pose === 'push' ? ' transform="rotate(14 ' + x + ' 146)"' : '';
+  return '<g' + lean + '>'
+    + '<path d="M' + (x - 5) + ' 112 L' + (x - 8) + ' 142" stroke="#26324a" stroke-width="8" stroke-linecap="round"/><path d="M' + (x + 5) + ' 112 L' + (x + 8) + ' 142" stroke="#26324a" stroke-width="8" stroke-linecap="round"/>'
+    + '<rect x="' + (x - 15) + '" y="140" width="12" height="7" rx="3" fill="#1c1a19"/><rect x="' + (x + 3) + '" y="140" width="12" height="7" rx="3" fill="#1c1a19"/>'
+    + '<rect x="' + (x - 11) + '" y="74" width="22" height="42" rx="9" fill="' + coat + '"/><rect x="' + (x - 11) + '" y="76" width="22" height="6" rx="3" fill="#fff" opacity=".85"/>'
+    + arms
+    + '<circle cx="' + x + '" cy="62" r="11" fill="#f2c6a0"/><circle cx="' + (x + 4) + '" cy="61" r="1.6" fill="#1c1a19"/><path d="M' + (x + 1) + ' 66 Q' + (x + 5) + ' 69 ' + (x + 8) + ' 65" stroke="#8a4b3a" stroke-width="1.4" fill="none"/>'
+    + '<path d="M' + (x - 12) + ' 60 Q' + x + ' 40 ' + (x + 12) + ' 60 Z" fill="' + hat + '"/><rect x="' + (x - 12) + '" y="57" width="24" height="5" rx="2.5" fill="#fff"/><circle cx="' + x + '" cy="47" r="4" fill="#fff"/>'
+    + '</g>';
+}
+function cityArt() {   // snowy rooftops with lit windows
+  var b = '', x = 0, seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  while (x < 1200) {
+    var w = 50 + Math.floor(rnd() * 70), h = 40 + Math.floor(rnd() * 70), y = 120 - h;
+    b += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + (rnd() < .5 ? '#1b2440' : '#232d4d') + '"/>';
+    b += '<rect x="' + (x - 2) + '" y="' + (y - 4) + '" width="' + (w + 4) + '" height="6" rx="3" fill="#fff"/>';
+    for (var wy = y + 10; wy < 112; wy += 14) for (var wx = x + 8; wx < x + w - 10; wx += 14) if (rnd() < .45) b += '<rect x="' + wx + '" y="' + wy + '" width="6" height="7" fill="#ffd77a" class="' + (rnd() < .2 ? 'win' : '') + '"/>';
+    x += w + 2;
+  }
+  return '<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" class="xa city">' + b + '</svg>';
+}
+XART.city = cityArt();
+
+var cam = { t: 0, next: 0, el: null };
+function camRects() {   // everything visible on the slide, to find an empty spot at the bottom
+  var out = [], L = stageLocal(), m = S.mode === 'intro' ? $('#intro') : (meta[S.cur] && meta[S.cur].el); if (!m) return out;
+  var walk = function (root, d) {
+    if (d > 14) return;
+    for (var i = 0; i < root.children.length; i++) {
+      var el = root.children[i]; if (el.tagName === 'ASIDE' || el.classList.contains('notes')) continue;
+      var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.3) continue;
+      var r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+      var a = L(r.left, r.top), b = L(r.right, r.bottom);
+      if ((b.x - a.x) * (b.y - a.y) > 1920 * 1080 * 0.4) { walk(el, d + 1); continue; }
+      if (isBox(el, cs) || el.children.length === 0) out.push([a.x, a.y, b.x, b.y]); else walk(el, d + 1);
+    }
+  };
+  walk(m, 0);
+  ['#c-logo', '#c-label', '#c-count', '#dock'].forEach(function (s) { var e = $(s); if (!e) return; var r = e.getBoundingClientRect(); if (r.width < 2) return; var a = L(r.left, r.top), b = L(r.right, r.bottom); out.push([a.x, a.y, b.x, b.y]); });
+  return out;
+}
+function camShow(force) {
+  var box = $('#xcameo'); if (!box || cam.el) return;
+  var kinds = ['snowman', 'tree', 'reindeer', 'kids'], kind = force || kinds[Math.floor(Math.random() * kinds.length)];
+  var E = stageExt(), W = 1920 + 2 * E.x, H = 1080 + 2 * E.y, size = { snowman: [96, 148], tree: [96, 140], reindeer: [150, 130], kids: [210, 134], city: [W, 64] }[kind];
+  var el = document.createElement('div'); el.className = 'cam cam-' + kind; el.innerHTML = XART[kind];
+  if (kind === 'santa') {
+    var y = 70 + Math.random() * 120 - E.y;
+    el.style.top = y + 'px'; el.style.width = '300px'; el.style.left = (-320 - E.x) + 'px'; el.style.setProperty('--fly', (W + 640) + 'px');
+  } else {
+    var R = camRects(), w = size[0], h = size[1], spots = [];
+    for (var x = 20; x + w < W - 20; x += 24) {
+      var x1 = x - E.x, y1 = 1080 + E.y - h - 4, ok = true;
+      for (var i = 0; i < R.length; i++) { var r = R[i]; if (r[0] < x1 + w + 10 && r[2] > x1 - 10 && r[1] < y1 + h && r[3] > y1 - 10) { ok = false; break; } }
+      if (ok) spots.push(x1);
+      if (kind === 'city') break;
+    }
+    if (!spots.length) { cam.next = 8 + Math.random() * 6; return; }   // no empty spot on this slide: try later
+    el.style.left = spots[Math.floor(Math.random() * spots.length)] + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.bottom = (-E.y) + 'px';
+  }
+  box.appendChild(el); cam.el = el; void el.offsetWidth; el.classList.add('in');
+  var life = kind === 'santa' ? 7000 : 6500;
+  cam.t = setTimeout(function () { camHide(0); }, life);
+}
+function camHide(dir) {
+  var el = cam.el; if (!el) return; cam.el = null; clearTimeout(cam.t);
+  if (dir) el.style.setProperty('--gx', (dir * 600) + 'px');
+  el.classList.remove('in'); el.classList.add(dir ? 'blown' : 'out');
+  setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
+  cam.next = 30 + Math.random() * 25;   // rare: one visitor every 30 to 55 seconds
+}
+function camTick(dt) {
+  if (!XART || REDUCE || (S.mode !== 'show' && S.mode !== 'intro') || S.blank || S.white || ($('#festa') && $('#festa').classList.contains('on'))) return;
+  if (cam.el) return;
+  cam.next -= dt; if (cam.next <= 0) camShow();
+}
+function festaScene() {
+  var sc = $('#festa .f-scene'); if (!sc || sc.children.length) return;
+  sc.innerHTML = '<div class="fs-city">' + XART.city + '</div><div class="fs-snowman">' + XART.snowman + '</div><div class="fs-tree">' + XART.tree + '</div><div class="fs-tree t2">' + XART.tree + '</div>'
+    + '<div class="fs-kids">' + XART.kids + '</div><div class="fs-deer">' + XART.reindeer + '</div><div class="fs-santa">' + XART.santa + '</div>';
+}
+window.__xmasCam = function (k) { camHide(0); cam.el = null; camShow(k); return !!cam.el; };   // for tests
+window.__xmasPerf = function () { return { flakes: snowStage ? snowStage.f.length : 0, zones: snowStage && snowStage.zones ? snowStage.zones.length : 0 }; };
 
 function init() {
   initGate();
