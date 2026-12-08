@@ -1,5 +1,5 @@
 /* Slicio pitch offline cache. Scope: this folder only (the pitch page and its assets). Written by docs/pitch2/build_deck.py. */
-const VERSION = 'e5a2edd2d3';
+const VERSION = '42b2b3eed0';
 const CACHE = 'slicio-pitch2-' + VERSION;
 const ASSETS = [
 "./",
@@ -58,6 +58,7 @@ const ASSETS = [
 "assets/slices/style-tavern.svg",
 "assets/slices/style-trenton.svg",
 "assets/slices/vodka-cutlet.svg",
+"assets/song.lock",
 "assets/team/christian.webp",
 "assets/team/connor.webp",
 "assets/team/logan.webp",

@@ -2287,6 +2287,20 @@ body:not(.reader) #s-app .ap-grid li{min-height:340px}
 .reduce #festa .f-flag{display:none}
 #festa .f-fall{position:absolute;inset:0;z-index:1}#festa .f-bunting{z-index:2}#festa .f-center{z-index:3}#festa .f-now{z-index:3}#festa .f-flag{position:absolute;inset:0;z-index:5}
 body.reader #festa,html.pdf #festa{display:none!important}
+
+/* ---------- song password (website copy of the ending song, Dec 7) ---------- */
+#intro .songbtn{position:absolute;left:60px;bottom:60px;font:inherit;font-weight:800;font-size:28px;letter-spacing:.06em;color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:6px;cursor:pointer;padding:4px 8px}
+#intro .songbtn[hidden]{display:none}
+#intro .songbtn:hover,#intro .songbtn:focus-visible{background:#fff;color:var(--charcoal);outline:none}
+#songlock{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:600;width:min(460px,90vw);padding:28px 28px 22px;border-radius:20px;background:var(--charcoal);color:var(--flour);box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 20px 50px rgba(0,0,0,.5);display:grid;grid-template-columns:1fr auto;gap:12px;font-family:var(--body)}
+#songlock[hidden]{display:none}
+#songlock .sl-t{grid-column:1/-1;font-weight:800;font-size:20px}
+#songlock input{font:inherit;font-size:20px;padding:10px 14px;border-radius:10px;border:2px solid #555;background:#111;color:#fff;min-width:0}
+#songlock input:focus{outline:none;border-color:var(--honey)}
+#songlock button[type=submit]{font:inherit;font-weight:800;font-size:18px;padding:10px 18px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+#songlock #sl-msg{grid-column:1/-1;min-height:20px;font-size:16px;color:var(--honey)}
+#songlock #sl-x{position:absolute;right:10px;top:6px;background:none;border:0;color:#aaa;font-size:28px;cursor:pointer}
+body.reader #songlock,body.reader #intro .songbtn{display:none!important}
 </style>
 </head>
 <body class="mode-intro">
@@ -2326,6 +2340,7 @@ body.reader #festa,html.pdf #festa{display:none!important}
     <p class="tag">Let It Crust.</p>
     <button class="begin" id="begin" type="button">Begin presentation</button>
     <a class="pdf" href="Slicio_Pitch.pdf">PDF backup</a>
+    <button class="songbtn" id="songbtn" type="button" hidden>Song password</button>
     <div class="keys"><span><i class="kbd">PgDn</i> next</span><span><i class="kbd">PgUp</i> back</span><span><i class="kbd">F</i> fullscreen</span><span><i class="kbd">B</i> blank</span><span><i class="kbd">S</i> notes</span><span><i class="kbd">T</i> timer</span></div>
   </div>
 
@@ -2714,6 +2729,7 @@ body.reader #festa,html.pdf #festa{display:none!important}
 
   <div id="egg"></div>
 </div>
+<form id="songlock" hidden autocomplete="off"><p class="sl-t">Unlock the ending song</p><input id="sl-pw" type="password" aria-label="Song password" placeholder="Password" spellcheck="false"><button type="submit">Unlock</button><p id="sl-msg" role="status"></p><button type="button" id="sl-x" aria-label="Close">&times;</button></form>
 <!-- festa: full-screen Italian celebration while the outro song plays (deck.js festa()) -->
 <div id="festa" hidden aria-hidden="true">
   <div class="f-bg"></div><div class="f-rays"></div><div class="f-fall"></div>
@@ -3036,22 +3052,66 @@ function chrome() {
    "Sarà perché ti amo" (Ricchi e Poveri) from assets/outro.mp3, a file that lives ONLY in Logan's own copy on his Mac
    (never on the website, never in git). No video anywhere (Logan, Dec 7). When the song starts, the "festa" layer
    (an Italian Slicio celebration) takes over the whole screen; Next again (or Back) stops both.
-   Without the file (the website) Next on the last slide does nothing. */
+   On the website the file is not there; instead assets/song.lock holds the song locked with a password (Logan, Dec 7).
+   It is unlocked once per computer (the "Song password" link on the start screen, or the box that opens on slide 19)
+   and remembered in localStorage. */
 var OUTRO_START = 0;   // second of the song to start from; change this one number to start later
 var OUTRO_VOL = 70;
-var outro = { local: null, ready: false, failed: false, loading: false, on: false, want: false, vol: 0, fadeI: null, err: null };
-window.__slicioOutro = function () { var L = outro.local; return { err: outro.err, ready: outro.ready, failed: outro.failed, on: outro.on, vol: outro.vol, state: L ? (L.paused ? 2 : 1) : -2, t: L ? Math.round(L.currentTime * 10) / 10 : 0, local: !!L, festa: !!($('#festa') && $('#festa').classList.contains('on')) }; };
+var outro = { local: null, ready: false, failed: false, loading: false, locked: false, on: false, want: false, vol: 0, fadeI: null, err: null };
+window.__slicioOutro = function () { var L = outro.local; return { err: outro.err, locked: outro.locked, ready: outro.ready, failed: outro.failed, on: outro.on, vol: outro.vol, state: L ? (L.paused ? 2 : 1) : -2, t: L ? Math.round(L.currentTime * 10) / 10 : 0, local: !!L, festa: !!($('#festa') && $('#festa').classList.contains('on')) }; };
 function outroSlide() { return $('#s-thanks'); }
 function outroLoad() {
   if (outro.loading || outro.failed || NOTES || READER || document.documentElement.classList.contains('pdf')) return;
   outro.loading = true;
   // Loaded as soon as the show starts, so it is ready long before the last slide (Dec 7: it used to wait until slide 17)
   var a = new Audio(); a.preload = 'auto'; a.loop = false;
-  a.addEventListener('error', function () { outro.err = a.error && a.error.code; outroFail(); });
+  a.addEventListener('error', function () { outro.err = a.error && a.error.code; if (outro.local !== a) return; if (outro.on) outroFail(); else lockedLoad(); });
   a.src = 'assets/outro.mp3';
   try { a.load(); } catch (e) {}
   outro.local = a; outro.ready = true;
 }
+/* ---- the password-locked copy of the song (website) ---- */
+var SONG_LOCK = 'assets/song.lock', PW_KEY = 'slicio-song-pw';
+function songUnlock(pw) {
+  var C = window.crypto && crypto.subtle; if (!C) return Promise.reject(new Error('no crypto'));
+  return fetch(SONG_LOCK).then(function (r) { if (!r.ok) throw new Error('no lock file'); return r.arrayBuffer(); }).then(function (buf) {
+    var salt = buf.slice(0, 16), iv = buf.slice(16, 28), data = buf.slice(28);
+    return C.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) { return C.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 150000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+      .then(function (key) { return C.decrypt({ name: 'AES-GCM', iv: new Uint8Array(iv) }, key, data); })
+      .then(function (plain) { return URL.createObjectURL(new Blob([plain], { type: 'audio/mpeg' })); });
+  });
+}
+function useSong(url) {
+  var a = new Audio(); a.preload = 'auto'; a.loop = false; a.src = url; try { a.load(); } catch (e) {}
+  outro.local = a; outro.ready = true; outro.locked = false; outro.failed = false; lockUI();
+}
+function lockedLoad() {
+  outro.ready = false; outro.locked = true; outro.local = null;
+  var pw = null; try { pw = localStorage.getItem(PW_KEY); } catch (e) {}
+  if (pw) songUnlock(pw).then(useSong).catch(function () { try { localStorage.removeItem(PW_KEY); } catch (e) {} lockUI(); });
+  lockUI();
+}
+function lockUI() {
+  var b = $('#songbtn'); if (b) b.hidden = !(outro.locked && !outro.ready);
+}
+var lockPlay = false;
+function lockOpen(playAfter) {
+  var f = $('#songlock'); if (!f) return;
+  lockPlay = !!playAfter; f.hidden = false; $('#sl-msg').textContent = ''; var i = $('#sl-pw'); i.value = ''; later(function () { i.focus(); }, 30);
+}
+function lockClose() { var f = $('#songlock'); if (f) f.hidden = true; lockPlay = false; }
+function lockSubmit(e) {
+  e.preventDefault();
+  var i = $('#sl-pw'), pw = i.value.trim(), msg = $('#sl-msg'); if (!pw) return;
+  msg.textContent = 'Unlocking...';
+  songUnlock(pw).then(function (url) {
+    try { localStorage.setItem(PW_KEY, pw); } catch (err) {}
+    var play = lockPlay; useSong(url); lockClose(); i.blur();
+    if (play && S.mode === 'show' && meta[S.cur] && meta[S.cur].el === outroSlide()) { outro.want = true; outroSync(); broadcast(); }
+  }).catch(function () { msg.textContent = 'Wrong password'; i.select(); });
+}
+
 function outroFail() {
   outro.failed = true; outro.ready = false; outro.on = false; clearInterval(outro.fadeI); festa(false);
 }
@@ -3087,7 +3147,11 @@ function outroSync() {
   }
 }
 /* the song is started and stopped by the clicker: on the last slide, Next starts it, Next again stops it (the slide stays) */
-function outroToggle() { outroLoad(); if (outro.failed) return; outro.want = !outro.want; outroSync(); broadcast(); }
+function outroToggle() {
+  outroLoad(); if (outro.failed) return;
+  if (outro.locked && !outro.ready) { if (!outro.want) lockOpen(true); return; }
+  outro.want = !outro.want; outroSync(); broadcast();
+}
 
 /* ---------------------------------------------------------------- festa: the Italian takeover while the song plays */
 var festaT = [];
@@ -3391,6 +3455,7 @@ var NEXT = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, Enter: 1, n: 1, N
 var PREV = { ArrowLeft: 1, ArrowUp: 1, PageUp: 1, Backspace: 1, p: 1, P: 1 };
 function goChip() { var c = $('#gochip'); c.hidden = !S.go; if (S.go) c.textContent = 'Go to slide: ' + (S.go.buf || '_'); }
 function onKey(e) {
+  if (e.target && e.target.closest && e.target.closest('#songlock')) { if (e.key === 'Escape') lockClose(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   var k = e.key;
   if (k === 'F5') { e.preventDefault(); if (!e.repeat) toggleFS(); return; }
@@ -3433,11 +3498,14 @@ function initInput() {
   var logoClicks = 0, logoT;
   $('#c-logo').addEventListener('click', function (e) { e.stopPropagation(); logoClicks++; clearTimeout(logoT); logoT = later(function () { logoClicks = 0; }, 1200); if (logoClicks >= 3) { logoClicks = 0; rain(); } });
   $('#viewport').addEventListener('click', function (e) {
-    if (e.target.closest('#dock, #musicchip, #c-logo, a, button, input')) return;
+    if (e.target.closest('#dock, #musicchip, #c-logo, #songlock, #songbtn, a, button, input')) return;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     next();
   });
   $('#begin').addEventListener('click', function (e) { e.stopPropagation(); begin(); });
+  if ($('#songbtn')) $('#songbtn').addEventListener('click', function (e) { e.stopPropagation(); lockOpen(false); });
+  if ($('#songlock')) { $('#songlock').addEventListener('submit', lockSubmit); $('#sl-x').addEventListener('click', function (e) { e.stopPropagation(); lockClose(); }); }
+  if (!NOTES && !READER) outroLoad();  // find out early whether the song is here or locked, so the start screen can offer the password
   $('#b-music').addEventListener('click', function (e) { e.stopPropagation(); this.blur(); toggleMusic(); });
   $('#b-full').addEventListener('click', function (e) { e.stopPropagation(); this.blur(); toggleFS(); });
   $('#musicchip').addEventListener('click', function (e) { e.stopPropagation(); this.hidden = true; if (music.a) music.a.play().catch(function () {}); });
