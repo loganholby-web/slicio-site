@@ -221,6 +221,8 @@ body.notes-mode #notes-ui{display:grid;grid-template-columns:minmax(0,1.7fr) min
 #notes-ui .hint{font-size:18px;color:#a69f95;line-height:1.5;font-weight:600}
 @media (max-width:900px){body.notes-mode #notes-ui{grid-template-columns:1fr}}
 .reduce #cold .ring{transition:none}
+.pc{margin-left:-.04em}   /* the comma sits just past the letter before it (not tucked under it) */
+.vb:has(.pc) .vl{line-height:1.04}   /* a little more room under a line that ends in a comma, so its tail clears the next line */
 .hy{font-family:var(--body);font-weight:900;font-size:.8em;vertical-align:.08em;margin:0 .02em}
 
 #intro .pdf{position:absolute;right:60px;bottom:60px;font-weight:800;font-size:28px;letter-spacing:.06em;color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px;opacity:0;animation:fadeUp .9s 2.4s var(--ease) forwards}
@@ -2328,8 +2330,9 @@ html.xmas .hatwrap .hat{display:block}
 html.xmas #snow{display:block;position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:150;pointer-events:none}
 #snowback{display:none}
 html.xmas #snowback{display:block;position:absolute!important;left:0;top:0;width:1920px;height:1080px;margin:0!important;pointer-events:none}
-.phatbox{position:absolute;inset:0;overflow:hidden;border-radius:10px;z-index:2;pointer-events:none}
-.pcard .portrait img.phat,.slide .pcard .portrait img.phat{position:absolute;height:auto;object-fit:fill;border-radius:0;background:none;transform:rotate(-32deg);transform-origin:39.2% 66.5%;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.phatbox{position:absolute;inset:0;overflow:visible;z-index:5;pointer-events:none}
+.slide .pcard .portrait:has(.phatbox){z-index:3}
+.pcard .portrait img.phat,.slide .pcard .portrait img.phat{position:absolute;height:auto;object-fit:fill;border-radius:0;background:none;transform:rotate(-32deg);transform-origin:40.8% 63.7%;z-index:2;pointer-events:none}   /* border and shadow are baked into the sticker picture */
 html.xmas #xlights{display:block;position:absolute;left:calc(-10px - var(--extx,0px));right:calc(-10px - var(--extx,0px));top:calc(-6px - var(--exty,0px));height:56px;z-index:149;pointer-events:none}
 #xlights .wire,#festa .f-lights .wire{position:absolute;left:0;top:0;width:100%;height:100%}
 .bulb{position:absolute;top:66%;width:15px;height:23px;margin-left:-7.5px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:var(--c);box-shadow:0 0 14px 4px var(--g);animation:twinkle 3.2s var(--d,0s) ease-in-out infinite;will-change:opacity}
@@ -2406,6 +2409,15 @@ html.xmas #festa .f-lights{z-index:4}
 html.xmas #festa .f-fall{z-index:3}   /* the falling pizzas are in front of the falling snow */
 #festa .f-now.lyric{font-size:2.6vmin}
 html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.2vmin;padding:.5vmin 2vmin;border-radius:99px;background:#0f3a21;white-space:nowrap;font-size:2.2vmin}
+
+.lyrtoast{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:400;padding:14px 26px;border-radius:999px;background:#0f3a21;color:#fff;font:800 18px/1.3 var(--body);box-shadow:0 8px 30px rgba(0,0,0,.35);transition:opacity .5s}
+.lyrtoast.out{opacity:0}
+/* room for the hat stickers that poke out above each photo */
+html.xmas body:not(.reader) #s-value .team-top h2{font-size:132px}
+html.xmas body:not(.reader) #s-value .team-grid{row-gap:86px;margin-top:28px}
+html.xmas body:not(.reader) #s-value .pcard .portrait{height:196px}
+html.xmas body:not(.reader) #s-value .we-are{bottom:calc(var(--bot) - 10px);padding:12px 0 8px}
+html.xmas body:not(.reader) #s-value .we-are h2{font-size:92px}
 </style>
 </head>
 <body class="mode-intro">
@@ -2462,9 +2474,9 @@ html.xmas #festa .f-now{left:50%;right:auto;transform:translateX(-50%);bottom:2.
     <div class="ring" id="cr1"></div><div class="ring r2" id="cr2"></div>
     <img id="vlogo" src="assets/logo/stacked-white-1024.webp" alt="">
     <div class="vb vb-welcome" data-start="0.000" data-end="0.880" data-rings="1"><div class="vt"><span class="vl"><span class="w honey pop" data-s="0.000">Benvenuti!</span></span></div></div>
-    <div class="vb vb-sunday" data-start="1.300" data-end="3.270" data-rings="2"><div class="vt"><span class="vl"><span class="w pop" data-s="1.300">Every</span> <span class="w honey pop" data-s="1.560">Sunday,</span></span><span class="vl"><span class="w pop" data-s="2.030">the</span> <span class="w pop" data-s="2.190">board</span> <span class="w honey pop" data-s="2.550">resets!</span></span></div></div>
+    <div class="vb vb-sunday" data-start="1.300" data-end="3.270" data-rings="2"><div class="vt"><span class="vl"><span class="w pop" data-s="1.300">Every</span> <span class="w honey pop" data-s="1.560">Sunday<span class="pc">,</span></span></span><span class="vl"><span class="w pop" data-s="2.030">the</span> <span class="w pop" data-s="2.190">board</span> <span class="w honey pop" data-s="2.550">resets!</span></span></div></div>
     <div class="vb vb-three" data-start="3.590" data-end="5.530" data-rings="0"><span class="num3" aria-hidden="true">3</span><div class="vt"><span class="vl"><span class="w pop" data-s="3.590">Three</span> <span class="w pop" data-s="3.970">new</span></span><span class="vl"><span class="w honey pop" data-s="4.350">giant</span> <span class="w honey pop" data-s="4.910">slices.</span></span></div></div>
-    <div class="vb vb-pie" data-start="5.870" data-end="8.310" data-rings="0"><div class="vt"><span class="vl"><span class="w pop" data-s="5.870">Each</span> <span class="w pop" data-s="6.090">one,</span></span><span class="vl"><span class="w pop" data-s="6.350">a</span> <span class="w honey pop" data-s="6.590" data-act="qpop">quarter</span> <span class="w pop" data-s="6.950">of</span> <span class="w pop" data-s="7.130">a</span></span><span class="vl"><span class="w honey pop" data-s="7.370">sixteen<span class="hy">-</span>inch</span> <span class="w honey pop" data-s="7.910">pie.</span></span></div><svg class="pie vpie" data-pie="1" viewBox="-440 -440 880 880" aria-hidden="true"></svg></div>
+    <div class="vb vb-pie" data-start="5.870" data-end="8.310" data-rings="0"><div class="vt"><span class="vl"><span class="w pop" data-s="5.870">Each</span> <span class="w pop" data-s="6.090">one<span class="pc">,</span></span></span><span class="vl"><span class="w pop" data-s="6.350">a</span> <span class="w honey pop" data-s="6.590" data-act="qpop">quarter</span> <span class="w pop" data-s="6.950">of</span> <span class="w pop" data-s="7.130">a</span></span><span class="vl"><span class="w honey pop" data-s="7.370">sixteen<span class="hy">-</span>inch</span> <span class="w honey pop" data-s="7.910">pie.</span></span></div><svg class="pie vpie" data-pie="1" viewBox="-440 -440 880 880" aria-hidden="true"></svg></div>
     <div class="vb vb-rate" data-start="8.660" data-end="11.150" data-rings="2"><div class="vt"><span class="vl"><span class="w pop" data-s="8.660">Rate</span> <span class="w pop" data-s="8.870">it.</span></span><span class="vl"><span class="w pop" data-s="9.220">Vote</span> <span class="w pop" data-s="9.450">on</span> <span class="w pop" data-s="9.630">it.</span></span><span class="vl small"><span class="w pop" data-s="10.000">Come</span> <span class="w pop" data-s="10.210">back</span> <span class="w pop" data-s="10.410">for</span></span><span class="vl small"><span class="w pop" data-s="10.570">the</span> <span class="w honey pop" data-s="10.690">next</span> <span class="w honey pop" data-s="10.870">one!</span></span></div></div>
     <div class="vb vb-this" data-start="11.530" data-end="12.810" data-rings="0" data-logo="1"><div class="vt"><span class="vl"><span class="w pop" data-s="11.530">This</span> <span class="w pop" data-s="11.870">is</span> <span class="w honey pop" data-s="12.090">Slicio!</span></span></div></div>
     <div class="vb vb-crust" data-start="12.960" data-end="13.730" data-rings="0" data-logo="1"><div class="vt"><span class="vl"><span class="w pop" data-s="12.960">Let</span> <span class="w pop" data-s="13.270">It</span> <span class="w rd pop" data-s="13.450">Crust!</span></span></div></div>
@@ -4397,15 +4409,15 @@ function lightsInto(box, n) {
 }
 /* Santa hats on the team photos (slide 4). Head centre, top of the hair and head width, measured on the
    480 x 600 photos; the hat is the one from the app's Christmas icon, turned level. */
-var TEAM_HATS = { logan: [225, 30, 346, 0.34], christian: [248, 38, 315, 0.34], nino: [228, 22, 278, 0.26], connor: [242, 18, 281, 0.32] };
+var TEAM_HATS = { logan: [225, 16, 346, 0.34], christian: [248, 26, 315, 0.34], nino: [228, -16, 278, 0.26], connor: [242, 2, 281, 0.32] };   // brim just above the eyebrows
 function teamHats() {
   var imgs = document.querySelectorAll('.pcard .portrait img:not(.phat)');
   for (var i = 0; i < imgs.length; i++) {
     var im = imgs[i], m = /team\/(\w+)\./.exec(im.getAttribute('src') || ''), d = m && TEAM_HATS[m[1]], pt = im.parentNode;
     if (!d || pt.querySelector('.phat')) continue;
     pt.setAttribute('data-nosnow', '');
-    var bx = document.createElement('div'); bx.className = 'phatbox';   // the hat stays inside the photo frame
-    var h = document.createElement('img'); h.className = 'phat'; h.src = 'assets/xmas/hat.webp'; h.alt = ''; h._d = d;
+    var bx = document.createElement('div'); bx.className = 'phatbox';   // a die-cut sticker stuck on the photo: it pokes out past the frame
+    var h = document.createElement('img'); h.className = 'phat'; h.src = 'assets/xmas/hat_sticker.webp'; h.alt = ''; h._d = d;
     bx.appendChild(h); pt.appendChild(bx);
   }
   placeHats();
@@ -4415,11 +4427,12 @@ function placeHats() {
   var hs = document.querySelectorAll('.pcard .portrait .phat');
   for (var i = 0; i < hs.length; i++) {
     var h = hs[i], d = h._d, pt = h.parentNode.parentNode, W = pt.offsetWidth, Hh = pt.offsetHeight;
-    if (!d || !W || (h._w === W && h._h === Hh)) continue;
+    if (!d || !W || (h._w === W && h._h === Hh && h._ok)) continue;
     h._w = W; h._h = Hh;
     var sc = Math.max(W / 480, Hh / 600), offX = (W - 480 * sc) / 2, offY = (Hh - 600 * sc) * 0.12;
-    var hw = d[2] * 0.8 * sc, hh = hw * 218 / 255, bx = d[0] * sc + offX, by = (d[1] + d[3] * d[2]) * sc + offY;   // where the white band sits
-    h.style.width = hw.toFixed(1) + 'px'; h.style.left = (bx - 0.392 * hw).toFixed(1) + 'px'; h.style.top = (by - 0.665 * hh).toFixed(1) + 'px';
+    var hw = 270 * sc, hh = hw * 218 / 255, bx = d[0] * sc + offX, by = (d[1] + d[3] * d[2]) * sc + offY;   // one hat size for everyone; the white band sits on the hairline
+    var u = hw / 255;   // the sticker is the hat plus a 22 px white border on every side (in hat pixels); it pokes out past the photo on purpose
+    h.style.width = (299 * u).toFixed(1) + 'px'; h.style.left = (bx - 0.392 * hw - 22 * u).toFixed(1) + 'px'; h.style.top = (by - 0.665 * hh - 22 * u).toFixed(1) + 'px'; h._ok = true;
   }
 }
 function initXmas() {
@@ -4567,23 +4580,53 @@ window.__xmasSurf = function () { var s = snowFesta && snowFesta.live ? snowFest
    The deck shows lyrics only from a file you add yourself next to the song: assets/lyrics.lrc
    (the usual timed lyrics format, lines like "[01:02.50] words"). Nothing is shown when there is no file. */
 var lyr = { lines: null, el: null, base: '', cur: -1, timer: 0 };
+function lyricsParse(t) {
+  var out = [];
+  String(t || '').split(/\r?\n/).forEach(function (ln) {
+    var m, re = /\[(\d+):(\d+(?:\.\d+)?)\]/g, times = [], last = 0;
+    while ((m = re.exec(ln))) { times.push(parseInt(m[1], 10) * 60 + parseFloat(m[2])); last = re.lastIndex; }
+    var words = ln.slice(last).trim(); if (!times.length) return;
+    times.forEach(function (tm) { out.push({ t: tm, s: words }); });
+  });
+  out.sort(function (a, b) { return a.t - b.t; });
+  return out;
+}
+function lyricsUse(lines) {
+  if (!lines.length) return false;
+  lyr.lines = lines; lyr.cur = -2;
+  if (!lyr.timer) lyr.timer = setInterval(lyricsTick, 150);
+  return true;
+}
+function lyricsToast(msg) {
+  var t = document.createElement('div'); t.className = 'lyrtoast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function () { t.classList.add('out'); }, 2600); setTimeout(function () { t.remove(); }, 3200);
+}
+var LYR_KEY = 'slicio-lyrics-lrc';
 function lyricsInit() {
   var now = $('#festa .f-now'); if (!now || READER || NOTES || qs.get('pdf') === '1') return;
   lyr.el = now; lyr.base = now.innerHTML;
-  fetch('assets/lyrics.lrc', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-    var out = [];
-    String(t || '').split(/\r?\n/).forEach(function (ln) {
-      var m, re = /\[(\d+):(\d+(?:\.\d+)?)\]/g, times = [], last = 0;
-      while ((m = re.exec(ln))) { times.push(parseInt(m[1], 10) * 60 + parseFloat(m[2])); last = re.lastIndex; }
-      var words = ln.slice(last).trim(); if (!times.length) return;
-      times.forEach(function (tm) { out.push({ t: tm, s: words }); });
+  // 1) a lyrics file dragged onto the deck earlier (kept in this browser only)  2) assets/lyrics.lrc next to the deck
+  var saved = null; try { saved = localStorage.getItem(LYR_KEY); } catch (e) {}
+  if (!(saved && lyricsUse(lyricsParse(saved)))) {
+    fetch('assets/lyrics.lrc', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { lyricsUse(lyricsParse(t)); }).catch(function () {});
+  }
+  // drag a .lrc file anywhere onto the deck: it is read here in the browser, saved for next time, and used right away
+  window.addEventListener('dragover', function (e) { if (e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) e.preventDefault(); });
+  window.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f || !/\.(lrc|txt)$/i.test(f.name)) return;
+    e.preventDefault();
+    f.text().then(function (t) {
+      var lines = lyricsParse(t);
+      if (!lyricsUse(lines)) { lyricsToast('No timed lines in that file. It needs [mm:ss.xx] times, like a .lrc file.'); return; }
+      try { localStorage.setItem(LYR_KEY, t); } catch (e2) {}
+      lyricsToast('Lyrics added: ' + lines.length + ' lines. They show on the last slide while the song plays.');
     });
-    out.sort(function (a, b) { return a.t - b.t; });
-    if (out.length) { lyr.lines = out; lyr.timer = setInterval(lyricsTick, 150); }
-  }).catch(function () {});
+  });
 }
 function lyricsTick() {
   var a = outro.local, f = $('#festa');
+  if (lyr.cur === -2) lyr.cur = -3;
   if (!lyr.lines || !lyr.el || !a || a.paused || !f || !f.classList.contains('on')) { if (lyr.cur !== -1) { lyr.cur = -1; lyr.el.innerHTML = lyr.base; lyr.el.classList.remove('lyric'); } return; }
   var t = a.currentTime, i = -1;
   for (var j = 0; j < lyr.lines.length; j++) { if (lyr.lines[j].t <= t + 0.05) i = j; else break; }

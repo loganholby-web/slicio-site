@@ -1,5 +1,5 @@
 /* Slicio pitch offline cache. Scope: this folder only (the pitch page and its assets). Written by docs/pitch2/build_deck.py. */
-const VERSION = '5c5028ace6';
+const VERSION = '333362437e';
 const CACHE = 'slicio-pitch2-' + VERSION;
 const ASSETS = [
 "./",
@@ -82,6 +82,7 @@ const ASSETS = [
 "assets/xmas/LICENSE-fluentui-emoji.txt",
 "assets/xmas/deer.webp",
 "assets/xmas/hat.webp",
+"assets/xmas/hat_sticker.webp",
 "assets/xmas/kid.webp",
 "assets/xmas/snowman.webp",
 "assets/xmas/tree.webp"
