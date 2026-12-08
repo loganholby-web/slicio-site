@@ -1,5 +1,5 @@
 /* Slicio pitch offline cache. Scope: this folder only (the pitch page and its assets). Written by docs/pitch2/build_deck.py. */
-const VERSION = 'c7dbbebf1d';
+const VERSION = 'e5a2edd2d3';
 const CACHE = 'slicio-pitch2-' + VERSION;
 const ASSETS = [
 "./",
@@ -150,6 +150,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   if (!url.pathname.startsWith(SCOPE_PATH)) return;
   if (url.pathname.endsWith('/sw.js')) return;
+  if (url.pathname.endsWith('/outro.mp3')) return; // the ending song: always straight from Logan's Mac, never through the offline copy
   if (url.pathname.startsWith(SCOPE_PATH + 'key/')) return; // the team key page is its own page, never the deck's offline copy
   const isPage = req.mode === 'navigate' || url.pathname === SCOPE_PATH || url.pathname.endsWith('/index.html');
   e.respondWith(isPage ? networkFirst(req) : cacheFirst(req));

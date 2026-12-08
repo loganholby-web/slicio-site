@@ -2227,10 +2227,8 @@ body:not(.reader) #s-app .ap-grid li:nth-child(3) p{margin-top:-2px}
 body:not(.reader) #s-app .ap-grid{top:392px}
 body:not(.reader) #s-app .ap-grid li{min-height:340px}
 
-/* Dec 7: slide 12 sign: Italian first and big, English under it; solid sign so the curtain rope no longer runs through the words */
-#s-test2 .cur-plaque{background:linear-gradient(180deg,#3a070d,#24050a);padding:34px 80px 40px}
-#s-test2 .cur-plaque p{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:112px;line-height:1.05;color:#f6d47a;letter-spacing:0;margin-bottom:14px;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.45)}
-#s-test2 .cur-plaque b{font-size:80px;letter-spacing:.04em;line-height:1}
+/* Dec 7: slide 12 sign says Il prossimo assaggio */
+#s-test2 .cur-plaque{background:linear-gradient(180deg,#3a070d,#24050a)}  /* solid, so the curtain rope does not show through; sizes as before (Logan, Dec 7) */
 
 /* ---------- festa: the Italian Slicio takeover while the outro song plays (Dec 7) ---------- */
 #festa{position:fixed;inset:0;z-index:400;overflow:hidden;cursor:pointer;--verde:#008c45;--bianco:#f4f5f0;--rosso:#cd212a}
@@ -3076,6 +3074,7 @@ function outroSync() {
   var L = outro.local;
   if (outro.want && !outro.on) {
     outro.on = true;
+    if (L.readyState === 0) { try { L.load(); } catch (e) {} }
     outro.vol = 0; L.volume = 0; try { L.currentTime = OUTRO_START; } catch (e) {}
     var pr = L.play();  // called straight from the click or key press, so the browser allows it
     if (pr && pr.catch) pr.catch(function (e) { outro.err = String(e && e.name || e); });
