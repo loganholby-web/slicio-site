@@ -32,8 +32,8 @@
 <script type="application/json" id="week-next">{"from":"2026-12-28","parts":{}}</script><script>(function(){var w=window.slicioWeek=window.slicioWeek||{},f=null,b=null,l=false,h=document.documentElement;w.menuDay=function(t){try{f=f||new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',weekday:'short'});var p={},a=f.formatToParts(new Date(t)),i,m;for(i=0;i<a.length;i++)p[a[i].type]=a[i].value;m=Date.UTC(+p.year,+p.month-1,+p.day);if(p.weekday==='Sun'&&+p.hour%24>=12)m+=864e5;return new Date(m).toISOString().slice(0,10)}catch(e){return null}};w.load=function(){if(!l){l=true;try{b=JSON.parse(document.getElementById('week-next').textContent)}catch(e){b=null}}return b};w.shows=function(t){var n=w.load(),d;if(!n||!n.from)return false;d=w.menuDay(t==null?Date.now():t);return d!==null&&d>=n.from};w.run=function(live,t){try{if(!w.shows(t))return false;var n=b.parts,x=document.querySelectorAll('[data-wk]'),c=0,i,j,e,p,k,r;for(i=0;i<x.length;i++){e=x[i];if(e.hasAttribute('data-wk-done'))continue;p=n[e.getAttribute('data-wk')];if(p!=null){c++;if(typeof p==='string')p={html:p};if(p.html!=null)e.innerHTML=p.html;if(p.attrs)for(k in p.attrs){if(p.attrs[k]===null)e.removeAttribute(k);else e.setAttribute(k,p.attrs[k])}if(live){r=e.querySelectorAll('[data-reveal]');for(j=0;j<r.length;j++)r[j].classList.add('is-in')}}e.setAttribute('data-wk-done','')}if(!w.on){w.on=true;h.setAttribute('data-week','next')}if(c&&live){try{window.dispatchEvent(new CustomEvent('slicio:week'))}catch(e){}}return true}catch(e){return false}};try{if(w.shows()){h.classList.add('wk-pending');document.addEventListener('DOMContentLoaded',function(){w.run(false);h.classList.remove('wk-pending')})}}catch(e){}})();</script>
   <script type="module" crossorigin src="../../assets/countdown-Dad8NOME.js"></script>
   <script type="module" crossorigin src="../../assets/ratings-shared-B6BZ071r.js"></script>
-  <script type="module" crossorigin src="../../assets/main-rx2fRgRe.js"></script>
-  <link rel="stylesheet" crossorigin href="../../assets/style-D4fQHDFG.css">
+  <script type="module" crossorigin src="../../assets/main-C-3_Ndy-.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/style-g9NUgYT6.css">
   <link rel="preload" as="font" type="font/woff2" href="../../assets/big-shoulders-display-latin-wght-normal-Bn_gnr7w.woff2" crossorigin="">
   <link rel="preload" as="font" type="font/woff2" href="../../assets/figtree-latin-wght-normal-D_ZTVpCC.woff2" crossorigin="">
 </head>
@@ -57,14 +57,14 @@
 </div>
 </header>
 <main id="main" tabindex="-1">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MenuItem","name":"Mummy Wrap","description":"Red sauce, pepperoni, mozzarella bandages, olive eyes. Pepperoni on red sauce wrapped in strips of mozzarella, with olive eyes peeking out. Silly, mild and kid-friendly.","url":"https://sliciopizza.com/menu/mummy-wrap/","image":"https://sliciopizza.com/img/slices/mummy-wrap.webp"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sliciopizza.com/"},{"@type":"ListItem","position":2,"name":"Menu","item":"https://sliciopizza.com/menu/"},{"@type":"ListItem","position":3,"name":"Mummy Wrap","item":"https://sliciopizza.com/menu/mummy-wrap/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MenuItem","name":"Mummy Wrap","description":"Red sauce, pepperoni, mozzarella bandages, olive eyes. Pepperoni on red sauce wrapped in strips of mozzarella, with olive eyes peeking out. Silly, mild and kid-friendly.","url":"https://sliciopizza.com/menu/mummy-wrap/","image":"https://sliciopizza.com/og/mummy-wrap.jpg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sliciopizza.com/"},{"@type":"ListItem","position":2,"name":"Menu","item":"https://sliciopizza.com/menu/"},{"@type":"ListItem","position":3,"name":"Mummy Wrap","item":"https://sliciopizza.com/menu/mummy-wrap/"}]}</script>
 <section class="slice-hero" data-tone="light" aria-labelledby="page-title">
 <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../menu/">Menu</a></li><li aria-current="page">Mummy Wrap</li></ol></nav>
 <div class="slice-hero__grid">
-<div class="slice-hero__pic"><figure class="slice-hero__figure">
-<img class="slice-hero__img" src="../../img/slices/mummy-wrap.webp" srcset="../../img/slices/mummy-wrap-480.webp 480w, ../../img/slices/mummy-wrap.webp 800w" sizes="(min-width: 900px) 520px, 88vw" width="800" height="800" alt="Mummy Wrap: Red sauce, pepperoni, mozzarella bandages, olive eyes." fetchpriority="high" decoding="async">
-<figcaption class="slice-hero__cap">A 3D render made from the recipe. Real photos once we start baking.</figcaption>
+<div class="slice-hero__pic"><figure class="slice-hero__figure slice-hero__figure--photo">
+<div class="slice-hero__art"><img class="slice-art slice-art--photo slice-art--box" src="../../art/slice-box.webp" width="200" height="272" alt="Mummy Wrap, photo coming soon" loading="eager" decoding="async"></div>
+<figcaption class="slice-hero__cap">Photo coming soon.</figcaption>
 </figure></div>
 <div class="slice-hero__copy">
 <p class="eyebrow" data-wk="why-label">From the Slicio board</p>
