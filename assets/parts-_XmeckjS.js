@@ -1,0 +1,31 @@
+import{A as e,C as t,w as n}from"./main-DefwbhWg.js";import{D as r,f as i,p as a,u as o}from"./countdown-CWJGlD1u.js";import{a as s,i as c,s as l}from"./sauces-D9gbjl5v.js";[`(function(){`,`var w=window.slicioWeek=window.slicioWeek||{},f=null,b=null,l=false,h=document.documentElement;`,`w.menuDay=function(t){try{f=f||new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',weekday:'short'});`,`var p={},a=f.formatToParts(new Date(t)),i,m;for(i=0;i<a.length;i++)p[a[i].type]=a[i].value;`,`m=Date.UTC(+p.year,+p.month-1,+p.day);if(p.weekday==='Sun'&&+p.hour%24>=12)m+=864e5;return new Date(m).toISOString().slice(0,10)}catch(e){return null}};`,`w.load=function(){if(!l){l=true;try{b=JSON.parse(document.getElementById('week-next').textContent)}catch(e){b=null}}return b};`,`w.shows=function(t){var n=w.load(),d;if(!n||!n.from)return false;d=w.menuDay(t==null?Date.now():t);return d!==null&&d>=n.from};`,`w.run=function(live,t){try{if(!w.shows(t))return false;`,`var n=b.parts,x=document.querySelectorAll('[data-wk]'),c=0,i,j,e,p,k,r;`,`for(i=0;i<x.length;i++){e=x[i];if(e.hasAttribute('data-wk-done'))continue;p=n[e.getAttribute('data-wk')];`,`if(p!=null){c++;if(typeof p==='string')p={html:p};if(p.html!=null)e.innerHTML=p.html;`,`if(p.attrs)for(k in p.attrs){if(p.attrs[k]===null)e.removeAttribute(k);else e.setAttribute(k,p.attrs[k])}`,`if(live){r=e.querySelectorAll('[data-reveal]');for(j=0;j<r.length;j++)r[j].classList.add('is-in')}}`,`e.setAttribute('data-wk-done','')}`,`if(!w.on){w.on=true;h.setAttribute('data-week','next')}`,`if(c&&live){try{window.dispatchEvent(new CustomEvent('${e}'))}catch(e){}}`,`return true}catch(e){return false}};`,`try{if(w.shows()){h.classList.add('wk-pending');document.addEventListener('DOMContentLoaded',function(){w.run(false);h.classList.remove('wk-pending')})}}catch(e){}`,`})();`].join(``);var u=e=>e.charAt(0).toUpperCase()+e.slice(1),d=`Member pick, slice of the month`;function f(e,t){if(!e.cfg.SHOW_PLANNED_PRICES)return null;let n=typeof t.price==`number`?t.price:e.menu.pricing.tiers[t.tier];return n?`Planned price $${n.toFixed(2)} (draft, not final)`:null}function p(e,t,n={}){if(e.kind===`sotm`&&e.winner)return{...p({kind:`recipe`,recipe:e.winner},t,n),pick:d};if(e.kind===`sotm`)return{id:o,kind:`sotm`,name:`Slice of the Month`,tagline:`Member vote`,story:`Picked by Crust Club members. The winner stays on the board all month.`,art:c(t,`A closed Slicio slice box: the member vote slice`,n),contains:null,diet:[],pairs:[],price:null,style:``};if(e.kind===`missing`)return{id:e.id,kind:`missing`,name:`To be announced`,tagline:`Revealed Sunday at noon`,story:``,art:c(t,`A closed Slicio slice box`,n),contains:null,diet:[],pairs:[],price:null,style:``};let r=e.recipe;return{id:r.id,kind:`recipe`,name:r.name,tagline:r.tagline,story:r.story,art:s(t,r,n),contains:r.contains,diet:r.diet,pairs:r.pairs_with,price:f(t,r),style:r.style}}function m(e,n,r=`recipe`){return e===null?t`<div class="meta"><p class="allergens"><span class="allergens__label">${r===`sotm`?`Allergens depend on the winner`:`Allergens listed when revealed`}</span></p></div>`:t`<div class="meta">
+${n.map(e=>t`<span class="tag ${e===`vegetarian`?`tag--veg`:``}">${u(e)}</span>`)}
+<p class="allergens">${e.length?t`<span class="allergens__label">Contains</span>${e.map(e=>t`<span class="chip">${u(e)}</span>`)}`:t`<span class="allergens__label">No major allergens listed</span>`}</p>
+</div>`}function h(e,n){let r=n.kind===`recipe`?l(e,n.id):null;return r?t`<a class="slice-link" href="${r}">${n.name}</a>`:t`${n.name}`}function g(e,n,i){return e.kind===`sotm`?t` data-sotm="${n}" data-sotm-place="${i}" data-sotm-at="${r(e.month,e.winner?.id??null)}"`:t``}function _(e){let t=i(e.lineup),n=0;return e.lineup.map((e,r)=>({slot:e,i:r,label:`0${r===t?n:n+=1}`,hidden:r===t}))}function v(e,n,r,i=`0${n+1}`,a=!1){let o=p(e,r,{sizes:`(min-width: 900px) 230px, 45vw`});return t`<li class="slot" style="--i:${n}" data-reveal${o.kind===`recipe`?t` data-recipe="${o.id}"`:``}${a?t` hidden`:``}${g(e,`lineup`,String(n))}>
+<span class="slot__num" aria-hidden="true">${i}</span>
+<div class="slot__art">${o.art}</div>
+${o.pick?t`<p class="slot__pick sotm-pick">${o.pick}</p>`:``}
+<h3 class="slot__name">${h(r,o)}</h3>
+<p class="slot__tag">${o.tagline}</p>
+${m(o.contains,o.diet,o.kind)}
+</li>`}function y(e){return n(_(e.menu).map(t=>v(t.slot,t.i,e,t.label,t.hidden)))}function b(e){return n(_(e.menu).map(t=>T(t.slot,t.label,e,t.hidden)))}function x(e){return n(e.menu.anchors.map((t,n)=>T({kind:`recipe`,recipe:t},`A${n+1}`,e)))}function S(e){return n(e.menu.anchors.map((n,r)=>{let i=p({kind:`recipe`,recipe:n},e,{sizes:`(min-width: 600px) 240px, 62vw`});return t`<article class="anchor__item" data-reveal style="--i:${r}">
+<div class="anchor__art">${i.art}</div>
+<div class="anchor__copy">
+<h3 class="display-m anchor__name">${h(e,i)}</h3>
+<p class="lead">${i.tagline}</p>
+<p class="anchor__story">${i.story}</p>
+${m(i.contains,i.diet)}
+</div>
+</article>`}))}var C=e=>e.isSample?`Sample lineup, week ${e.week}`:`Preview lineup, week ${e.week}`,w=e=>e.theme?t`<p class="lineup__theme">Theme: ${e.theme}</p>`:t``;function T(e,n,r,i=!1){let o=p(e,r,{sizes:`(min-width: 800px) 220px, 40vw`,eager:n===`01`&&r.page.id===`menu`}),s=o.pairs.map(e=>r.menu.saucesById.get(e)).filter(e=>!!e);return t`<li class="board-row" data-reveal${o.kind===`recipe`?t` data-recipe="${o.id}"`:``}${i?t` hidden`:``}${g(e,`board`,n)}>
+<span class="board-row__num" aria-hidden="true">${n}</span>
+<div class="board-row__art">${o.art}</div>
+<div class="board-row__body">
+${o.pick?t`<p class="board-row__pick sotm-pick">${o.pick}</p>`:``}
+<h3 class="board-row__name">${h(r,o)}</h3>
+<p class="board-row__tag">${o.tagline}</p>
+${o.story?t`<p class="board-row__story">${o.story}</p>`:``}
+${m(o.contains,o.diet,o.kind)}
+${s.length?t`<p class="board-row__pairs"><span class="allergens__label">Goes with</span> ${a(s.map(e=>e.name))}</p>`:``}
+${o.price?t`<p class="board-row__price">${o.price}</p>`:``}
+</div>
+</li>`}t`<div class="hp" aria-hidden="true"><label>Leave this field empty<input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>`;export{C as a,h as c,b as i,p as l,S as n,v as o,T as r,y as s,x as t,w as u};
